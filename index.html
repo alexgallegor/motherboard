@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1222">
+  <title>Laboratorio 3D · GIGABYTE GA-780T-D3L</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="masthead">
+    <div class="brand"><span class="brandmark"><svg viewBox="0 0 40 40" fill="none"><path d="M6 6h28v28H6zM12 12h16v16H12z" stroke="currentColor" stroke-width="1.8"/><path d="M2 13h4M2 20h4M2 27h4M34 13h4M34 20h4M34 27h4M13 2v4M20 2v4M27 2v4M13 34v4M20 34v4M27 34v4" stroke="currentColor" stroke-width="1.8"/></svg></span><div><div class="brand-overline">LABORATORIO DE HARDWARE <span class="dot-separator">/</span> MOMA</div><h1>GIGABYTE <span id="boardTitle">GA-780T-D3L</span></h1></div></div>
+    <div class="header-scene"><span class="scene-kicker"><span class="live-square"></span> ESCENA 3D / WEBGL</span><strong>Exploración de placa base</strong><small>Rotación · acercamiento · identificación</small></div>
+    <nav class="mode-switch" aria-label="Modalidad de trabajo"><button type="button" id="exploreModeBtn" class="mode-btn active" aria-pressed="true">Explorar</button><button type="button" id="quizModeBtn" class="mode-btn" aria-pressed="false">Modo prueba</button></nav>
+    <div class="header-meta"><label class="board-picker">PLACA <select id="boardSelect" aria-label="Seleccionar placa base"><option value="ga780">GA-780T-D3L · AMD DDR3</option><option value="b760">B760 GAMING X DDR4 · Intel</option><option value="msi">MSI MPG B550 GAMING PLUS · AMD DDR4</option></select></label><span class="status"><span class="status-led"></span> Ejecución en navegador</span><span class="rev" id="boardRev">REV. 3.1</span><button id="helpBtn" class="icon-button" title="Mostrar ayuda" aria-label="Mostrar ayuda">?</button></div>
+  </header>
+  <aside class="library" aria-label="Biblioteca de componentes">
+    <div class="panel-head"><div><div class="eyebrow">EXPLORADOR</div><h2>Componentes</h2></div><span class="count" id="componentCount">20</span></div>
+    <label class="search-shell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" placeholder="Buscar un componente" autocomplete="off" aria-label="Buscar componentes"></label>
+    <div class="filter-scroll" id="filters" aria-label="Categorías"></div>
+    <div class="component-list" id="componentList" role="list"></div>
+    <div class="library-foot"><span class="info-pip">i</span> Selecciona un componente o pulsa directamente sobre el modelo 3D.</div>
+
+    <section class="quiz-panel" id="quizPanel" aria-live="polite" hidden>
+      <div class="eyebrow">EVALUACIÓN DE COMPONENTES</div>
+      <h2>Prueba de localización</h2><div id="quizSetup" class="quiz-setup" hidden><p>Selecciona el nivel de dificultad para esta placa:</p><button type="button" id="basicStart" class="quiz-level"><strong>01 · Básico</strong><span>5 preguntas sobre las familias principales de componentes. Se acepta cualquiera de sus conexiones válidas.</span></button><button type="button" id="advancedStart" class="quiz-level"><strong>02 · Avanzado</strong><span>5 preguntas específicas sobre conectores y piezas concretas. Requiere mayor precisión.</span></button></div>
+      <div class="quiz-progress-head"><span id="quizProgressText">Pregunta 1 de 5</span><span id="quizAnsweredText">0/5 respondidas</span></div>
+      <div class="quiz-progress-track"><div id="quizProgressBar"></div></div>
+      <span id="quizLevelIndicator" class="level-indicator" hidden></span><div class="quiz-question-number" id="quizQuestionNumber">01 / 05</div>
+      <div class="quiz-question" id="quizQuestion">Localiza el componente solicitado.</div>
+      <p class="quiz-description">Haz clic en la placa para marcar una zona. Puedes cambiar la selección antes de aceptarla.</p>
+      <div id="quizCandidate" class="quiz-candidate" aria-live="polite"><span class="candidate-dot"></span><span id="quizCandidateText">Todavía no has seleccionado ningún elemento.</span></div>
+      <button id="quizAlternateBtn" class="quiz-alternate" type="button" hidden>↻ Ver otro elemento próximo</button>
+      <button id="quizAcceptBtn" class="quiz-accept" type="button" disabled>Aceptar selección</button>
+      <div id="quizResults" class="quiz-results" hidden></div>
+      <div class="quiz-disclaimer">Cinco preguntas aleatorias · un intento por pregunta · resultado al final.</div>
+      <button id="quizLeaveBtn" type="button" class="quiz-leave">Salir al explorador</button>
+    </section>
+  </aside>
+  <main class="stage-wrap">
+    <div class="stage" id="stage">
+      <canvas id="canvas3d" aria-label="Modelo 3D interactivo de la placa base" role="img"></canvas>
+      <canvas id="focusCanvas" aria-hidden="true"></canvas>
+
+      <section id="rearView" class="rear-view" aria-label="Vista detallada del panel trasero" hidden>
+        <div class="rear-header"><div><div class="eyebrow">VISTA FRONTAL · PANEL DE CONEXIONES</div><h2>Panel trasero</h2><p>Representación ampliada de sus conectores. Pulsa un puerto para examinarlo.</p></div><div class="rear-header-buttons"><button id="rearLabelsBtn" type="button" class="rear-label-btn" aria-pressed="false">Mostrar nombres</button><button id="rearCloseBtn" type="button" class="rear-close-btn" aria-label="Cerrar panel trasero">×</button></div></div>
+        <div class="rear-art">
+          <svg id="rearSvg" viewBox="0 0 1140 422" role="img" aria-label="Conectores del panel trasero GIGABYTE GA-780T-D3L" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="metal" x1="0" y1="0" x2="0.65" y2="1"><stop stop-color="#d4dde2"/><stop offset=".42" stop-color="#879ba8"/><stop offset=".75" stop-color="#c4d1d6"/><stop offset="1" stop-color="#526676"/></linearGradient>
+            <linearGradient id="darkMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#607281"/><stop offset="1" stop-color="#162635"/></linearGradient>
+            <linearGradient id="plastic" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#334553"/><stop offset="1" stop-color="#081320"/></linearGradient>
+            <linearGradient id="usb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#101c2a"/><stop offset="1" stop-color="#283c4b"/></linearGradient>
+            <radialGradient id="gold"><stop stop-color="#e9c981"/><stop offset=".65" stop-color="#bda064"/><stop offset="1" stop-color="#6e5333"/></radialGradient>
+            <filter id="rearShadow" x="-20%" y="-35%" width="150%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="13" flood-color="#000" flood-opacity=".55"/></filter>
+            <pattern id="metalDots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#fff" opacity=".12"/></pattern>
+          </defs>
+          <rect x="35" y="52" width="1070" height="318" rx="23" fill="#080f16" opacity=".7" filter="url(#rearShadow)"/>
+          <rect x="39" y="48" width="1062" height="318" rx="20" fill="url(#metal)" stroke="#dfedf1" stroke-width="3"/>
+          <rect x="58" y="66" width="1024" height="282" rx="12" fill="#192a38" stroke="#4f6677" stroke-width="4"/>
+          <rect x="60" y="68" width="1020" height="278" rx="10" fill="url(#metalDots)"/>
+          <g opacity=".75" fill="#d7e2e4"><circle cx="75" cy="82" r="4"/><circle cx="1062" cy="82" r="4"/><circle cx="75" cy="330" r="4"/><circle cx="1062" cy="330" r="4"/></g>
+          <!-- USB apilados a la izquierda -->
+          <g class="rear-port" data-rear="usb" tabindex="0" role="button" aria-label="Bloque USB izquierdo"><rect x="93" y="90" width="84" height="110" rx="8" fill="url(#darkMetal)" stroke="#d2e1e4" stroke-width="5"/><rect x="105" y="105" width="60" height="34" rx="2" fill="#060c15" stroke="#8f9fab" stroke-width="3"/><rect x="105" y="151" width="60" height="34" rx="2" fill="#060c15" stroke="#8f9fab" stroke-width="3"/><path d="M113 121h43v7h-43zM113 167h43v7h-43z" fill="#283744"/><rect x="114" y="113" width="9" height="3" rx="1" fill="#bd9a5d"/><rect x="126" y="113" width="9" height="3" rx="1" fill="#bd9a5d"/><rect x="138" y="113" width="9" height="3" rx="1" fill="#bd9a5d"/><rect x="150" y="113" width="9" height="3" rx="1" fill="#bd9a5d"/><rect x="114" y="159" width="9" height="3" rx="1" fill="#bd9a5d"/><rect x="126" y="159" width="9" height="3" rx="1" fill="#bd9a5d"/><rect x="138" y="159" width="9" height="3" rx="1" fill="#bd9a5d"/><rect x="150" y="159" width="9" height="3" rx="1" fill="#bd9a5d"/></g>
+          <!-- PS2 -->
+          <g class="rear-port" data-rear="ps2" tabindex="0" role="button" aria-label="Conector PS/2"><rect x="87" y="219" width="96" height="94" rx="7" fill="url(#darkMetal)" stroke="#ccd9df" stroke-width="4"/><circle cx="135" cy="266" r="37" fill="#765c87" stroke="#0c1824" stroke-width="7"/><circle cx="135" cy="266" r="29" fill="#121d2b" stroke="#a191ac" stroke-width="3"/><circle cx="122" cy="252" r="3.5" fill="#9eafbb"/><circle cx="135" cy="246" r="3.5" fill="#9eafbb"/><circle cx="149" cy="252" r="3.5" fill="#9eafbb"/><circle cx="122" cy="269" r="3.5" fill="#9eafbb"/><circle cx="149" cy="269" r="3.5" fill="#9eafbb"/><circle cx="135" cy="279" r="3.5" fill="#9eafbb"/><path d="M128 296h14l-3-8h-8z" fill="#bcacc7"/></g>
+          <!-- Paralelo LPT -->
+          <g class="rear-port" data-rear="lpt" tabindex="0" role="button" aria-label="Conector paralelo LPT"><rect x="226" y="96" width="287" height="89" rx="10" fill="url(#darkMetal)" stroke="#cfdae1" stroke-width="5"/><path d="M259 113H480l-20 55H280z" fill="#101a24" stroke="#e1c6d2" stroke-width="7"/><circle cx="285.0" cy="128" r="3.5" fill="#dab579"/><circle cx="299.3" cy="128" r="3.5" fill="#dab579"/><circle cx="313.6" cy="128" r="3.5" fill="#dab579"/><circle cx="327.9" cy="128" r="3.5" fill="#dab579"/><circle cx="342.2" cy="128" r="3.5" fill="#dab579"/><circle cx="356.5" cy="128" r="3.5" fill="#dab579"/><circle cx="370.8" cy="128" r="3.5" fill="#dab579"/><circle cx="385.1" cy="128" r="3.5" fill="#dab579"/><circle cx="399.4" cy="128" r="3.5" fill="#dab579"/><circle cx="413.7" cy="128" r="3.5" fill="#dab579"/><circle cx="428.0" cy="128" r="3.5" fill="#dab579"/><circle cx="442.3" cy="128" r="3.5" fill="#dab579"/><circle cx="456.6" cy="128" r="3.5" fill="#dab579"/><circle cx="285.0" cy="148" r="3.5" fill="#dab579"/><circle cx="299.3" cy="148" r="3.5" fill="#dab579"/><circle cx="313.6" cy="148" r="3.5" fill="#dab579"/><circle cx="327.9" cy="148" r="3.5" fill="#dab579"/><circle cx="342.2" cy="148" r="3.5" fill="#dab579"/><circle cx="356.5" cy="148" r="3.5" fill="#dab579"/><circle cx="370.8" cy="148" r="3.5" fill="#dab579"/><circle cx="385.1" cy="148" r="3.5" fill="#dab579"/><circle cx="399.4" cy="148" r="3.5" fill="#dab579"/><circle cx="413.7" cy="148" r="3.5" fill="#dab579"/><circle cx="428.0" cy="148" r="3.5" fill="#dab579"/><circle cx="442.3" cy="148" r="3.5" fill="#dab579"/><circle cx="243" cy="141" r="9" fill="url(#metal)" stroke="#273646" stroke-width="3"/><circle cx="496" cy="141" r="9" fill="url(#metal)" stroke="#273646" stroke-width="3"/></g>
+          <!-- Serie COM -->
+          <g class="rear-port" data-rear="com" tabindex="0" role="button" aria-label="Conector serie COM"><rect x="259" y="212" width="232" height="95" rx="9" fill="url(#darkMetal)" stroke="#dae3e5" stroke-width="5"/><path d="M293 229H461l-15 58H308z" fill="#1e242d" stroke="#aebec9" stroke-width="6"/><circle cx="325" cy="247" r="5" fill="#d6b77c"/><circle cx="353" cy="247" r="5" fill="#d6b77c"/><circle cx="381" cy="247" r="5" fill="#d6b77c"/><circle cx="409" cy="247" r="5" fill="#d6b77c"/><circle cx="437" cy="247" r="5" fill="#d6b77c"/><circle cx="325" cy="271" r="5" fill="#d6b77c"/><circle cx="353" cy="271" r="5" fill="#d6b77c"/><circle cx="381" cy="271" r="5" fill="#d6b77c"/><circle cx="409" cy="271" r="5" fill="#d6b77c"/><circle cx="278" cy="259" r="8" fill="url(#metal)"/><circle cx="474" cy="259" r="8" fill="url(#metal)"/></g>
+          <!-- S/PDIF coaxial -->
+          <g class="rear-port" data-rear="spdif" tabindex="0" role="button" aria-label="Salida digital coaxial S/PDIF"><rect x="526" y="115" width="102" height="115" rx="8" fill="url(#darkMetal)" stroke="#d8e3e7" stroke-width="4"/><circle cx="577" cy="173" r="37" fill="#bfbdad" stroke="#2b3440" stroke-width="6"/><circle cx="577" cy="173" r="27" fill="url(#gold)" stroke="#dfd6b5" stroke-width="3"/><circle cx="577" cy="173" r="11" fill="#112130" stroke="#705531" stroke-width="4"/></g>
+          <!-- USB central -->
+          <g class="rear-port" data-rear="usb" tabindex="0" role="button" aria-label="Bloque USB central"><rect x="654" y="145" width="91" height="153" rx="9" fill="url(#darkMetal)" stroke="#e5e8e8" stroke-width="5"/><rect x="665" y="161" width="70" height="53" rx="2" fill="#060c16" stroke="#9aa9b2" stroke-width="3"/><rect x="665" y="230" width="70" height="53" rx="2" fill="#060c16" stroke="#9aa9b2" stroke-width="3"/><path d="M674 184h53v10h-53zM674 253h53v10h-53z" fill="#263b51"/><rect x="673" y="171" width="10" height="4" rx="1" fill="#c7a56b"/><rect x="687" y="171" width="10" height="4" rx="1" fill="#c7a56b"/><rect x="701" y="171" width="10" height="4" rx="1" fill="#c7a56b"/><rect x="715" y="171" width="10" height="4" rx="1" fill="#c7a56b"/><rect x="673" y="240" width="10" height="4" rx="1" fill="#c7a56b"/><rect x="687" y="240" width="10" height="4" rx="1" fill="#c7a56b"/><rect x="701" y="240" width="10" height="4" rx="1" fill="#c7a56b"/><rect x="715" y="240" width="10" height="4" rx="1" fill="#c7a56b"/></g>
+          <!-- Torre LAN + USB -->
+          <g class="rear-port" data-rear="lan" tabindex="0" role="button" aria-label="Puerto Ethernet RJ-45"><rect x="778" y="85" width="121" height="236" rx="9" fill="url(#darkMetal)" stroke="#d9e0e1" stroke-width="5"/><rect x="793" y="105" width="91" height="91" rx="5" fill="#090f16" stroke="#a1b2bc" stroke-width="4"/><path d="M812 116h53v10h11v46h-74v-46h10z" fill="#0c1a2b" stroke="#566d83" stroke-width="3"/><path d="M809 132v16" stroke="#d3a462" stroke-width="3"/><path d="M818 132v16" stroke="#d3a462" stroke-width="3"/><path d="M827 132v16" stroke="#d3a462" stroke-width="3"/><path d="M836 132v16" stroke="#d3a462" stroke-width="3"/><path d="M845 132v16" stroke="#d3a462" stroke-width="3"/><path d="M854 132v16" stroke="#d3a462" stroke-width="3"/><path d="M863 132v16" stroke="#d3a462" stroke-width="3"/><path d="M872 132v16" stroke="#d3a462" stroke-width="3"/><rect x="792" y="211" width="93" height="45" rx="3" fill="#080e16" stroke="#a4adb9" stroke-width="3"/><rect x="792" y="267" width="93" height="44" rx="3" fill="#080e16" stroke="#a4adb9" stroke-width="3"/><path d="M805 231h69v8h-69zM805 287h69v8h-69z" fill="#203649"/><rect x="798" y="105" width="10" height="9" fill="#88d760"/><rect x="869" y="105" width="10" height="9" fill="#deb95b"/></g>
+          <!-- 3 audio jacks -->
+          <g class="rear-port" data-rear="analog" tabindex="0" role="button" aria-label="Conectores de audio analógico"><rect x="931" y="79" width="111" height="249" rx="10" fill="url(#darkMetal)" stroke="#cbd9df" stroke-width="5"/><circle cx="986" cy="129" r="31" fill="#6f9dda" stroke="#e5e8e5" stroke-width="5"/><circle cx="986" cy="129" r="18" fill="#102232" stroke="#455262" stroke-width="4"/><circle cx="986" cy="129" r="9" fill="#060b13"/><circle cx="986" cy="204" r="31" fill="#72bd8d" stroke="#e5e8e5" stroke-width="5"/><circle cx="986" cy="204" r="18" fill="#102232" stroke="#455262" stroke-width="4"/><circle cx="986" cy="204" r="9" fill="#060b13"/><circle cx="986" cy="279" r="31" fill="#c58c9c" stroke="#e5e8e5" stroke-width="5"/><circle cx="986" cy="279" r="18" fill="#102232" stroke="#455262" stroke-width="4"/><circle cx="986" cy="279" r="9" fill="#060b13"/></g>
+          <g id="rearLabels" class="rear-labels" hidden>
+            <text x="135" y="77">USB 2.0</text><text x="135" y="337">PS/2</text><text x="373" y="83">LPT</text><text x="376" y="330">COM</text><text x="577" y="260">S/PDIF</text><text x="700" y="320">USB 2.0</text><text x="840" y="71">RJ-45</text><text x="989" y="65">AUDIO</text>
+          </g>
+          </svg>
+          <div id="rearB760Wrap" hidden></div><div id="rearMSIWrap" hidden></div>
+        </div>
+        <div id="rearPortInfo" class="rear-port-info"><span class="rear-info-dot"></span><div><strong>Seleccione un conector</strong><span>Información según el manual de la placa, página 19.</span></div></div>
+        <div class="rear-footnote">Vista frontal esquemática de los conectores. Distribución basada en el manual oficial; dibujo vectorial de uso didáctico, no fotografía CAD.</div>
+      </section>
+      <div class="grid-glow" aria-hidden="true"></div>
+      <div class="stage-overlay top-right"><div class="viewbadge"><span id="viewLabel">PERSPECTIVA</span><small id="zoomLabel">100 %</small></div></div>
+      <div id="tags" aria-hidden="false"></div>
+      <div class="pointer-tooltip" id="hoverTip" hidden></div>
+      <div class="scene-controls">
+        <div class="toolbar-group" role="group" aria-label="Vistas de cámara">
+          <button id="isometricBtn" title="Vista en perspectiva" class="tool-btn active"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5ZM3 7l9 5 9-5M12 12v10"/></svg><span>3D</span></button>
+          <button id="topBtn" title="Vista superior" class="tool-btn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span>Superior</span></button>
+          <button id="sideBtn" title="Vista lateral" class="tool-btn"><svg viewBox="0 0 24 24"><path d="M2 10h20v5H2zM6 7v3M18 7v3M8 15v3M16 15v3"/></svg><span>Lateral</span></button>
+        </div>
+        <button id="rearBtn" class="tool-btn rear-tool" title="Ver el panel trasero"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="7" cy="12" r="2"/><path d="M12 9h7M12 13h7M12 16h7"/></svg><span>Panel trasero</span></button>
+        <div class="toolbar-group"><button id="zoomIn" class="tool-btn compact" title="Acercar" aria-label="Acercar">+</button><button id="zoomOut" class="tool-btn compact" title="Alejar" aria-label="Alejar">−</button><button id="resetBtn" class="tool-btn compact" title="Restablecer vista" aria-label="Restablecer vista"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button></div>
+        <button id="labelsToggle" class="tool-btn label-toggle active" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10h10M7 14h7"/></svg><span>Etiquetas</span></button>
+      </div>
+      <div class="stage-instructions"><span class="mouse-icon">↔</span> Arrastra para girar <span class="control-sep">·</span> Rueda para ampliar <span class="control-sep">·</span> Clic para inspeccionar</div>
+      <div id="webglError" class="webgl-error" hidden>No se ha podido iniciar WebGL. Comprueba que tu navegador tenga activada la aceleración gráfica.</div>
+      <div class="loading" id="loading"><div class="loading-ring"></div><p>Preparando geometría 3D…</p></div>
+    </div>
+  </main>
+  <aside class="inspector" aria-label="Información de componentes">
+    <div class="inspector-inner"><div class="inspector-heading"><div class="eyebrow">FICHA TÉCNICA</div><div class="stepper"><button id="prevBtn" title="Componente anterior" aria-label="Componente anterior">‹</button><span class="guide-number" id="slideNumber">/ 00</span><button id="nextBtn" title="Siguiente componente" aria-label="Siguiente componente">›</button></div></div>
+      <div class="detail-illustration" id="detailArt"><svg viewBox="0 0 240 146" fill="none" aria-hidden="true"><rect x="62" y="8" width="114" height="130" rx="6" stroke="currentColor" stroke-opacity=".3" stroke-width="2"/><rect x="80" y="26" width="75" height="55" rx="3" stroke="currentColor" stroke-opacity=".6" stroke-width="2"/><path d="M74 92h88M74 100h88M74 109h88M74 117h88M48 19h10M48 36h10M48 53h10M48 70h10M48 87h10M48 104h10M180 19h10M180 36h10M180 53h10M180 70h10M180 87h10M180 104h10" stroke="currentColor" stroke-opacity=".4" stroke-width="3"/></svg><span class="art-badge">MODELO INTERACTIVO</span></div>
+      <div class="detail-type" id="detailType">PLACA BASE ATX</div><h2 id="detailTitle">Explora sus componentes</h2><p id="detailDescription" class="detail-lead">Selecciona cualquier elemento del modelo o utiliza el explorador de la izquierda para ver su identificación y características técnicas.</p>
+      <div id="detailSpecs" class="specs"></div><div class="detail-manual" id="detailManual" hidden><svg viewBox="0 0 24 24" fill="none"><path d="M5 3h12l3 3v15H5zM8 10h9M8 14h9M8 18h6"/></svg><span id="manualText">Manual: página 7</span></div>
+      <div class="inspector-actions"><button id="focusBtn" class="primary-action" disabled><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg> Acercar componente</button><button id="showAllBtn" class="secondary-action">Ver placa completa</button></div>
+    </div><div class="inspector-foot"><span id="manualModel">Referencia: manual GA-780T-D3L Rev. 3.1.</span><br><span>Modelo educativo híbrido; dimensiones de componentes aproximadas.</span></div>
+    <section id="quizAside" class="quiz-aside" hidden><div class="eyebrow">MODO PRUEBA</div><h2>Identificación sin pistas</h2><p>No se muestran etiquetas ni nombres de los elementos que marcas. Comprueba visualmente la selección y pulsa <strong>Aceptar</strong> cuando sea correcta.</p><div class="quiz-steps"><span>01</span><p>Lee el nombre del componente solicitado.</p><span>02</span><p>Pulsa sobre la placa. El elemento seleccionado quedará resaltado.</p><span>03</span><p>Si hay piezas próximas, alterna entre ellas antes de aceptar.</p><span>04</span><p>Confirma una respuesta. La corrección se mostrará al final de las cinco preguntas.</p></div><div class="quiz-privacy">Las respuestas se evalúan en el navegador y no se envían a ningún servidor.</div></section>
+  </aside>
+  <footer class="footer"><div><span class="online-dot"></span> MOTOR WEBGL SIN DEPENDENCIAS EXTERNAS</div><div><span id="footModel">GA-780T-D3L</span> <span class="footer-sep">/</span> <span id="footSize">ATX · 30,5 × 19 cm</span> <span class="footer-sep">/</span> <span id="footRev">REVISIÓN 3.1</span></div></footer>
+</div>
+<dialog id="helpDialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form><div class="eyebrow">GUÍA RÁPIDA</div><h2>Cómo explorar la placa</h2><p>El modelo combina una fotografía rectificada de la placa real con geometrías WebGL en relieve. Permite reconocer físicamente sus conectores, zócalos y circuitos.</p><div class="help-grid"><div><b>Ratón o dedo</b><p>Arrastrar: girar la cámara. Rueda o gesto de pinza: zoom.</p></div><div><b>Componentes</b><p>Haz clic en un elemento o selecciónalo en el listado. Se abrirá su ficha y podrás acercarte.</p></div><div><b>Teclado</b><p>R: restablecer · 1: perspectiva · 2: superior · 3: lateral · Esc: anular selección · ←/→: componente anterior/siguiente.</p></div><div><b>Uso sin conexión</b><p>No se necesitan servidores ni Internet. Abre index.html en un navegador moderno.</p></div></div><p><b>Panel trasero:</b> abre la vista frontal ampliada con su botón. Los nombres aparecen solo si pulsas «Mostrar nombres».</p><p><b>Modo prueba:</b> cinco localizaciones aleatorias, una respuesta por pregunta y evaluación final, sin pistas durante la selección.</p><p class="legal-note">Reconstrucción visual didáctica, no modelo CAD metrológico ni simulación eléctrica. La cara inferior y las alturas se han aproximado a partir de una fotografía y el manual.</p></dialog>
+<script src="texture.js"></script>
+<script src="b760_texture.js"></script>
+<script src="msi_texture.js"></script>
+<script src="board2.js"></script>
+<script src="msi.js"></script>
+<script src="app.js"></script>
+<script src="enhancements.js"></script>
+<script src="msi_rear.js"></script>
+<script src="dual.js"></script>
+</body>
+</html>
