@@ -9,6 +9,24 @@
   const quiz = {mode:'explore', difficulty:'basic', questions:[], answers:[], index:0, candidates:[], alternative:0};
   let rearOpen = false;
   let rearLabelsVisible = false;
+  // Desplazamiento paralelo al plano de la placa, según la orientación de la cámara.
+  function panBoard(dx,dy){
+    if(rearOpen)return;
+    const az=camera.tarAz,step=clamp(camera.tarDist*.055,.8,3.8);
+    const right=[Math.cos(az),-Math.sin(az)];
+    const up=[-Math.sin(az),-Math.cos(az)];
+    camera.tarTarget[0]=clamp(camera.tarTarget[0]-(right[0]*dx+up[0]*dy)*step,-BOARD_W*.8,BOARD_W*.8);
+    camera.tarTarget[2]=clamp(camera.tarTarget[2]-(right[1]*dx+up[1]*dy)*step,-BOARD_D*.8,BOARD_D*.8);
+  }
+  for(const [id,dx,dy] of [['panUp',0,1],['panLeft',-1,0],['panRight',1,0],['panDown',0,-1]]){
+    byId(id).addEventListener('click',()=>panBoard(dx,dy));
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.repeat&&e.key===' '||byId('helpDialog').open)return;
+    if(['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName)||e.target?.isContentEditable)return;
+    const direction={w:[0,1],a:[-1,0],s:[0,-1],d:[1,0]}[e.key.toLowerCase()];
+    if(direction){e.preventDefault();panBoard(...direction)}
+  });
   const ADVANCED_GA780=['cpu','north','south','ram','pcie16','pci','atx','atx12','ide','sata','fpanel','usbhead','bios','battery','cmos','audio'];
   const BASIC_BY_BOARD={
     ga780:[
@@ -128,6 +146,42 @@
   pick = function(e){return nearestByScreen(e)[0] || null};
 
   // Fotografía completa del componente, contenida en la ficha (sin recorte tipo cover).
+  let detailImage=null;
+  let lensEnabled=false;
+  const detailArt=byId('detailArt'),lens=byId('detailLens'),lensButton=byId('lensToggle');
+  function updateLens(clientX,clientY){
+    if(!detailImage||!lensEnabled)return;
+    const rect=detailArt.getBoundingClientRect(),width=rect.width,height=rect.height;
+    const scale=Math.min(width/detailImage.width,height/detailImage.height);
+    const imageW=detailImage.width*scale,imageH=detailImage.height*scale;
+    const imageLeft=(width-imageW)/2,imageTop=(height-imageH)/2;
+    const px=clamp(clientX-rect.left,0,width),py=clamp(clientY-rect.top,0,height);
+    const sx=clamp((px-imageLeft)/scale,0,detailImage.width);
+    const sy=clamp((py-imageTop)/scale,0,detailImage.height);
+    const sample=Math.min(detailImage.width,detailImage.height,144/scale/3);
+    const cx=clamp(sx,sample/2,detailImage.width-sample/2);
+    const cy=clamp(sy,sample/2,detailImage.height-sample/2);
+    const ctx=lens.getContext('2d');
+    ctx.clearRect(0,0,lens.width,lens.height);
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(detailImage,cx-sample/2,cy-sample/2,sample,sample,0,0,lens.width,lens.height);
+    const radius=Math.min(72,width/2,height/2);
+    lens.style.left=clamp(px,radius,width-radius)+'px';
+    lens.style.top=clamp(py,radius,height-radius)+'px';
+    lens.hidden=false;
+  }
+  function showLens(enabled){
+    lensEnabled=enabled&&!!detailImage;
+    lensButton.setAttribute('aria-pressed',String(lensEnabled));
+    lensButton.classList.toggle('active',lensEnabled);
+    lens.hidden=!lensEnabled;
+    detailArt.classList.toggle('lens-active',lensEnabled);
+    if(lensEnabled){const r=detailArt.getBoundingClientRect();updateLens(r.left+r.width/2,r.top+r.height/2)}
+  }
+  lensButton.addEventListener('click',e=>{e.stopPropagation();showLens(!lensEnabled)});
+  detailArt.addEventListener('pointermove',e=>updateLens(e.clientX,e.clientY));
+  detailArt.addEventListener('pointerdown',e=>{if(lensEnabled&&e.target!==lensButton){detailArt.setPointerCapture(e.pointerId);updateLens(e.clientX,e.clientY)}});
   cropComponent = function(c){
     if(!glState.img)return;
     const im=glState.img,b=c.b;
@@ -140,6 +194,8 @@
     const width=sw*scale,height=sh*scale;
     ctx.fillStyle='#14283b';ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(im,x0*im.naturalWidth,y0*im.naturalHeight,sw,sh,(canvas.width-width)/2,(canvas.height-height)/2,width,height);
+    detailImage=canvas;
+    lensButton.disabled=false;
     const div=byId('detailArt');
     div.style.backgroundImage=`linear-gradient(to bottom,transparent 75%,#091c2a8a),url("${canvas.toDataURL('image/jpeg',.93)}")`;
     div.style.backgroundSize='100% 100%, contain';
@@ -147,9 +203,10 @@
     div.style.backgroundPosition='center';
     div.querySelector('svg').style.display='none';
     div.querySelector('.art-badge').textContent='ELEMENTO COMPLETO · FOTO REAL';
+    if(lensEnabled){const r=detailArt.getBoundingClientRect();updateLens(r.left+r.width/2,r.top+r.height/2)}
   };
   const originalResetArt = resetArt;
-  resetArt = function(){originalResetArt();byId('detailArt').style.backgroundRepeat='';byId('detailArt').querySelector('.art-badge').textContent='MODELO INTERACTIVO'};
+  resetArt = function(){detailImage=null;showLens(false);lensButton.disabled=true;originalResetArt();byId('detailArt').style.backgroundRepeat='';byId('detailArt').querySelector('.art-badge').textContent='MODELO INTERACTIVO'};
 
   // Al acercar, mira de forma algo más cenital y calcula la distancia en función de la superficie completa.
   focusOn = function(c){

@@ -26,9 +26,9 @@ Importante: el manual de la serie B760 documenta **cuatro variantes**. Se ha sel
 
 ## Modo exploración
 
-- Rotación libre, zoom, vistas 3D/superior/lateral y búsqueda de componentes.
+- Rotación libre, zoom, vistas 3D/superior/lateral y búsqueda de componentes. Los cuatro botones de flecha desplazan la placa en pantalla según la vista actual; también se puede usar W/A/S/D. «Restablecer vista» la centra de nuevo.
 - Clic en la placa o en el catálogo: se abre la ficha técnica, el resto de la placa se atenúa y difumina, y se puede centrar la cámara en el componente.
-- Ficha con vista del componente completo, características principales y referencia de página del manual.
+- Ficha con vista del componente completo, características principales y referencia de página del manual. El botón «Lupa» de la fotografía amplía la zona bajo el cursor o el dedo; se puede arrastrar para recorrerla.
 - Vista ampliada del panel trasero, independiente para cada modelo. Etiquetas opcionales.
 - Selección de piezas contiguas mejorada mediante distancia a polígonos proyectados.
 
