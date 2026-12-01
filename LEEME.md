@@ -1,4 +1,4 @@
-# Laboratorio 3D de placas base GIGABYTE / MSI · Versión 4
+# Laboratorio 3D de placas base GIGABYTE / MSI · Versión 5
 
 Simulador educativo de MOMA que funciona íntegramente en el navegador, incluso sin conexión a Internet.
 
@@ -19,6 +19,8 @@ No requiere instalar Node.js, paquetes, extensiones, aplicaciones ni iniciar un 
 Importante: el manual de la serie B760 documenta **cuatro variantes**. Se ha seleccionado deliberadamente la variante **B760 GAMING X DDR4, sin AX**, la que corresponde a la fotografía incluida en la práctica. Esta variante no tiene ranuras DDR5 ni antenas Wi-Fi. El chipset Intel B760 concentra funciones de E/S; no existen puentes norte y sur físicamente separados como en la GA-780T-D3L.
 
 **MSI MPG B550 GAMING PLUS (MS-7C56):** socket AM4, chipset AMD B550 bajo disipador, 4 DIMM DDR4 hasta 128 GB, dos PCIe x16 físicas, dos PCIe x1, 2 M.2, seis SATA 6 Gb/s, ATX 24 + EPS 8 pines, UEFI AMI, puertos USB y audio del panel trasero e internos. Catálogo de 27 componentes identificables. Datos contrastados con el manual MSI suministrado (edición 2024/01), especialmente páginas 17–20, 23, 26–43. El chip BIOS es documental, sin ubicación física verificable, por lo que se excluye de ambos niveles de evaluación.
+
+**GIGABYTE B850M GAMING X WIFI6E:** placa micro ATX de 24,4 × 24,4 cm, socket AM5, chipset AMD B850, cuatro ranuras DDR5 hasta 256 GB, dos M.2, cuatro SATA 6 Gb/s, alimentación ATX de 24 pines y CPU de 8 pines. Catálogo de 31 zonas explorables, panel trasero propio y pruebas de ambos niveles. La fotografía procede de la primera página de la presentación aportada. Se contrastó con el manual GIGABYTE de la serie B850M, revisión 1004, especialmente las páginas 4, 8–10 y 16–17. La presentación llama B650 al chipset, pero el manual confirma **B850**. La variante WIFI6E sí incorpora conectores de antena.
 
 ## Modo exploración
 
@@ -48,12 +50,13 @@ En ambos niveles, al hacer clic en la placa se resalta el componente más cercan
 - `msi.js`: catálogo y geometría 3D MSI.
 - `msi_rear.js`: panel trasero MSI esquemático, conectores seleccionables.
 - `msi_texture.js`: fotografía rectificada MSI integrada.
-- `dual.js`: selector de placa, sustitución de geometría y panel trasero B760.
-- `texture.js`, `b760_texture.js`, `msi_texture.js`: imágenes de las placas incrustadas para uso sin conexión.
-- `assets/`: copias WebP de las texturas para referencia y sustitución futura.
+- `b850.js`: catálogo y geometría 3D de la B850M.
+- `b850_rear.js`: panel trasero esquemático de la B850M.
+- `dual.js`: selector de placa y sustitución de geometría, fotografía y panel trasero.
+- `texture.js`, `b760_texture.js`, `msi_texture.js`, `b850_texture.js`: imágenes incrustadas para uso sin conexión.
 
 ## Alcance y limitaciones
 
-Es una reconstrucción visual didáctica **híbrida**: fotografía real de cada placa y geometrías WebGL en relieve. No es un modelo CAD medido ni un simulador de circuitos electrónicos. La fotografía MSI procede de la página 1 de la presentación adjunta; fotografía de la B760 procede del PDF de la práctica 4.2 aportada; su resolución original es de 800 × 800 píxeles, posteriormente recortada y escalada. El panel trasero se representa mediante ilustraciones vectoriales basadas en los manuales.
+Es una reconstrucción visual didáctica **híbrida**: fotografía real de cada placa y geometrías WebGL en relieve. No es un modelo CAD medido ni un simulador de circuitos electrónicos. Las fotografías MSI y B850M proceden de las presentaciones aportadas; la B760 procede del PDF de la práctica 4.2. El panel trasero se representa mediante ilustraciones vectoriales basadas en los manuales.
 
-El programa está diseñado para funcionar con WebGL y dispone de una vista alternativa si WebGL no está disponible. La carga de archivos y la estructura JavaScript se han verificado; no ha sido posible realizar la validación visual automatizada con Chromium en el entorno de generación porque el navegador bloquea la navegación a las páginas locales.
+El programa está diseñado para funcionar con WebGL y dispone de una vista alternativa si WebGL no está disponible.
