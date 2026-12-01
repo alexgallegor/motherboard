@@ -181,6 +181,9 @@
 #rearASUSWrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 #rearASUSWrap[hidden]{display:none!important}
 #rearASUSSvg{max-height:100%;width:min(100%,1100px);height:auto;filter:drop-shadow(0 15px 15px #0009)}
+#rearAorusWrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#rearAorusWrap[hidden]{display:none!important}
+#rearAorusSvg{max-height:100%;width:min(100%,1100px);height:auto;filter:drop-shadow(0 15px 15px #0009)}
 
 .pan-controls{position:absolute;z-index:5;left:15px;bottom:110px;display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px);gap:3px;padding:5px;border:1px solid #35536b;border-radius:12px;background:#0b1728e8;box-shadow:0 10px 24px #0008;backdrop-filter:blur(12px)}
 .pan-controls button{border:1px solid #31516b;border-radius:7px;background:#193246;color:#d9effa;font-size:19px;line-height:1;touch-action:manipulation}
