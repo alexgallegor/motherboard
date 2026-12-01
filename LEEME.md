@@ -1,4 +1,4 @@
-# Laboratorio 3D de placas base GIGABYTE / MSI · Versión 5
+# Laboratorio 3D de placas base GIGABYTE / MSI / ASUS · Versión 6
 
 Simulador educativo de MOMA que funciona íntegramente en el navegador, incluso sin conexión a Internet.
 
@@ -21,6 +21,8 @@ Importante: el manual de la serie B760 documenta **cuatro variantes**. Se ha sel
 **MSI MPG B550 GAMING PLUS (MS-7C56):** socket AM4, chipset AMD B550 bajo disipador, 4 DIMM DDR4 hasta 128 GB, dos PCIe x16 físicas, dos PCIe x1, 2 M.2, seis SATA 6 Gb/s, ATX 24 + EPS 8 pines, UEFI AMI, puertos USB y audio del panel trasero e internos. Catálogo de 27 componentes identificables. Datos contrastados con el manual MSI suministrado (edición 2024/01), especialmente páginas 17–20, 23, 26–43. El chip BIOS es documental, sin ubicación física verificable, por lo que se excluye de ambos niveles de evaluación.
 
 **GIGABYTE B850M GAMING X WIFI6E:** placa micro ATX de 24,4 × 24,4 cm, socket AM5, chipset AMD B850, cuatro ranuras DDR5 hasta 256 GB, dos M.2, cuatro SATA 6 Gb/s, alimentación ATX de 24 pines y CPU de 8 pines. Catálogo de 31 zonas explorables, panel trasero propio y pruebas de ambos niveles. La fotografía procede de la primera página de la presentación aportada. Se contrastó con el manual GIGABYTE de la serie B850M, revisión 1004, especialmente las páginas 4, 8–10 y 16–17. La presentación llama B650 al chipset, pero el manual confirma **B850**. La variante WIFI6E sí incorpora conectores de antena.
+
+**ASUS PRIME B550M-A/CSM:** placa micro ATX de 24,4 × 24,4 cm, socket AM4, chipset AMD B550, cuatro DIMM DDR4 hasta 128 GB, una ranura PCIe x16, dos PCIe x1, dos M.2 y cuatro SATA 6 Gb/s. El catálogo incluye fichas, geometría, panel trasero y las dos pruebas. La ficha CSM de ASUS corresponde al programa comercial Corporate Stable Model y remite al manual **PRIME B550M-A E16550** aportado. La foto de la presentación muestra la variante **PRIME B550M-A (WI-FI)**; por eso la textura utilizada procede de la [fotografía oficial ASUS del modelo sin Wi-Fi](https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a/). La placa simulada no tiene antenas Wi-Fi y su panel trasero sigue las páginas 1-6 y 1-7 del manual.
 
 ## Modo exploración
 
@@ -52,11 +54,13 @@ En ambos niveles, al hacer clic en la placa se resalta el componente más cercan
 - `msi_texture.js`: fotografía rectificada MSI integrada.
 - `b850.js`: catálogo y geometría 3D de la B850M.
 - `b850_rear.js`: panel trasero esquemático de la B850M.
+- `asus.js`: catálogo y geometría de la PRIME B550M-A/CSM.
+- `asus_rear.js`: panel trasero esquemático ASUS.
 - `dual.js`: selector de placa y sustitución de geometría, fotografía y panel trasero.
-- `texture.js`, `b760_texture.js`, `msi_texture.js`, `b850_texture.js`: imágenes incrustadas para uso sin conexión.
+- `texture.js`, `b760_texture.js`, `msi_texture.js`, `b850_texture.js`, `asus_texture.js`: imágenes incrustadas para uso sin conexión.
 
 ## Alcance y limitaciones
 
-Es una reconstrucción visual didáctica **híbrida**: fotografía real de cada placa y geometrías WebGL en relieve. No es un modelo CAD medido ni un simulador de circuitos electrónicos. Las fotografías MSI y B850M proceden de las presentaciones aportadas; la B760 procede del PDF de la práctica 4.2. El panel trasero se representa mediante ilustraciones vectoriales basadas en los manuales.
+Es una reconstrucción visual didáctica **híbrida**: fotografía real de cada placa y geometrías WebGL en relieve. No es un modelo CAD medido ni un simulador de circuitos electrónicos. Las fotografías MSI y B850M proceden de las presentaciones aportadas; la B760 procede del PDF de la práctica 4.2 y la ASUS de su página oficial. El panel trasero se representa mediante ilustraciones vectoriales basadas en los manuales.
 
 El programa está diseñado para funcionar con WebGL y dispone de una vista alternativa si WebGL no está disponible.

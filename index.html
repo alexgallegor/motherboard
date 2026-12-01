@@ -13,7 +13,7 @@
     <div class="brand"><span class="brandmark"><svg viewBox="0 0 40 40" fill="none"><path d="M6 6h28v28H6zM12 12h16v16H12z" stroke="currentColor" stroke-width="1.8"/><path d="M2 13h4M2 20h4M2 27h4M34 13h4M34 20h4M34 27h4M13 2v4M20 2v4M27 2v4M13 34v4M20 34v4M27 34v4" stroke="currentColor" stroke-width="1.8"/></svg></span><div><div class="brand-overline">LABORATORIO DE HARDWARE <span class="dot-separator">/</span> MOMA</div><h1>GIGABYTE <span id="boardTitle">GA-780T-D3L</span></h1></div></div>
     <div class="header-scene"><span class="scene-kicker"><span class="live-square"></span> ESCENA 3D / WEBGL</span><strong>Exploración de placa base</strong><small>Rotación · acercamiento · identificación</small></div>
     <nav class="mode-switch" aria-label="Modalidad de trabajo"><button type="button" id="exploreModeBtn" class="mode-btn active" aria-pressed="true">Explorar</button><button type="button" id="quizModeBtn" class="mode-btn" aria-pressed="false">Modo prueba</button></nav>
-    <div class="header-meta"><label class="board-picker">PLACA <select id="boardSelect" aria-label="Seleccionar placa base"><option value="ga780">GA-780T-D3L · AMD DDR3</option><option value="b760">B760 GAMING X DDR4 · Intel</option><option value="msi">MSI MPG B550 GAMING PLUS · AMD DDR4</option><option value="b850">B850M GAMING X WIFI6E · AMD DDR5</option></select></label><span class="status"><span class="status-led"></span> Ejecución en navegador</span><span class="rev" id="boardRev">REV. 3.1</span><button id="helpBtn" class="icon-button" title="Mostrar ayuda" aria-label="Mostrar ayuda">?</button></div>
+    <div class="header-meta"><label class="board-picker">PLACA <select id="boardSelect" aria-label="Seleccionar placa base"><option value="ga780">GA-780T-D3L · AMD DDR3</option><option value="b760">B760 GAMING X DDR4 · Intel</option><option value="msi">MSI MPG B550 GAMING PLUS · AMD DDR4</option><option value="b850">B850M GAMING X WIFI6E · AMD DDR5</option><option value="asus">ASUS PRIME B550M-A/CSM · AMD DDR4</option></select></label><span class="status"><span class="status-led"></span> Ejecución en navegador</span><span class="rev" id="boardRev">REV. 3.1</span><button id="helpBtn" class="icon-button" title="Mostrar ayuda" aria-label="Mostrar ayuda">?</button></div>
   </header>
   <aside class="library" aria-label="Biblioteca de componentes">
     <div class="panel-head"><div><div class="eyebrow">EXPLORADOR</div><h2>Componentes</h2></div><span class="count" id="componentCount">20</span></div>
@@ -81,7 +81,7 @@
             <text x="135" y="77">USB 2.0</text><text x="135" y="337">PS/2</text><text x="373" y="83">LPT</text><text x="376" y="330">COM</text><text x="577" y="260">S/PDIF</text><text x="700" y="320">USB 2.0</text><text x="840" y="71">RJ-45</text><text x="989" y="65">AUDIO</text>
           </g>
           </svg>
-          <div id="rearB760Wrap" hidden></div><div id="rearMSIWrap" hidden></div><div id="rearB850Wrap" hidden></div>
+          <div id="rearB760Wrap" hidden></div><div id="rearMSIWrap" hidden></div><div id="rearB850Wrap" hidden></div><div id="rearASUSWrap" hidden></div>
         </div>
         <div id="rearPortInfo" class="rear-port-info"><span class="rear-info-dot"></span><div><strong>Seleccione un conector</strong><span>Información según el manual de la placa, página 19.</span></div></div>
         <div class="rear-footnote">Vista frontal esquemática de los conectores. Distribución basada en el manual oficial; dibujo vectorial de uso didáctico, no fotografía CAD.</div>
@@ -121,13 +121,16 @@
 <script src="b760_texture.js"></script>
 <script src="msi_texture.js"></script>
 <script src="b850_texture.js"></script>
+<script src="asus_texture.js"></script>
 <script src="board2.js"></script>
 <script src="msi.js"></script>
 <script src="b850.js"></script>
+<script src="asus.js"></script>
 <script src="app.js"></script>
 <script src="enhancements.js"></script>
 <script src="msi_rear.js"></script>
 <script src="b850_rear.js"></script>
+<script src="asus_rear.js"></script>
 <script src="dual.js"></script>
 </body>
 </html>

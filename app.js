@@ -64,6 +64,7 @@ function buildGeometry(){
  if(activeBoard==='b760')return buildB760Geometry();
  if(activeBoard==='msi')return buildMSIGeometry();
  if(activeBoard==='b850')return buildB850Geometry();
+ if(activeBoard==='asus')return buildASUSGeometry();
  // Base circuit board (material thickness and painted edges) 
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,C.board);
  // AM3+ socket, hinge and black retention frame
@@ -175,7 +176,7 @@ function drawFallback(){const ctx=glState.fallbackCtx,canvas=glState.canvas,r=ca
    affineImageTriangle(ctx,img,[source[0],source[2],source[3]],[screens[0],screens[2],screens[3]],crop);
  }
  // Bordes extruidos sobre la fotografía para visualizar el relieve desde una cámara oblicua.
- const ids=activeBoard==='b760'?['cpu','chipset','ram','pcie16','pcie1','atx','atx12','m2cpu','m2south','sata','battery']:(activeBoard==='msi'?['cpu','chipset','ram','pcie16','pcie3','atx','atx12','m2_1','m2_2','sata','battery']:(activeBoard==='b850'?['cpu','chipset','ram','pcie16','pcie4','atx','atx12','m2a','m2b','sata','battery']:['cpu','north','south','ram','pcie16','pci','atx','atx12','ide','sata','battery']));
+ const ids=activeBoard==='b760'?['cpu','chipset','ram','pcie16','pcie1','atx','atx12','m2cpu','m2south','sata','battery']:(activeBoard==='msi'?['cpu','chipset','ram','pcie16','pcie3','atx','atx12','m2_1','m2_2','sata','battery']:(activeBoard==='b850'?['cpu','chipset','ram','pcie16','pcie4','atx','atx12','m2a','m2b','sata','battery']:(activeBoard==='asus'?['cpu','chipset','ram','pcie16','pcie1a','atx','atx12','m2_1','m2_2','sata','battery']:['cpu','north','south','ram','pcie16','pci','atx','atx12','ide','sata','battery'])));
  for(let id of ids){const comp=COMPONENTS.find(c=>c.id===id);if(!comp)continue;const b=comp.b,y=Math.min(1.45,comp.a[2]);if(y<=BASE_Y+.15)continue;
   const bottom=[[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]].map(([u,v])=>project([toX(u),BASE_Y+.04,toZ(v)]));
   const upper=[[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]].map(([u,v])=>project([toX(u),y,toZ(v)]));
@@ -197,7 +198,7 @@ function cropComponent(c){if(!glState.img)return;const im=glState.img,padX=.055,
 function resetArt(){const d=$('detailArt');d.style.backgroundImage='';d.style.backgroundSize='';d.querySelector('svg').style.display='';}
 function choose(id,focus=true){selected=COMPONENTS.find(c=>c.id===id)||null;renderLibrary();renderDetail();if(selected&&focus)focusOn(selected)}
 function stepSelected(delta){let idx=selected?COMPONENTS.indexOf(selected):-1;choose(COMPONENTS[(idx+delta+COMPONENTS.length)%COMPONENTS.length].id)}
-function renderDetail(){const c=selected;if(!c){$('detailType').textContent=activeBoard==='b850'?'PLACA BASE MICRO ATX':'PLACA BASE ATX';$('detailTitle').textContent='Explora sus componentes';$('detailDescription').textContent='Selecciona cualquier elemento del modelo o utiliza el explorador de la izquierda para ver su identificación y características técnicas.';$('detailSpecs').innerHTML='';$('detailManual').hidden=true;$('focusBtn').disabled=true;$('slideNumber').textContent='/ 00';resetArt();return}
+function renderDetail(){const c=selected;if(!c){$('detailType').textContent=['b850','asus'].includes(activeBoard)?'PLACA BASE MICRO ATX':'PLACA BASE ATX';$('detailTitle').textContent='Explora sus componentes';$('detailDescription').textContent='Selecciona cualquier elemento del modelo o utiliza el explorador de la izquierda para ver su identificación y características técnicas.';$('detailSpecs').innerHTML='';$('detailManual').hidden=true;$('focusBtn').disabled=true;$('slideNumber').textContent='/ 00';resetArt();return}
  $('detailType').textContent=c.cat;$('detailTitle').textContent=c.name;$('detailDescription').textContent=c.desc;$('slideNumber').textContent=String(COMPONENTS.indexOf(c)+1).padStart(2,'0')+' / '+COMPONENTS.length;$('detailManual').hidden=false;$('manualText').textContent=`Manual técnico · pág. ${c.manual}`;$('focusBtn').disabled=false;const s=$('detailSpecs');s.innerHTML='';for(const [k,v] of c.spec){const row=document.createElement('div');row.className='spec-row';const key=document.createElement('div');key.className='spec-label';key.textContent=k;const value=document.createElement('div');value.className='spec-value';value.textContent=v;row.append(key,value);s.appendChild(row)}if(c.note){const row=document.createElement('p');row.className='spec-label';row.style.flex='none';row.textContent=c.note;s.appendChild(row)}cropComponent(c)}
 function focusOn(c){camera.tarTarget=[toX(c.a[0]),c.a[2]*.4,toZ(c.a[1])];let maxDim=Math.max((c.b[1]-c.b[0])*BOARD_W,(c.b[3]-c.b[2])*BOARD_D);camera.tarDist=clamp(maxDim*2.6,11,28);camera.tarEl=clamp(camera.tarEl,.42,1.3)}
 function home(){camera.tarTarget=[0,0,0];camera.tarAz=.52;camera.tarEl=1.04;camera.tarDist=FIT_DIST;selected=null;hovered=null;renderLibrary();renderDetail();setActiveView('isometricBtn');$('viewLabel').textContent='PERSPECTIVA'}

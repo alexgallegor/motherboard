@@ -57,6 +57,17 @@
       ['Conectores de ventilación',['cpufan','sysfan']],
       ['Conector del panel frontal',['fpanel']],
       ['Chip de la BIOS',['bios']]
+    ],
+    asus:[
+      ['Socket del procesador',['cpu']],
+      ['Chipset AMD B550',['chipset']],
+      ['Zócalos de memoria RAM',['ram']],
+      ['Ranuras de expansión PCI Express',['pcie16','pcie1a','pcie1b']],
+      ['Puertos SATA o ranuras M.2',['sata','m2_1','m2_2']],
+      ['Puertos USB traseros o internos',['usbrear','usb32front','usb2front']],
+      ['Conexiones de la fuente de alimentación',['atx','atx12']],
+      ['Conectores de ventilación',['cpufan','chafan']],
+      ['Conector del panel frontal',['fpanel']]
     ]
   };
 
@@ -205,6 +216,7 @@
     if(byId('b760RearLabels'))byId('b760RearLabels').hidden=!rearLabelsVisible;
     if(byId('msiRearLabels'))byId('msiRearLabels').hidden=!rearLabelsVisible;
     if(byId('b850RearLabels'))byId('b850RearLabels').hidden=!rearLabelsVisible;
+    if(byId('asusRearLabels'))byId('asusRearLabels').hidden=!rearLabelsVisible;
     byId('rearSvg').classList.toggle('with-labels',rearLabelsVisible);
     byId('rearLabelsBtn').textContent=rearLabelsVisible?'Ocultar nombres':'Mostrar nombres';
     byId('rearLabelsBtn').setAttribute('aria-pressed',String(rearLabelsVisible));
@@ -213,7 +225,7 @@
     if(quiz.mode!=='explore')return;
     byId('rearView').querySelectorAll('.rear-port.selected').forEach(g=>g.classList.remove('selected'));
     el.classList.add('selected');
-    const [title,desc]=(activeBoard==='b850'?B850_REAR_INFO:(activeBoard==='msi'?MSI_REAR_INFO:(activeBoard==='b760'?B760_REAR_INFO:REAR_INFO)))[key]||['Conector',''];
+    const [title,desc]=(activeBoard==='asus'?ASUS_REAR_INFO:(activeBoard==='b850'?B850_REAR_INFO:(activeBoard==='msi'?MSI_REAR_INFO:(activeBoard==='b760'?B760_REAR_INFO:REAR_INFO))))[key]||['Conector',''];
     const info=byId('rearPortInfo');
     info.querySelector('strong').textContent=title;
     info.querySelector('span:last-child').textContent=desc;
@@ -254,7 +266,7 @@
     quiz.difficulty=difficulty;quiz.mode='active';
     const candidates=difficulty==='basic'
       ?BASIC_BY_BOARD[activeBoard].map(([label,valid])=>({prompt:`Localiza: ${label}`,valid,canonical:valid[0]}))
-      :(activeBoard==='b850'?B850_ADVANCED_POOL:(activeBoard==='msi'?MSI_ADVANCED_POOL:(activeBoard==='b760'?B760_ADVANCED_POOL:ADVANCED_GA780))).filter(id=>COMPONENTS.some(c=>c.id===id)).map(id=>{
+      :(activeBoard==='asus'?ASUS_ADVANCED_POOL:(activeBoard==='b850'?B850_ADVANCED_POOL:(activeBoard==='msi'?MSI_ADVANCED_POOL:(activeBoard==='b760'?B760_ADVANCED_POOL:ADVANCED_GA780)))).filter(id=>COMPONENTS.some(c=>c.id===id)).map(id=>{
         const c=COMPONENTS.find(x=>x.id===id);return {prompt:`Localiza: ${c.name}`,valid:[id],canonical:id};
        });
     quiz.questions=shuffle(candidates).slice(0,5);quiz.answers=[];quiz.index=0;quiz.candidates=[];quiz.alternative=0;

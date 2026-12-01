@@ -7,6 +7,7 @@
  const B_BOARD={width:24.4,depth:30.5,rev:'1.0',manual:'B760 GX Series, rev. 1302',name:'B760 GAMING X DDR4'};
  const M_BOARD={width:24.4,depth:30.5,rev:'MS-7C56',manual:'MSI MPG B550 GAMING PLUS, 2024/01',name:'MPG B550 GAMING PLUS'};
  const B850_BOARD={width:24.4,depth:24.4,rev:'1004 (manual)',manual:'GIGABYTE B850M GAMING X WIFI6E, rev. 1004',name:'B850M GAMING X WIFI6E',form:'mATX'};
+ const ASUS_BOARD={width:24.4,depth:24.4,rev:'E16550 (manual)',manual:'ASUS PRIME B550M-A, edición E16550',name:'PRIME B550M-A/CSM',form:'mATX'};
  let board=GA_BOARD;
  const b760SVG=`<svg id="rearB760Svg" viewBox="0 0 1150 400" role="img" aria-label="Vista frontal del panel trasero de GIGABYTE B760 GAMING X DDR4" xmlns="http://www.w3.org/2000/svg">
  <defs><linearGradient id="bMetal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#d4dee2"/><stop offset=".45" stop-color="#6e8796"/><stop offset="1" stop-color="#b9c7d0"/></linearGradient><linearGradient id="bUsb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a2938"/><stop offset="1" stop-color="#020b15"/></linearGradient></defs>
@@ -26,12 +27,17 @@
  const bSvg=get('rearB760Svg');
  const mWrap=get('rearMSIWrap');mWrap.innerHTML=MSI_REAR_SVG;const mSvg=get('rearMSISvg');
  const b850Wrap=get('rearB850Wrap');b850Wrap.innerHTML=B850_REAR_SVG;const b850Svg=get('rearB850Svg');
+ const asusWrap=get('rearASUSWrap');asusWrap.innerHTML=ASUS_REAR_SVG;const asusSvg=get('rearASUSSvg');
  mSvg.querySelectorAll('.rear-port').forEach(el=>{el.addEventListener('click',()=>window.inspectRearPort(el.dataset.rear,el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.inspectRearPort(el.dataset.rear,el)}})});
  bSvg.querySelectorAll('.rear-port').forEach(el=>{
    el.addEventListener('click',()=>window.inspectRearPort(el.dataset.rear,el));
    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.inspectRearPort(el.dataset.rear,el)}});
  });
  b850Svg.querySelectorAll('.rear-port').forEach(el=>{
+   el.addEventListener('click',()=>window.inspectRearPort(el.dataset.rear,el));
+   el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.inspectRearPort(el.dataset.rear,el)}});
+ });
+ asusSvg.querySelectorAll('.rear-port').forEach(el=>{
    el.addEventListener('click',()=>window.inspectRearPort(el.dataset.rear,el));
    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.inspectRearPort(el.dataset.rear,el)}});
  });
@@ -53,32 +59,34 @@
    glState.boardBuffer=b.buffer(gl);
  }
  function setBoard(which){
-   const toB=which==='b760',toM=which==='msi',to850=which==='b850';board=to850?B850_BOARD:(toM?M_BOARD:(toB?B_BOARD:GA_BOARD));
-   activeBoard=to850?'b850':(toM?'msi':(toB?'b760':'ga780'));BOARD_W=board.width;BOARD_D=board.depth;FIT_DIST=to850?58:(toM?62:(toB?63:58));
-   COMPONENTS=to850?B850_COMPONENTS:(toM?MSI_COMPONENTS:(toB?B760_COMPONENTS:GA_COMPONENTS));
-   BOARD_TEXTURE_DATA=to850?B850_TEXTURE_DATA:(toM?MSI_TEXTURE_DATA:(toB?SECOND_TEXTURE_DATA:GA_TEXTURE));
-   get('boardTitle').textContent=board.name;get('boardRev').textContent=to850?'MANUAL REV. 1004':'REV. '+board.rev;
+   const toB=which==='b760',toM=which==='msi',to850=which==='b850',toA=which==='asus';board=toA?ASUS_BOARD:(to850?B850_BOARD:(toM?M_BOARD:(toB?B_BOARD:GA_BOARD)));
+   activeBoard=toA?'asus':(to850?'b850':(toM?'msi':(toB?'b760':'ga780')));BOARD_W=board.width;BOARD_D=board.depth;FIT_DIST=(toA||to850)?58:(toM?62:(toB?63:58));
+   COMPONENTS=toA?ASUS_COMPONENTS:(to850?B850_COMPONENTS:(toM?MSI_COMPONENTS:(toB?B760_COMPONENTS:GA_COMPONENTS)));
+   BOARD_TEXTURE_DATA=toA?ASUS_TEXTURE_DATA:(to850?B850_TEXTURE_DATA:(toM?MSI_TEXTURE_DATA:(toB?SECOND_TEXTURE_DATA:GA_TEXTURE)));
+   get('boardTitle').textContent=board.name;get('boardRev').textContent=toA?'MANUAL E16550':(to850?'MANUAL REV. 1004':'REV. '+board.rev);
    get('footModel').textContent=board.name;get('footSize').textContent=`${board.form||'ATX'} · ${board.depth.toLocaleString('es-ES')} × ${board.width.toLocaleString('es-ES')} cm`;
-   get('footRev').textContent=to850?'MANUAL REV. 1004':'REVISIÓN '+board.rev;
+   get('footRev').textContent=toA?'MANUAL E16550':(to850?'MANUAL REV. 1004':'REVISIÓN '+board.rev);
    get('manualModel').textContent='Referencia: manual '+board.manual+'.';
-   get('rearSvg').style.display=(toB||toM||to850)?'none':'';wrap.hidden=!toB;mWrap.hidden=!toM;b850Wrap.hidden=!to850;
-   get('rearPortInfo').querySelector('span:last-child').textContent='Información según el manual, páginas '+(to850?'16–17':(toM?'23':(toB?'17–18':'19')))+'.';
+   get('rearSvg').style.display=(toB||toM||to850||toA)?'none':'';wrap.hidden=!toB;mWrap.hidden=!toM;b850Wrap.hidden=!to850;asusWrap.hidden=!toA;
+   get('rearPortInfo').querySelector('span:last-child').textContent='Información según el manual, páginas '+(toA?'1-6 y 1-7':(to850?'16–17':(toM?'23':(toB?'17–18':'19'))))+'.';
    get('rearPortInfo').querySelector('strong').textContent='Seleccione un conector';
    get('rearPortInfo').querySelectorAll('.rear-port.selected').forEach(e=>e.classList.remove('selected'));
    get('rearSvg').querySelectorAll('.rear-port.selected').forEach(e=>e.classList.remove('selected'));
    bSvg.querySelectorAll('.rear-port.selected').forEach(e=>e.classList.remove('selected'));
    mSvg.querySelectorAll('.rear-port.selected').forEach(e=>e.classList.remove('selected'));
    b850Svg.querySelectorAll('.rear-port.selected').forEach(e=>e.classList.remove('selected'));
+   asusSvg.querySelectorAll('.rear-port.selected').forEach(e=>e.classList.remove('selected'));
    get('rearB760LabelsHack')?.remove();
    get('rearB760Wrap').querySelector('#b760RearLabels').hidden=get('rearLabels').hidden;
    get('rearMSIWrap').querySelector('#msiRearLabels').hidden=get('rearLabels').hidden;
    get('rearB850Wrap').querySelector('#b850RearLabels').hidden=get('rearLabels').hidden;
+   get('rearASUSWrap').querySelector('#asusRearLabels').hidden=get('rearLabels').hidden;
    get('rearSvg').setAttribute('aria-label','Conectores traseros GA-780T-D3L');
-   get('rearView').querySelector('.rear-footnote').textContent=to850?'GIGABYTE B850M GAMING X WIFI6E: distribución según el manual rev. 1004, página 16. Ilustración didáctica.':(toM?'MSI MPG B550 GAMING PLUS: panel reproducido a partir del diagrama de la página 23 del manual. Vista esquemática, no fotografía CAD.':(toB?'Distribución adaptada al modelo B760 GAMING X DDR4 sin AX, según el manual técnico. Ilustración de uso didáctico.':'Vista frontal esquemática de los conectores. Distribución basada en el manual oficial; dibujo vectorial de uso didáctico, no fotografía CAD.'));
+   get('rearView').querySelector('.rear-footnote').textContent=toA?'ASUS PRIME B550M-A/CSM: distribución sin antenas Wi-Fi según el manual E16550, página 1-6. Ilustración didáctica.':(to850?'GIGABYTE B850M GAMING X WIFI6E: distribución según el manual rev. 1004, página 16. Ilustración didáctica.':(toM?'MSI MPG B550 GAMING PLUS: panel reproducido a partir del diagrama de la página 23 del manual. Vista esquemática, no fotografía CAD.':(toB?'Distribución adaptada al modelo B760 GAMING X DDR4 sin AX, según el manual técnico. Ilustración de uso didáctico.':'Vista frontal esquemática de los conectores. Distribución basada en el manual oficial; dibujo vectorial de uso didáctico, no fotografía CAD.')));
    selected=null;hovered=null;activeFilter='Todas';searchText='';get('search').value='';
    rebuildMesh();applyTexture(BOARD_TEXTURE_DATA);createTags();renderFilters();renderLibrary();renderDetail();home();
-   document.querySelector('.brand h1').firstChild.textContent=toM?'MSI ':'GIGABYTE ';
-   document.title='Laboratorio 3D · '+(toM?'MSI ':'GIGABYTE ')+board.name;
+   document.querySelector('.brand h1').firstChild.textContent=toA?'ASUS ':(toM?'MSI ':'GIGABYTE ');
+   document.title='Laboratorio 3D · '+(toA?'ASUS ':(toM?'MSI ':'GIGABYTE '))+board.name;
  }
  const selector=get('boardSelect');selector.onchange=()=>{
    if(document.body.classList.contains('quiz-mode')){
