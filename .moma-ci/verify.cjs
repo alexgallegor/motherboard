@@ -44,3 +44,11 @@ const map={
 };
 for(const [file,call] of Object.entries(map)) assert(read(file).includes(call),'No se usa socket nuevo en '+file);
 assert(read('precision.js').includes('socketGraphic()'),'Falta ficha ampliada de CPU');
+
+const io3d=read('io3d.js');
+for(const call of ['function rearIOGeometry','function frontPanelPins3D','function sataPortLabels3D','function renderSataPortLabels3D'])assert(io3d.includes(call),'Falta '+call);
+for(const board of ['ga780','b760','msi','b850','asus','aorus'])assert(io3d.includes(board+':'),'Sin perfil trasero de '+board);
+assert(!read('index.html').includes('id="rearBtn"'),'El botón trasero sigue visible');
+assert(read('index.html').includes('src="io3d.js"'),'No carga la geometría 3D');
+assert(read('app.js').includes('rearIOGeometry();frontPanelPins3D();'),'La escena inicial no incorpora el panel 3D');
+assert(read('dual.js').includes('rearIOGeometry();frontPanelPins3D();'),'Cambio de placa sin panel trasero');

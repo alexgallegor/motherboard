@@ -46,10 +46,16 @@ for(const [id,name] of boards){
      await page.locator('#precisionClose').click();
    }
    await page.locator('#resetBtn').click();
-   await page.locator('#rearBtn').click();
-   await expect(page.locator('#rearView')).toBeVisible();
-   await page.locator('#rearCloseBtn').click();
+   await expect(page.locator('#rearBtn')).toHaveCount(0);
    await expect(page.locator('#rearView')).toBeHidden();
+   const io=await page.evaluate(()=>window.io3DStatus);
+   expect(io.board).toBe(id);
+   expect(io.portGroups).toBeGreaterThan(4);
+   expect(io.frontPins).toBeGreaterThanOrEqual(19);
+   await page.locator('#sideBtn').click();
+   await expect(page.locator('#canvas3d')).toBeVisible();
+   await page.evaluate(()=>{camera.tarDist=24;camera.dist=24;});
+   await expect(page.locator('#sataEdgeLabels .sata-edge-label')).toHaveCount(id==='ga780'||id==='msi'?6:4);
    await info.attach('vista-'+id,{body:await page.locator('#stage').screenshot(),contentType:'image/png'});
  });
  for(const [level,button] of [['basic','basicStart'],['advanced','advancedStart']]){
