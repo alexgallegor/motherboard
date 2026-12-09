@@ -197,3 +197,19 @@
 .detail-lens[hidden]{display:none}
 .detail-illustration.lens-active{touch-action:none;cursor:crosshair}
 @media(max-width:630px){.pan-controls{left:8px;bottom:93px;grid-template-columns:repeat(3,28px);grid-template-rows:repeat(3,28px);gap:2px;padding:4px}.pan-controls button{font-size:16px}.detail-lens{width:112px;height:112px}}
+
+
+/* Detalles 3D de memoria y alimentación: ficha y ampliación */
+.precision-panel{margin:11px 0 15px;padding:9px;border:1px solid #335571;border-radius:12px;background:#0b1c2b;min-width:0}
+.precision-panel[hidden]{display:none}
+.precision-panel header,.precision-modal header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.precision-panel b{font-size:10px;letter-spacing:.11em;color:#bedcef}
+.precision-panel button,.precision-modal button{border:1px solid #436885;background:#19334b;color:#eaf5fe;border-radius:7px;padding:6px 10px;cursor:pointer}
+.precision-panel button:hover,.precision-panel button:focus-visible,.precision-modal button:hover{background:#26516d;outline:2px solid #75c4e8}
+.precision-image{border-radius:8px;overflow:hidden;background:#101c29}
+.precision-image svg{display:block;width:100%;height:auto;max-height:160px}
+.precision-panel p,.precision-modal p{font-size:11px;color:#acc4d7;line-height:1.45;margin:7px 3px 1px}
+.precision-modal{max-width:min(1000px,96vw);width:min(980px,96vw);border:1px solid #466a85;border-radius:16px;background:#0b1a2a;color:#ecf6fd;padding:17px;box-shadow:0 20px 70px #000b}
+.precision-modal::backdrop{background:#020a15b8;backdrop-filter:blur(4px)}
+.precision-modal strong{font-size:17px}
+.precision-modal svg{width:100%;height:auto;max-height:72vh;display:block;margin:13px 0 8px}

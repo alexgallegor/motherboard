@@ -58,8 +58,76 @@ class Mesh{
 const mesh=new Mesh();
 function box(u,v,du,dv,h,col,y=BASE_Y){mesh.box(toX(u),y+h/2,toZ(v),du*BOARD_W,h,dv*BOARD_D,col)}
 function cyl(u,v,r,h,col,y=BASE_Y){mesh.cylinder(toX(u),y+h/2,toZ(v),r,h,col)}
-function slot(u,v,du,dv,col,orientation,latch=true){const h=.44;box(u,v,du,dv,h,col);if(orientation==='x'){box(u,v,du*.97,dv*.42,.032,C.black,BASE_Y+.43);const pins=38;for(let i=0;i<pins;i++){const t=(i/(pins-1)-.5)*du*.91;box(u+t,v-.03*dv,du/pins*.35,dv*.22,.029,C.gold,BASE_Y+.454)}if(latch){box(u+du*.535,v,du*.035,dv*1.4,.32,col,BASE_Y+.18);box(u-du*.535,v,du*.02,dv*1.2,.27,col,BASE_Y+.18)}}else{box(u,v,du*.41,dv*.94,.028,C.black,BASE_Y+.44);const pins=42;for(let i=0;i<pins;i++){let t=(i/(pins-1)-.5)*dv*.89;box(u-.02*du,v+t,du*.22,dv/pins*.32,.03,C.gold,BASE_Y+.452)}if(latch){for(let s of [-1,1]){box(u,v+s*dv*.518,du*1.55,dv*.045,.47,C.white,BASE_Y+.11);box(u,v+s*dv*.525,du*.66,dv*.03,.52,col,BASE_Y+.11)}}}}
-function header(u,v,cols,rows,spacingU,spacingV,col=C.white){const du=(cols+.7)*spacingU,dv=(rows+.7)*spacingV;box(u,v,du,dv,.42,col);box(u,v,du*.67,dv*.75,.04,C.black2,BASE_Y+.415);for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)box(u+(i-(cols-1)/2)*spacingU,v+(j-(rows-1)/2)*spacingV,spacingU*.47,spacingV*.48,.07,C.gold,BASE_Y+.44)}
+function richRAM(u,v,du,dv,col,orientation,latch=true){
+  if(orientation!=='z'){
+    const h=.44;box(u,v,du,dv,h,col);
+    box(u,v,du*.97,dv*.42,.032,C.black,BASE_Y+.43);
+    for(let i=0;i<38;i++){const t=(i/37-.5)*du*.91;box(u+t,v-.03*dv,du/38*.35,dv*.22,.029,C.gold,BASE_Y+.454)}
+    if(latch){box(u+du*.535,v,du*.035,dv*1.4,.32,col,BASE_Y+.18);box(u-du*.535,v,du*.02,dv*1.2,.27,col,BASE_Y+.18)}
+    return;
+  }
+  // Zócalo DIMM específico: canal, dos hileras de contactos y dos clips articulados.
+  const metal=[.82,.70,.46],shine=[.94,.83,.65],clip=activeBoard==='ga780'?C.white:col;
+  box(u,v,du,dv,.56,col);
+  box(u,v,du*.63,dv*.95,.023,C.black,BASE_Y+.561);
+  for(const s of [-1,1]){
+    box(u+s*du*.405,v,du*.18,dv*.93,.17,col,BASE_Y+.543);
+    box(u+s*du*.315,v,du*.034,dv*.88,.034,C.darkSilver,BASE_Y+.697);
+  }
+  const key=activeBoard==='ga780'?.115:activeBoard==='b850'?-.09:.045;
+  for(let i=0;i<54;i++){
+    const t=(i/53-.5)*dv*.90;
+    if(Math.abs(t/dv-key)<.023)continue;
+    for(const s of [-1,1]){
+      const x=u+s*du*.196;
+      box(x,v+t,du*.12,dv/54*.43,.030,i%7===0?shine:metal,BASE_Y+.583);
+      if(i%4===0)box(x+s*du*.023,v+t,du*.035,dv/54*.27,.018,shine,BASE_Y+.616);
+    }
+  }
+  box(u,v+key*dv,du*.73,dv*.022,.15,col,BASE_Y+.563);
+  if(latch)for(const s of [-1,1]){
+    const end=v+s*dv*.510;
+    box(u,end,du*1.45,dv*.040,.45,clip,BASE_Y+.21);
+    box(u,end+s*dv*.025,du*1.36,dv*.026,.19,clip,BASE_Y+.59);
+    box(u,end+s*dv*.041,du*1.2,dv*.018,.065,C.lightSilver,BASE_Y+.79);
+    box(u,end-s*dv*.021,du*.78,dv*.030,.095,C.black2,BASE_Y+.64);
+    cyl(u,end-s*dv*.026,Math.min(du*BOARD_W*.18,.12),.15,C.darkSilver,BASE_Y+.35);
+  }
+}
+function richPower(u,v,cols,rows,spacingU,spacingV,col){
+  const du=(cols+.85)*spacingU,dv=(rows+.85)*spacingV;
+  const rim=col.map(x=>Math.min(.94,x*.78+.16));
+  const inside=[.025,.032,.043],metal=[.70,.63,.52];
+  // Carcasa hembra elevada y alveolos individuales con paredes visibles.
+  box(u,v,du*1.07,dv*1.11,.73,col);
+  box(u,v,du*.93,dv*.92,.02,inside,BASE_Y+.727);
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+    const x=u+(i-(cols-1)/2)*spacingU,z=v+(j-(rows-1)/2)*spacingV;
+    const w=spacingU*.79,d=spacingV*.79;
+    box(x,z,w*.72,d*.72,.020,inside,BASE_Y+.736);
+    box(x-w*.42,z,w*.15,d*.9,.20,rim,BASE_Y+.74);
+    box(x+w*.42,z,w*.15,d*.9,.20,rim,BASE_Y+.74);
+    box(x,z-d*.42,w*.85,d*.15,.20,rim,BASE_Y+.74);
+    box(x,z+d*.42,w*.85,d*.15,.20,rim,BASE_Y+.74);
+    box(x,z,w*.23,d*.28,.018,metal,BASE_Y+.759);
+    if((i+j)%3===0)box(x+w*.17,z+d*.12,w*.13,d*.14,.021,C.gold,BASE_Y+.765);
+  }
+  // Uña de anclaje en el lado largo del conector.
+  if(rows>=8){
+    box(u-du*.59,v,du*.14,dv*.61,.37,col,BASE_Y+.49);
+    box(u-du*.64,v,du*.20,dv*.30,.11,rim,BASE_Y+.78);
+  }else{
+    box(u,v+dv*.61,du*.53,dv*.17,.36,col,BASE_Y+.49);
+    box(u,v+dv*.67,du*.30,dv*.13,.11,rim,BASE_Y+.78);
+  }
+}
+function slot(u,v,du,dv,col,orientation,latch=true){return richRAM(u,v,du,dv,col,orientation,latch)}
+function header(u,v,cols,rows,su,sv,col=C.white){
+  if((cols===2&&rows===12)||(cols===4&&rows===2)||(cols===2&&rows===2))return richPower(u,v,cols,rows,su,sv,col);
+  const du=(cols+.7)*su,dv=(rows+.7)*sv;
+  box(u,v,du,dv,.42,col);box(u,v,du*.67,dv*.75,.04,C.black2,BASE_Y+.415);
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)box(u+(i-(cols-1)/2)*su,v+(j-(rows-1)/2)*sv,su*.47,sv*.48,.07,C.gold,BASE_Y+.44);
+}
 function buildGeometry(){
  if(activeBoard==='b760')return buildB760Geometry();
  if(activeBoard==='msi')return buildMSIGeometry();

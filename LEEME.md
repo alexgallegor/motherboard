@@ -1,4 +1,4 @@
-# Laboratorio 3D de placas base GIGABYTE / MSI / ASUS · Versión 7
+# Laboratorio 3D de placas base GIGABYTE / MSI / ASUS · Versión 8
 
 Simulador educativo de MOMA que funciona íntegramente en el navegador, incluso sin conexión a Internet.
 
@@ -62,6 +62,10 @@ En ambos niveles, al hacer clic en la placa se resalta el componente más cercan
 - `aorus_rear.js`: panel trasero esquemático AORUS.
 - `dual.js`: selector de placa y sustitución de geometría, fotografía y panel trasero.
 - `texture.js`, `b760_texture.js`, `msi_texture.js`, `b850_texture.js`, `asus_texture.js`, `aorus_texture.js`: imágenes incrustadas para uso sin conexión.
+
+## Detalle mejorado de RAM y alimentación (versión 8)
+
+Los seis perfiles comparten geometrías específicas para los zócalos RAM: canal central, dos filas de contactos, muesca y pestañas de retención. Los conectores ATX y CPU/EPS representan cavidades hembra individuales y cierre mecánico; se respetan los 24, 8 y 4 contactos según el modelo. En la ficha se conserva la fotografía completa y se añade un detalle vectorial ampliable. Son representaciones educativas, no esquemas eléctricos ni dimensiones CAD. Todo sigue funcionando sin conexión, con el mismo motor WebGL.
 
 ## Alcance y limitaciones
 
