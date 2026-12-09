@@ -46,7 +46,7 @@ function buildASUSGeometry(){
  slot(.45,.755,.53,.026,black,'x',true);for(const v of [.85,.93])slot(.29,v,.18,.02,black,'x',false);
  for(const v of [.66,.89])box(.61,v,.018,.055,.12,black);
  box(.72,.79,.15,.11,.82,silver);for(let i=0;i<8;i++)box(.66+i*.017,.79,.007,.08,.05,metal,BASE_Y+.82);
- for(const u of [.72,.78,.84,.90])sataDataPort3D(u,.972,.065,.028,black,'bottom');
+ for(const u of [.72,.78,.84,.90])sataDataPort3D(u,.972,.053,.028,black,'bottom');
  header(.965,.44,2,12,.011,.014,black);header(.23,.035,4,2,.014,.014,black);
  header(.96,.62,2,10,.008,.007,black);for(const u of [.60,.69])header(u,.98,5,2,.009,.006,black);
  for(const [u,v] of [[.68,.035],[.75,.035],[.59,.98],[.70,.98],[.85,.98]])header(u,v,4,1,.009,.008,black);
