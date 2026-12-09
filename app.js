@@ -138,7 +138,7 @@ function richRAM(u,v,du,dv,col,orientation,latch=true){
     box(u,end+s*dv*.018,du*1.02,dv*.030,.34,clip,BASE_Y+.50);
     box(u,end+s*dv*.034,du*1.48,dv*.018,.14,clip,BASE_Y+.84);
     box(u,end+s*dv*.040,du*1.05,dv*.012,.040,light,BASE_Y+.980);
-    box(u,end-s*dv*.004,du*.71,dv*.018,.15,clip,BASE_Y+.65);
+    box(u,end-s*dv*.006,du*.71,dv*.018,.15,clip,BASE_Y+.65);
     cyl(u,end-s*dv*.018,Math.min(du*BOARD_W*.20,.112),.055,C.darkSilver,BASE_Y+.50);
   }
 }
@@ -165,7 +165,7 @@ function richPower(u,v,cols,rows,spacingU,spacingV,col){
     box(u-du*.59,v,du*.14,dv*.61,.29,col,BASE_Y+.49);
     box(u-du*.64,v,du*.20,dv*.30,.11,rim,BASE_Y+.78);
   }else{
-    box(u,v+dv*.61,du*.53,dv*.17,.29,col,BASE_Y+.49);
+    box(u,v+dv*.64,du*.53,dv*.17,.29,col,BASE_Y+.49);
     box(u,v+dv*.67,du*.30,dv*.13,.11,rim,BASE_Y+.78);
   }
 }
@@ -202,13 +202,13 @@ function ga780Build(){
     box(.600,.531,.334,.148,.57,C.darkSilver);
     for(let i=0;i<17;i++)box(.445+i*.019,.531,.011,.148,.92,i%2?C.silver:C.lightSilver,BASE_Y+.57);
     box(.600,.531,.052,.148,.035,[.82,.83,.84],BASE_Y+1.49);
-    cyl(.421,.595,.27,.23,C.lightSilver);
+    cyl(.421,.595,.22,.23,C.lightSilver);
     cyl(.790,.469,.27,.23,C.lightSilver);
   });
   P('south',()=>{
     box(.654,.773,.192,.113,.34,C.darkSilver);
     for(let i=0;i<12;i++)box(.564+i*.0163,.773,.0105,.113,.56,i%2?C.silver:C.lightSilver,BASE_Y+.34);
-    cyl(.546,.817,.27,.23,C.lightSilver);
+    cyl(.546,.817,.22,.23,C.lightSilver);
     cyl(.770,.725,.27,.23,C.lightSilver);
   });
   P('dimm-1',()=>slot(.850,.267,.035,.470,C.blue,'z'));
@@ -229,8 +229,8 @@ function ga780Build(){
     mesh.cylinder(toX(.826),BASE_Y+.085,toZ(.803),1.24,.17,C.black2,48);
     mesh.cylinder(toX(.826),BASE_Y+.285,toZ(.803),1.00,.23,[.77,.81,.82],48);
     mesh.cylinder(toX(.826),BASE_Y+.407,toZ(.803),.94,.014,[.82,.84,.83],48);
-    box(.891,.803,.013,.019,.17,C.darkSilver,BASE_Y+.13);
-    box(.879,.803,.017,.007,.055,C.lightSilver,BASE_Y+.34);
+    box(.898,.803,.013,.019,.17,C.darkSilver,BASE_Y+.13);
+    box(.879,.803,.017,.007,.055,C.lightSilver,BASE_Y+.40);
     box(.826,.803,.021,.004,.004,C.darkSilver,BASE_Y+.416);
     box(.826,.803,.0064,.013,.004,C.darkSilver,BASE_Y+.421);
   });
