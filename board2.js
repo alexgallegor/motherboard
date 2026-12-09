@@ -73,7 +73,7 @@ function buildB760Geometry(){
  // Principal 24 pines (2x12) y auxiliar 8 pines (2x4).
  header(.968,.215,2,12,.012,.014,blk);header(.293,.035,4,2,.015,.014,blk);
  // Panel frontal y USB internos.
- header(.905,.978,10,2,.008,.006,blk);
+ /* F_PANEL se dibuja en frontPanelPins3D() */
  for(const u of [.657,.737])header(u,.978,5,2,.010,.006,blk);
  header(.946,.385,2,8,.009,.009,blk);header(.952,.470,2,8,.009,.008,blk);
  // Conectores para ventiladores.

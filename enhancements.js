@@ -273,12 +273,12 @@
   function rearVisible(show){
     if(show && !rearOpen){selected=null;hovered=null;byId('hoverTip').hidden=true;renderLibrary();renderDetail()}
     rearOpen=show;byId('rearView').hidden=!show;stage.classList.toggle('is-rear',show);
-    byId('rearBtn').classList.toggle('active',show);
-    byId('rearBtn').setAttribute('aria-pressed',String(show));
+    byId('rearBtn')?.classList.toggle('active',show);
+    byId('rearBtn')?.setAttribute('aria-pressed',String(show));
     byId('viewLabel').textContent=show?'PANEL TRASERO':(byId('topBtn').classList.contains('active')?'VISTA SUPERIOR':byId('sideBtn').classList.contains('active')?'VISTA LATERAL':'PERSPECTIVA');
     if(!show){byId('rearView').querySelectorAll('.rear-port.selected').forEach(g=>g.classList.remove('selected'))}
   }
-  byId('rearBtn').onclick=()=>{if(quiz.mode!=='explore')return;rearVisible(!rearOpen)};
+  // Vista trasera en 3D: retirado el botón de pantalla separada.
   byId('rearCloseBtn').onclick=()=>rearVisible(false);
   byId('rearLabelsBtn').onclick=()=>{
     rearLabelsVisible=!rearLabelsVisible;byId('rearLabels').hidden=!rearLabelsVisible;

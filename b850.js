@@ -50,7 +50,7 @@ function buildB850Geometry(){
  for(const v of [.74,.83])box(.66,v,.019,.055,.12,black);
  for(const v of [.745,.805,.85,.89])box(.972,v,.065,.035,.56,black);
  header(.966,.36,2,12,.011,.014,black);header(.255,.035,4,2,.014,.015,black);
- header(.942,.615,2,10,.008,.006,black);header(.94,.934,2,9,.008,.006,black);
+ header(.942,.615,2,10,.008,.006,black);/* F_PANEL se dibuja en frontPanelPins3D() */
  for(const [u,v] of [[.63,.036],[.72,.035],[.958,.64],[.58,.982],[.84,.98]])header(u,v,4,1,.011,.008,black);
  for(const u of [.28,.38,.48,.58])header(u,.983,3,1,.008,.007,black);
  cyl(.304,.79,.92,.15,black);cyl(.304,.79,.8,.18,metal,BASE_Y+.14);

@@ -75,7 +75,7 @@ function buildMSIGeometry(){
  header(.955,.463,2,8,.010,.009,black);
  for(const u of [.454,.542])header(u,.985,5,2,.009,.006,black);
  header(.651,.983,2,10,.010,.006,black);
- header(.888,.984,10,2,.007,.006,black);
+ /* F_PANEL se dibuja en frontPanelPins3D() */
  for(const [u,v] of [[.710,.025],[.787,.030],[.936,.121],[.933,.176],[.953,.881],[.381,.983],[.290,.982],[.195,.135]])header(u,v,4,1,.010,.011,black);
  // Batería, chips, pequeñas bobinas y condensadores.
  cyl(.402,.727,1.11,.19,black);cyl(.402,.727,.97,.17,metal,BASE_Y+.18);cyl(.402,.727,.83,.013,[.84,.87,.89],BASE_Y+.36);

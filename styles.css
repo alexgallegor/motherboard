@@ -213,3 +213,9 @@
 .precision-modal::backdrop{background:#020a15b8;backdrop-filter:blur(4px)}
 .precision-modal strong{font-size:17px}
 .precision-modal svg{width:100%;height:auto;max-height:72vh;display:block;margin:13px 0 8px}
+
+/* Puertos traseros integrados; identificación contextual solo para los SATA laterales. */
+#sataEdgeLabels{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+#sataEdgeLabels[hidden]{display:none}
+.sata-edge-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;border:1px solid #65afc6;border-radius:4px;padding:2px 4px;background:#08263be8;color:#ddf6ff;font-size:9px;font-weight:800;letter-spacing:.025em;box-shadow:0 2px 7px #0007}
+.sata-edge-label[hidden]{display:none}

@@ -58,7 +58,7 @@
    const gl=glState.gl;
    if(glState.drawBuffer?.buffer)gl.deleteBuffer(glState.drawBuffer.buffer);
    if(glState.boardBuffer?.buffer)gl.deleteBuffer(glState.boardBuffer.buffer);
-   mesh.a=[];mesh.count=0;buildGeometry();glState.drawBuffer=mesh.buffer(gl);mesh.a=[];
+   mesh.a=[];mesh.count=0;buildGeometry();rearIOGeometry();frontPanelPins3D();glState.drawBuffer=mesh.buffer(gl);mesh.a=[];
    const b=new Mesh(),x=-BOARD_W/2,X=BOARD_W/2,z=-BOARD_D/2,Z=BOARD_D/2,y=BASE_Y+.01;
    b.tri([x,y,z],[x,y,Z],[X,y,Z],[0,1,0],[1,1,1],[[0,1],[0,0],[1,0]]);
    b.tri([x,y,z],[X,y,Z],[X,y,z],[0,1,0],[1,1,1],[[0,1],[1,0],[1,1]]);
@@ -92,7 +92,7 @@
    get('rearSvg').setAttribute('aria-label','Conectores traseros GA-780T-D3L');
    get('rearView').querySelector('.rear-footnote').textContent=toR?'GIGABYTE B550M AORUS PRO AX: panel según el manual rev. 1101, página 10. Fotografía de PCB rev. 1.0. Ilustración didáctica.':(toA?'ASUS PRIME B550M-A/CSM: distribución sin antenas Wi-Fi según el manual E16550, página 1-6. Ilustración didáctica.':(to850?'GIGABYTE B850M GAMING X WIFI6E: distribución según el manual rev. 1004, página 16. Ilustración didáctica.':(toM?'MSI MPG B550 GAMING PLUS: panel reproducido a partir del diagrama de la página 23 del manual. Vista esquemática, no fotografía CAD.':(toB?'Distribución adaptada al modelo B760 GAMING X DDR4 sin AX, según el manual técnico. Ilustración de uso didáctico.':'Vista frontal esquemática de los conectores. Distribución basada en el manual oficial; dibujo vectorial de uso didáctico, no fotografía CAD.'))));
    selected=null;hovered=null;activeFilter='Todas';searchText='';get('search').value='';
-   rebuildMesh();applyTexture(BOARD_TEXTURE_DATA);createTags();renderFilters();renderLibrary();renderDetail();home();
+   rebuildMesh();sataPortLabels3D();applyTexture(BOARD_TEXTURE_DATA);createTags();renderFilters();renderLibrary();renderDetail();home();
    document.querySelector('.brand h1').firstChild.textContent=toA?'ASUS ':(toM?'MSI ':'GIGABYTE ');
    document.title='Laboratorio 3D · '+(toA?'ASUS ':(toM?'MSI ':'GIGABYTE '))+board.name;
  }

@@ -102,7 +102,7 @@
           <button id="topBtn" title="Vista superior" class="tool-btn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg><span>Superior</span></button>
           <button id="sideBtn" title="Vista lateral" class="tool-btn"><svg viewBox="0 0 24 24"><path d="M2 10h20v5H2zM6 7v3M18 7v3M8 15v3M16 15v3"/></svg><span>Lateral</span></button>
         </div>
-        <button id="rearBtn" class="tool-btn rear-tool" title="Ver el panel trasero"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="7" cy="12" r="2"/><path d="M12 9h7M12 13h7M12 16h7"/></svg><span>Panel trasero</span></button>
+
         <div class="toolbar-group"><button id="zoomIn" class="tool-btn compact" title="Acercar" aria-label="Acercar">+</button><button id="zoomOut" class="tool-btn compact" title="Alejar" aria-label="Alejar">−</button><button id="resetBtn" class="tool-btn compact" title="Restablecer vista" aria-label="Restablecer vista"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button></div>
         <button id="labelsToggle" class="tool-btn label-toggle active" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10h10M7 14h7"/></svg><span>Etiquetas</span></button>
       </div>
@@ -122,7 +122,7 @@
   </aside>
   <footer class="footer"><div><span class="online-dot"></span> MOTOR WEBGL SIN DEPENDENCIAS EXTERNAS</div><div><span id="footModel">GA-780T-D3L</span> <span class="footer-sep">/</span> <span id="footSize">ATX · 30,5 × 19 cm</span> <span class="footer-sep">/</span> <span id="footRev">REVISIÓN 3.1</span></div></footer>
 </div>
-<dialog id="helpDialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form><div class="eyebrow">GUÍA RÁPIDA</div><h2>Cómo explorar la placa</h2><p>El modelo combina una fotografía rectificada de la placa real con geometrías WebGL en relieve. Permite reconocer físicamente sus conectores, zócalos y circuitos.</p><div class="help-grid"><div><b>Ratón o dedo</b><p>Arrastrar: girar la cámara. Rueda o gesto de pinza: zoom.</p></div><div><b>Componentes</b><p>Haz clic en un elemento o selecciónalo en el listado. Se abrirá su ficha y podrás acercarte. Pulsa «Lupa» sobre la fotografía y mueve el cursor o el dedo para ver detalles.</p></div><div><b>Teclado</b><p>R: restablecer · 1: perspectiva · 2: superior · 3: lateral · W/A/S/D: mover placa · Esc: anular selección · ←/→: componente anterior/siguiente.</p></div><div><b>Uso sin conexión</b><p>No se necesitan servidores ni Internet. Abre index.html en un navegador moderno.</p></div></div><p><b>Panel trasero:</b> abre la vista frontal ampliada con su botón. Los nombres aparecen solo si pulsas «Mostrar nombres».</p><p><b>Modo prueba:</b> cinco localizaciones aleatorias, una respuesta por pregunta y evaluación final, sin pistas durante la selección.</p><p class="legal-note">Reconstrucción visual didáctica, no modelo CAD metrológico ni simulación eléctrica. La cara inferior y las alturas se han aproximado a partir de una fotografía y el manual.</p></dialog>
+<dialog id="helpDialog" class="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Cerrar">×</button></form><div class="eyebrow">GUÍA RÁPIDA</div><h2>Cómo explorar la placa</h2><p>El modelo combina una fotografía rectificada de la placa real con geometrías WebGL en relieve. Permite reconocer físicamente sus conectores, zócalos y circuitos.</p><div class="help-grid"><div><b>Ratón o dedo</b><p>Arrastrar: girar la cámara. Rueda o gesto de pinza: zoom.</p></div><div><b>Componentes</b><p>Haz clic en un elemento o selecciónalo en el listado. Se abrirá su ficha y podrás acercarte. Pulsa «Lupa» sobre la fotografía y mueve el cursor o el dedo para ver detalles.</p></div><div><b>Teclado</b><p>R: restablecer · 1: perspectiva · 2: superior · 3: lateral · W/A/S/D: mover placa · Esc: anular selección · ←/→: componente anterior/siguiente.</p></div><div><b>Uso sin conexión</b><p>No se necesitan servidores ni Internet. Abre index.html en un navegador moderno.</p></div></div><p><b>Panel trasero:</b> gira la placa hasta observar las bocas de los conectores, modeladas en 3D sobre su borde. Los puertos traseros no llevan etiquetas. Los SATA laterales muestran su identificación al acercar la cámara.</p><p><b>Modo prueba:</b> cinco localizaciones aleatorias, una respuesta por pregunta y evaluación final, sin pistas durante la selección.</p><p class="legal-note">Reconstrucción visual didáctica, no modelo CAD metrológico ni simulación eléctrica. La cara inferior y las alturas se han aproximado a partir de una fotografía y el manual.</p></dialog>
 <script src="texture.js"></script>
 <script src="b760_texture.js"></script>
 <script src="msi_texture.js"></script>
@@ -135,6 +135,7 @@
 <script src="asus.js"></script>
 <script src="aorus.js"></script>
 <script src="cpu_socket.js"></script>
+<script src="io3d.js"></script>
 <script src="app.js"></script>
 <script src="enhancements.js"></script>
 <script src="msi_rear.js"></script>

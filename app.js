@@ -206,7 +206,7 @@ function buildGeometry(){
  // SATA: 2x3 bloques de conectores 7p
  for(let x of [.774,.87])for(let v of [.864,.901,.938]){box(x,v,.079,.024,.49,C.blue);box(x,v,.060,.012,.06,C.black,BASE_Y+.485);box(x,v-.006,.046,.003,.07,C.silver,BASE_Y+.47)}
  // Panel frontal y USB internos
- header(.822,.983,10,2,.008,.0065,C.black2);header(.436,.986,5,2,.013,.008,C.blueEdge);header(.615,.986,5,2,.013,.008,C.blueEdge);
+ /* El F_PANEL se dibuja en frontPanelPins3D() */header(.436,.986,5,2,.013,.008,C.blueEdge);header(.615,.986,5,2,.013,.008,C.blueEdge);
  // Pila CMOS: soporte negro, disco plateado y brillo
  cyl(.815,.813,1.13,.20,C.black2);cyl(.815,.813,1.01,.22,[.77,.81,.82],BASE_Y+.18);cyl(.815,.813,.79,.012,[.89,.90,.88],BASE_Y+.397);
  // Chips BIOS y controladores: encapsulados negros con pequeñas patas
@@ -222,12 +222,7 @@ function buildGeometry(){
  header(.08,.554,5,2,.012,.007,C.black2);
  // CLR_CMOS: dos pines visibles
  for(const u of [.442,.458]){box(u,.865,.006,.006,.22,C.gold);box(u,.865,.013,.009,.06,C.black2)}
- // I/O panel: volúmenes metálicos que sobresalen del borde izquierdo
- mesh.box(toX(-.026),1.10,toZ(.055),1.6,1.5,1.36,C.silver);
- mesh.box(toX(-.039),1.17,toZ(.215),1.66,1.15,3.1,[.67,.35,.51]);
- mesh.box(toX(-.021),1.08,toZ(.404),1.28,1.46,1.8,C.silver);
- mesh.box(toX(-.032),1.17,toZ(.493),1.47,1.48,1.98,C.silver);
- mesh.box(toX(-.013),.85,toZ(.55),1.25,1.25,1.0,C.lightSilver);
+ // Panel I/O integrado en rearIOGeometry(), sin cajas genéricas.
  // Orificios de fijación visibles sobre PCB
  for(const [u,v] of [[.084,.02],[.93,.055],[.07,.565],[.92,.61],[.075,.936],[.915,.97]]){cyl(u,v,.28,.04,C.silver,BASE_Y+.03);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)}
 }
@@ -242,7 +237,7 @@ function initGL(){const canvas=$('canvas3d'),gl=canvas.getContext('webgl',{alpha
 const vs=`attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute vec2 aUV;uniform mat4 uV;uniform mat4 uP;varying vec3 vN;varying vec3 vC;varying vec2 vUV;varying vec3 vP;void main(){vN=aN;vC=aC;vUV=aUV;vP=aP;gl_Position=uP*uV*vec4(aP,1.);}`;
 const fs=`precision mediump float;varying vec3 vN;varying vec3 vC;varying vec2 vUV;varying vec3 vP;uniform sampler2D uTex;uniform float uUseTexture;uniform vec3 uEye;void main(){vec3 n=normalize(vN);vec3 light=normalize(vec3(-.42,.82,.35));float diff=max(dot(n,light),0.);float illumination=.52+.45*diff;vec3 c=vC;float spec=pow(max(dot(reflect(-light,n),normalize(uEye-vP)),0.),28.);if(uUseTexture>.5){c=texture2D(uTex,vUV).rgb;illumination=.99;spec=0.;}vec3 outColor=c*illumination+vec3(.78,.84,.89)*spec*.16;gl_FragColor=vec4(outColor,1.);}`;
 const prog=makeProgram(gl,vs,fs);glState.program=prog;glState.loc={aP:gl.getAttribLocation(prog,'aP'),aN:gl.getAttribLocation(prog,'aN'),aC:gl.getAttribLocation(prog,'aC'),aUV:gl.getAttribLocation(prog,'aUV'),uV:gl.getUniformLocation(prog,'uV'),uP:gl.getUniformLocation(prog,'uP'),uTex:gl.getUniformLocation(prog,'uTex'),uUseTexture:gl.getUniformLocation(prog,'uUseTexture'),uEye:gl.getUniformLocation(prog,'uEye')};
- buildGeometry();glState.drawBuffer=mesh.buffer(gl);mesh.a=[];
+ buildGeometry();rearIOGeometry();frontPanelPins3D();glState.drawBuffer=mesh.buffer(gl);mesh.a=[];
  const b=new Mesh();const x=-BOARD_W/2,X=BOARD_W/2,z=-BOARD_D/2,Z=BOARD_D/2,y=BASE_Y+.01;
  b.tri([x,y,z],[x,y,Z],[X,y,Z],[0,1,0],[1,1,1],[[0,1],[0,0],[1,0]]);
  b.tri([x,y,z],[X,y,Z],[X,y,z],[0,1,0],[1,1,1],[[0,1],[1,0],[1,1]]);
@@ -255,7 +250,7 @@ const prog=makeProgram(gl,vs,fs);glState.program=prog;glState.loc={aP:gl.getAttr
 function useBuffer(buf){const gl=glState.gl,l=glState.loc;gl.bindBuffer(gl.ARRAY_BUFFER,buf.buffer);let stride=44;for(const [loc,size,offset] of [[l.aP,3,0],[l.aN,3,12],[l.aC,3,24],[l.aUV,2,36]]){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,stride,offset)}}
 function resize(){const gl=glState.gl;if(!gl&&!glState.fallbackCtx)return;let r=glState.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.floor(r.width*dpr)),h=Math.max(1,Math.floor(r.height*dpr));if(glState.canvas.width!==w||glState.canvas.height!==h){glState.canvas.width=w;glState.canvas.height=h;if(gl)gl.viewport(0,0,w,h)}glState.canvasW=r.width;glState.canvasH=r.height}
 let last=0;
-function frame(t){if(!glState.gl&&!glState.fallbackCtx)return;const dt=clamp((t-last)/16.667,0,3);last=t;let alpha=1-Math.pow(.82,dt);camera.az=lerp(camera.az,camera.tarAz,alpha);camera.el=lerp(camera.el,camera.tarEl,alpha);camera.dist=lerp(camera.dist,camera.tarDist,alpha);for(let i=0;i<3;i++)camera.target[i]=lerp(camera.target[i],camera.tarTarget[i],alpha);resize();draw();renderTags();let zl=Math.round(FIT_DIST/camera.dist*100)+' %';if($('zoomLabel').textContent!==zl)$('zoomLabel').textContent=zl;requestAnimationFrame(frame)}
+function frame(t){if(!glState.gl&&!glState.fallbackCtx)return;const dt=clamp((t-last)/16.667,0,3);last=t;let alpha=1-Math.pow(.82,dt);camera.az=lerp(camera.az,camera.tarAz,alpha);camera.el=lerp(camera.el,camera.tarEl,alpha);camera.dist=lerp(camera.dist,camera.tarDist,alpha);for(let i=0;i<3;i++)camera.target[i]=lerp(camera.target[i],camera.tarTarget[i],alpha);resize();draw();renderTags();renderSataPortLabels3D();let zl=Math.round(FIT_DIST/camera.dist*100)+' %';if($('zoomLabel').textContent!==zl)$('zoomLabel').textContent=zl;requestAnimationFrame(frame)}
 function draw(){if(glState.fallbackCtx){drawFallback();return}const gl=glState.gl,l=glState.loc,basis=cameraBasis(),view=viewMatrix(basis),proj=mPerspective(.74,glState.canvasW/glState.canvasH,.1,160);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(glState.program);gl.uniformMatrix4fv(l.uV,false,view);gl.uniformMatrix4fv(l.uP,false,proj);gl.uniform3fv(l.uEye,new Float32Array(basis.eye));gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,glState.texture);gl.uniform1i(l.uTex,0);
  gl.uniform1f(l.uUseTexture,0);useBuffer(glState.drawBuffer);gl.drawArrays(gl.TRIANGLES,0,glState.drawBuffer.count);
  gl.uniform1f(l.uUseTexture,1);useBuffer(glState.boardBuffer);gl.drawArrays(gl.TRIANGLES,0,glState.boardBuffer.count);
@@ -322,5 +317,5 @@ function attachEvents(){const canvas=$('canvas3d'),stage=$('stage');canvas.addEv
  let touches=new Map(),oldPinch=null;canvas.addEventListener('touchstart',e=>{for(let t of e.changedTouches)touches.set(t.identifier,[t.clientX,t.clientY]);if(touches.size===2){let a=[...touches.values()];oldPinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}},{passive:true});canvas.addEventListener('touchmove',e=>{for(let t of e.changedTouches)touches.set(t.identifier,[t.clientX,t.clientY]);if(touches.size===2){let a=[...touches.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(oldPinch)camera.tarDist=clamp(camera.tarDist*oldPinch/d,7,86);oldPinch=d}},{passive:true});canvas.addEventListener('touchend',e=>{for(let t of e.changedTouches)touches.delete(t.identifier);oldPinch=null});
  $('prevBtn').onclick=()=>stepSelected(-1);$('nextBtn').onclick=()=>stepSelected(1);$('search').oninput=e=>{searchText=e.target.value.toLocaleLowerCase('es').trim();renderLibrary()};$('resetBtn').onclick=home;$('showAllBtn').onclick=home;$('isometricBtn').onclick=()=>setView('iso');$('topBtn').onclick=()=>setView('top');$('sideBtn').onclick=()=>setView('side');$('zoomIn').onclick=()=>{camera.tarDist=clamp(camera.tarDist*.8,7,86)};$('zoomOut').onclick=()=>{camera.tarDist=clamp(camera.tarDist*1.25,7,86)};$('focusBtn').onclick=()=>{if(selected)focusOn(selected)};$('labelsToggle').onclick=e=>{showLabels=!showLabels;e.currentTarget.classList.toggle('active',showLabels);e.currentTarget.setAttribute('aria-pressed',showLabels?'true':'false')};$('helpBtn').onclick=()=>$('helpDialog').showModal();
  window.addEventListener('keydown',e=>{if(e.target?.tagName==='INPUT')return;let k=e.key.toLowerCase();if(k==='r')home();if(k==='1')setView('iso');if(k==='2')setView('top');if(k==='3')setView('side');if(k==='escape'&& !$('helpDialog').open)choose(null,false);if(k==='arrowright')stepSelected(1);if(k==='arrowleft')stepSelected(-1);if(k==='+')camera.tarDist=clamp(camera.tarDist*.80,7,86);if(k==='-')camera.tarDist=clamp(camera.tarDist*1.25,7,86)});}
-function main(){renderFilters();renderLibrary();createTags();attachEvents();try{initGL()}catch(err){$('loading').hidden=true;$('webglError').hidden=false;$('webglError').textContent='Error al preparar WebGL: '+err.message;console.error(err)}}
+function main(){sataPortLabels3D();renderFilters();renderLibrary();createTags();attachEvents();try{initGL()}catch(err){$('loading').hidden=true;$('webglError').hidden=false;$('webglError').textContent='Error al preparar WebGL: '+err.message;console.error(err)}}
 main();
