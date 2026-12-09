@@ -78,7 +78,7 @@ function richRAM(u,v,du,dv,col,orientation,latch=true){
     const h=.44;box(u,v,du,dv,h,col);
     box(u,v,du*.97,dv*.42,.032,C.black,BASE_Y+.43);
     for(let i=0;i<38;i++){const t=(i/37-.5)*du*.91;box(u+t,v-.03*dv,du/38*.35,dv*.22,.029,C.gold,BASE_Y+.454)}
-    if(latch){box(u+du*.535,v,du*.035,dv*1.4,.32,col,BASE_Y+.18);box(u-du*.535,v,du*.02,dv*1.2,.27,col,BASE_Y+.18)}
+    if(latch){box(u+du*.5175,v,du*.035,dv*1.4,.32,col,BASE_Y+.18);box(u-du*.510,v,du*.020,dv*1.2,.27,col,BASE_Y+.18)}
     return;
   }
   const p=dimmSocketProfile();
@@ -202,14 +202,14 @@ function ga780Build(){
     box(.600,.531,.334,.148,.57,C.darkSilver);
     for(let i=0;i<17;i++)box(.445+i*.019,.531,.011,.148,.92,i%2?C.silver:C.lightSilver,BASE_Y+.57);
     box(.600,.531,.052,.148,.035,[.82,.83,.84],BASE_Y+1.49);
-    cyl(.421,.595,.27,.15,C.lightSilver,BASE_Y+.08);
-    cyl(.790,.469,.27,.15,C.lightSilver,BASE_Y+.08);
+    cyl(.421,.595,.27,.23,C.lightSilver);
+    cyl(.790,.469,.27,.23,C.lightSilver);
   });
   P('south',()=>{
     box(.654,.773,.192,.113,.34,C.darkSilver);
     for(let i=0;i<12;i++)box(.564+i*.0163,.773,.0105,.113,.56,i%2?C.silver:C.lightSilver,BASE_Y+.34);
-    cyl(.546,.817,.27,.15,C.lightSilver,BASE_Y+.08);
-    cyl(.770,.725,.27,.15,C.lightSilver,BASE_Y+.08);
+    cyl(.546,.817,.27,.23,C.lightSilver);
+    cyl(.770,.725,.27,.23,C.lightSilver);
   });
   P('dimm-1',()=>slot(.850,.267,.035,.470,C.blue,'z'));
   P('dimm-2',()=>slot(.911,.267,.035,.470,C.blue,'z'));
@@ -262,7 +262,7 @@ function ga780Build(){
   P('audio',()=>header(.038,.546,5,2,.010,.007,C.black2));
   P('clr-cmos',()=>{for(const u of [.447,.464]){box(u,.863,.006,.006,.22,C.gold);box(u,.863,.013,.009,.06,C.black2)}});
   for(const [i,[u,v]] of [[.121,.018],[.896,.574],[.025,.573],[.893,.950],[.054,.973]].entries())
-    P('mount-'+i,()=>{cyl(u,v,.28,.04,C.silver,BASE_Y+.03);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)});
+    P('mount-'+i,()=>{cyl(u,v,.28,.07,C.silver);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)});
  }finally{mesh.box=originalBox;mesh.cylinder=originalCylinder}
  const eps=.025,intersects=(a,b)=>{
    if(Math.min(a.x+a.w/2,b.x+b.w/2)-Math.max(a.x-a.w/2,b.x-b.w/2)<=eps||
