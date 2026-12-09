@@ -58,7 +58,22 @@ class Mesh{
 const mesh=new Mesh();
 function box(u,v,du,dv,h,col,y=BASE_Y){mesh.box(toX(u),y+h/2,toZ(v),du*BOARD_W,h,dv*BOARD_D,col)}
 function cyl(u,v,r,h,col,y=BASE_Y){mesh.cylinder(toX(u),y+h/2,toZ(v),r,h,col)}
+function dimmSocketProfile(board=activeBoard){
+  // Memoria UDIMM de sobremesa: DDR3 240 contactos; DDR4/DDR5 288 contactos.
+  // El perfil modifica la geometría, sin representar un pinout eléctrico.
+  const profiles={
+    ga780:{generation:3,pins:240,key:.115,clip:"ivory"},
+    b760:{generation:4,pins:288,key:.045,clip:"black"},
+    msi:{generation:4,pins:288,key:.045,clip:"black"},
+    b850:{generation:5,pins:288,key:-.09,clip:"black"},
+    asus:{generation:4,pins:288,key:.045,clip:"graphite"},
+    aorus:{generation:4,pins:288,key:.045,clip:"black"}
+  };
+  if(!Object.prototype.hasOwnProperty.call(profiles,board))throw new Error("Perfil DIMM desconocido: "+board);
+  return {...profiles[board],contactsPerSide:profiles[board].pins/2};
+}
 function richRAM(u,v,du,dv,col,orientation,latch=true){
+  // Las ranuras de expansión PCIe/PCI conservan su geometría anterior.
   if(orientation!=='z'){
     const h=.44;box(u,v,du,dv,h,col);
     box(u,v,du*.97,dv*.42,.032,C.black,BASE_Y+.43);
@@ -66,32 +81,65 @@ function richRAM(u,v,du,dv,col,orientation,latch=true){
     if(latch){box(u+du*.535,v,du*.035,dv*1.4,.32,col,BASE_Y+.18);box(u-du*.535,v,du*.02,dv*1.2,.27,col,BASE_Y+.18)}
     return;
   }
-  // Zócalo DIMM específico: canal, dos hileras de contactos y dos clips articulados.
-  const metal=[.82,.70,.46],shine=[.94,.83,.65],clip=activeBoard==='ga780'?C.white:col;
-  box(u,v,du,dv,.56,col);
-  box(u,v,du*.63,dv*.95,.023,C.black,BASE_Y+.561);
+  const p=dimmSocketProfile();
+  const plastic=col;
+  const dark=col.map(c=>Math.max(.018,c*.57));
+  const lip=col.map(c=>Math.min(.88,c*.97+.060));
+  const light=col.map(c=>Math.min(.92,c*.84+.12));
+  const clip=p.clip==='ivory'?[.83,.87,.82]:p.clip==='graphite'?[.30,.35,.40]:lip;
+  const metal=[.67,.59,.43],shine=[.85,.78,.62];
+  // Base poco elevada, surco profundo y dos paredes portantes en lugar de un bloque macizo.
+  box(u,v,du*.96,dv*.953,.32,dark);
+  box(u,v,du*.55,dv*.917,.026,C.black,BASE_Y+.321);
   for(const s of [-1,1]){
-    box(u+s*du*.405,v,du*.18,dv*.93,.17,col,BASE_Y+.543);
-    box(u+s*du*.315,v,du*.034,dv*.88,.034,C.darkSilver,BASE_Y+.697);
-  }
-  const key=activeBoard==='ga780'?.115:activeBoard==='b850'?-.09:.045;
-  for(let i=0;i<54;i++){
-    const t=(i/53-.5)*dv*.90;
-    if(Math.abs(t/dv-key)<.023)continue;
-    for(const s of [-1,1]){
-      const x=u+s*du*.196;
-      box(x,v+t,du*.12,dv/54*.43,.030,i%7===0?shine:metal,BASE_Y+.583);
-      if(i%4===0)box(x+s*du*.023,v+t,du*.035,dv/54*.27,.018,shine,BASE_Y+.616);
+    box(u+s*du*.424,v,du*.182,dv*.933,.58,plastic,BASE_Y+.29);
+    box(u+s*du*.417,v,du*.15,dv*.910,.052,lip,BASE_Y+.854);
+    box(u+s*du*.308,v,du*.052,dv*.898,.10,dark,BASE_Y+.735);
+    // Nervios de refuerzo del moldeado, discretos y no superpuestos a los contactos.
+    for(let i=1;i<=8;i++){
+      const vv=v+(i/9-.5)*dv*.89;
+      box(u+s*du*.498,vv,du*.038,dv*.008,.17,light,BASE_Y+.53);
     }
   }
-  box(u,v+key*dv,du*.73,dv*.022,.15,col,BASE_Y+.563);
+  // Llave de polarización diferenciada por generación de memoria.
+  box(u,v+p.key*dv,du*.63,dv*.022,.54,plastic,BASE_Y+.34);
+  box(u,v+p.key*dv,du*.53,dv*.012,.035,lip,BASE_Y+.875);
+  // Contactos elásticos, empotrados en cada pared. Los dos tramos de cada contacto
+  // forman una pequeña lámina inclinada: geometría visible desde arriba y de perfil.
+  // Se reparten TODOS los contactos a ambos lados de la muesca, sin suprimir pines.
+  const lo=-.446,hi=.446,notch=.015;
+  const leftEnd=p.key-notch,rightStart=p.key+notch;
+  const leftLength=leftEnd-lo,rightLength=hi-rightStart;
+  const leftCount=Math.round(p.contactsPerSide*leftLength/(leftLength+rightLength));
+  const rightCount=p.contactsPerSide-leftCount;
+  const spring=(x0,y0,x1,y1,vv,half,s,color)=>{
+    const z0=toZ(vv-half),z1=toZ(vv+half);
+    mesh.face([toX(x0),y0,z0],[toX(x0),y0,z1],
+      [toX(x1),y1,z1],[toX(x1),y1,z0],norm([s*.23,1,0]),color);
+  };
+  for(let i=0;i<p.contactsPerSide;i++){
+    const left=i<leftCount;
+    const frac=left?(i+.5)/leftCount:(i-leftCount+.5)/rightCount;
+    const pos=left?lo+frac*leftLength:rightStart+frac*rightLength;
+    const pitch=(left?leftLength/leftCount:rightLength/rightCount)*dv;
+    const vv=v+pos*dv,half=pitch*.28;
+    for(const s of [-1,1]){
+      const root=u+s*du*.305,middle=u+s*du*.216,tip=u+s*du*.177;
+      const color=i%11===0?shine:metal;
+      spring(root,BASE_Y+.807,middle,BASE_Y+.57,vv,half,s,color);
+      spring(middle,BASE_Y+.57,tip,BASE_Y+.615,vv,half*.74,s,shine);
+    }
+  }
+  // Retenedores con eje, brazo giratorio y pequeña uña interior.
+  // En GA-780 se conservan las pestañas marfil; en placas modernas, las oscuras.
   if(latch)for(const s of [-1,1]){
-    const end=v+s*dv*.510;
-    box(u,end,du*1.45,dv*.040,.45,clip,BASE_Y+.21);
-    box(u,end+s*dv*.025,du*1.36,dv*.026,.19,clip,BASE_Y+.59);
-    box(u,end+s*dv*.041,du*1.2,dv*.018,.065,C.lightSilver,BASE_Y+.79);
-    box(u,end-s*dv*.021,du*.78,dv*.030,.095,C.black2,BASE_Y+.64);
-    cyl(u,end-s*dv*.026,Math.min(du*BOARD_W*.18,.12),.15,C.darkSilver,BASE_Y+.35);
+    const end=v+s*dv*.502;
+    box(u,end,du*1.27,dv*.041,.54,plastic,BASE_Y+.20);
+    box(u,end+s*dv*.018,du*1.02,dv*.030,.38,clip,BASE_Y+.49);
+    box(u,end+s*dv*.038,du*1.48,dv*.018,.14,clip,BASE_Y+.84);
+    box(u,end+s*dv*.044,du*1.05,dv*.012,.040,light,BASE_Y+.985);
+    box(u,end-s*dv*.026,du*.71,dv*.019,.15,clip,BASE_Y+.66);
+    cyl(u,end-s*dv*.018,Math.min(du*BOARD_W*.20,.112),.11,C.darkSilver,BASE_Y+.37);
   }
 }
 function richPower(u,v,cols,rows,spacingU,spacingV,col){

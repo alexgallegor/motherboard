@@ -25,18 +25,22 @@ for(const [id,name] of boards){
  test(id+' carga WebGL, RAM, alimentación y ficha',async({page},info)=>{
    await board(page,id,name);
    const v=await page.evaluate(()=>({
-     gl:!!glState.gl,triangles:glState.drawBuffer?.count||0,n:COMPONENTS.length,
+     gl:!!glState.gl,triangles:glState.drawBuffer?.count||0,n:COMPONENTS.length,ram:dimmSocketProfile(),
      ids:['ram','atx','atx12'].every(k=>COMPONENTS.some(c=>c.id===k))
    }));
    expect(v.n).toBeGreaterThan(15);
    expect(v.ids).toBe(true);
    expect(v.gl,'La geometría WebGL no se puede validar').toBe(true);
    expect(v.triangles).toBeGreaterThan(3000);
+   expect(v.ram.pins).toBe(id==='ga780'?240:288);
+   expect(v.ram.contactsPerSide).toBe(v.ram.pins/2);
+   expect(v.ram.generation).toBe(id==='ga780'?3:(id==='b850'?5:4));
    for(const comp of ['ram','atx','atx12']){
      await page.evaluate(id=>choose(id,false),comp);
      await expect(page.locator('#detailTitle')).not.toBeEmpty();
      await expect(page.locator('.precision-panel')).toBeVisible();
      await expect(page.locator('#precisionImage svg')).toBeVisible();
+     if(comp==='ram')await expect(page.locator('#precisionImage svg')).toContainText('DDR'+v.ram.generation);
      await page.locator('#precisionZoom').click();
      await expect(page.locator('.precision-modal')).toBeVisible();
      await page.locator('#precisionClose').click();
