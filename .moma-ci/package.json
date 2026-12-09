@@ -1,0 +1,13 @@
+{
+  "name": "moma-motherboard-ci",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "check:syntax": "node verify.cjs",
+    "test": "playwright test",
+    "check": "node verify.cjs && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

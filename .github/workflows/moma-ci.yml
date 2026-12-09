@@ -1,0 +1,63 @@
+name: MOMA checks
+on:
+  push:
+    branches: ['moma-web/**']
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: moma-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    name: Pruebas completas (seis placas)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Dependencias
+        run: cd .moma-ci && npm install --ignore-scripts --no-audit --no-fund
+      - name: Chromium
+        run: cd .moma-ci && npx playwright install --with-deps chromium
+      - name: Verificar sintaxis y archivos
+        run: cd .moma-ci && npm run check:syntax
+      - name: Probar las seis placas, WebGL y cuestionarios
+        run: cd .moma-ci && npm test
+      - name: Guardar evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: moma-playwright-${{ github.run_id }}
+          path: |
+            .moma-ci/test-results/
+            .moma-ci/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+  publish-after-green:
+    name: Fusionar solo con pruebas correctas
+    needs: [validate]
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'alexgallegor' &&
+      startsWith(github.head_ref, 'moma-web/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Fusionar solo tras la validación
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
