@@ -87,7 +87,8 @@ function rearIOGeometry(){
        circle(z,y,.09,[.75,.65,.39]);
      }
    }else if(kind==='spdif'){
-     const y=BASE_Y+.70;
+     // AORUS: salida óptica debajo de los dos jacks de la segunda columna.
+     const y=BASE_Y+(activeBoard==='aorus'?.26:.70);
      if(variant==='coax'){
        if(ga)mesh.box(bodyX(1.25,-.033),BASE_Y+.38,toZ(z),1.25,.76,.62,shell);
        ring(z,y,.25,edge,[.65,.47,.21]);
@@ -117,7 +118,7 @@ function frontPanelPins3D(){
  msi:{u:.899,v:.974,n:10,missing:1,extra:{u:.816,v:.974,n:4}},
  b850:{u:.865,v:.974,n:10,missing:1},
  asus:{u:.646,v:.974,n:5,missing:1},
- aorus:{u:.830,v:.981,n:10,missing:1}
+ aorus:{u:.830,v:.974,n:10,missing:1}
  }[activeBoard];
  if(!spec)throw Error("F_PANEL no localizado");
  if(window.io3DStatus)window.io3DStatus.frontPins=spec.n*2-Number(Boolean(spec.missing))+(spec.extra?spec.extra.n*2:0);
@@ -149,7 +150,7 @@ function sataPortLabels3D(){
  msi:{z:[.688,.718,.748,.778,.808,.838],x:[.960,.960,.960,.960,.960,.960],prefix:'SATA'},
  b850:{z:[.777,.815,.864,.902],x:[.960,.960,.960,.960],prefix:'SATA3'},
  asus:{x:[.72,.78,.84,.90],z:[.972,.972,.972,.972],prefix:'SATA6G'},
- aorus:{z:[.78,.84,.89,.94],prefix:'SATA3'}
+ aorus:{z:[.78,.84,.89,.94],x:[.960,.960,.960,.960],prefix:'SATA3'}
  }[activeBoard];
  if(!profiles)return;
  for(let i=0;i<profiles.z.length;i++){
