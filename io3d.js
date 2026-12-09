@@ -15,7 +15,15 @@ function rearIOGeometry(){
  let faceLayer=0;
  // En GA el conector ocupa el borde del PCB, con la boca hacia fuera.
  // Los cuerpos de distinto tipo de un bloque apilado tienen altura propia.
- const bodyX=(w,old)=>px+.035+w/2;
+ // Una chapa común estrecha en la parte posterior de cada columna de
+ // conectores representa la fijación del conjunto al PCB. Las bocas y sus
+ // cuerpos se mantienen separados; no se rellenan las aberturas.
+ const bodyWidth=1.48,bodyX=()=>px+.035+bodyWidth/2;
+ const supportTops=new Map();
+ const housing=(z,y,h,d,col)=>{
+   supportTops.set(z,Math.max(supportTops.get(z)||BASE_Y,y+h/2));
+   mesh.box(bodyX(),y,toZ(z),bodyWidth,h,d,col);
+ };
  const face=(z,y,w,h,col)=>{
    const a=toZ(z-w/2),b=toZ(z+w/2),lo=y-h/2,hi=y+h/2;
    const x=px-(faceLayer++)*.001;
@@ -24,7 +32,7 @@ function rearIOGeometry(){
  const rim=(z,y,w,h,body=shell)=>{
    const bottom=y-(h+.12)/2,low=bottom>BASE_Y&&bottom<BASE_Y+.40?BASE_Y:bottom;
    const high=y+(h+.12)/2;
-   mesh.box(bodyX(1.48,-.033),(low+high)/2,toZ(z),1.48,high-low,w*BOARD_D+.11,body);
+   housing(z,(low+high)/2,high-low,w*BOARD_D+.11,body);
    face(z,y,w,h,edge);
    face(z,y,w*.84,h*.77,inside);
  };
@@ -70,7 +78,7 @@ function rearIOGeometry(){
    }else if(kind==='ps2'){
      const stacked=!ga&&list.some(p=>p[0]==='stack'&&p[1]===z);
      const y=BASE_Y+(ga?1.48:stacked?1.32:.66);
-     mesh.box(bodyX(1.35,-.033),y,toZ(z),1.35,.90,1.08,shell);
+     housing(z,y,.90,1.08,shell);
      ring(z,y,.42,edge,[.13,.33,.32]);
      for(let i=0;i<6;i++)ring(z+Math.cos(i*Math.PI/3)*.011,y+Math.sin(i*Math.PI/3)*.13,.030,contact,inside);
    }else if(kind==='audio'){
@@ -78,14 +86,14 @@ function rearIOGeometry(){
      for(let i=0;i<count;i++){
        const y=BASE_Y+(ga?1.70:1.51)-(i%rows)*.67;
        const zz=z+(count>3?(Math.floor(i/rows)-.5)*.066:0);
-       mesh.box(bodyX(1.30,-.034),y,toZ(zz),1.30,.65,.76,shell);
+       housing(zz,y,.65,.76,shell);
        const colors=[[.20,.46,.78],[.27,.72,.37],[.79,.36,.57],[.75,.55,.22],[.26,.27,.29],[.43,.57,.72]];
        ring(zz,y,.22,edge,colors[i%colors.length]);
        circle(zz,y,.11,[.028,.034,.041]);
      }
    }else if(kind==='wifi'){
      for(const y of [BASE_Y+.60,BASE_Y+1.40]){
-       mesh.box(bodyX(1.30,-.032),y,toZ(z),1.30,.62,1.0,shell);
+       housing(z,y,.62,1.0,shell);
        ring(z,y,.26,[.80,.70,.42],inside);
        circle(z,y,.09,[.75,.65,.39]);
      }
@@ -93,7 +101,7 @@ function rearIOGeometry(){
      // AORUS: salida óptica debajo de los dos jacks de la segunda columna.
      const y=BASE_Y+(activeBoard==='aorus'?.26:.70);
      if(variant==='coax'){
-       if(ga)mesh.box(bodyX(1.25,-.033),BASE_Y+.38,toZ(z),1.25,.76,.62,shell);
+       if(ga)housing(z,BASE_Y+.38,.76,.62,shell);
        ring(z,y,.25,edge,[.65,.47,.21]);
      }
      else {rim(z,y,.052,.36);face(z,y,.039,.24,[.11,.15,.19]);}
@@ -109,9 +117,13 @@ function rearIOGeometry(){
      for(const s of [-1,1])ring(z+s*w*.56,y,.075,edge,inside);
    }else if(kind==='button'){
      const y=BASE_Y+.66;
-     mesh.box(bodyX(1.0,-.035),y,toZ(z),1.0,.38,.55,shell);
+     housing(z,y,.38,.55,shell);
      circle(z,y,.15,[.18,.25,.29]);circle(z,y,.08,[.58,.68,.72]);
    }
+ }
+ for(const [z,top] of supportTops){
+   const h=top-BASE_Y;
+   if(h>0)mesh.box(px+.035+bodyWidth+.035,BASE_Y+h/2,toZ(z),.070,h,.10,shell);
  }
 }
 function frontPanelPins3D(){
