@@ -1,5 +1,9 @@
 name: MOMA checks
 on:
+  # Una ejecución por PR antes de fusionar y otra sobre el nuevo commit de main.
+  # No ejecutar push sobre ramas moma-web/*: eso duplicaría las pruebas del PR.
+  push:
+    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
