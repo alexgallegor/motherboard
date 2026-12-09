@@ -53,6 +53,6 @@ function buildASUSGeometry(){
  cyl(.26,.53,.95,.18,black);cyl(.26,.53,.82,.18,silver,BASE_Y+.17);
  for(const [u,v] of [[.34,.16],[.34,.22],[.34,.28],[.34,.34],[.34,.40],[.38,.13],[.43,.13]])box(u,v,.029,.028,.34,dark);
  for(const [u,v] of [[.37,.19],[.37,.26],[.37,.33],[.69,.26],[.70,.35],[.70,.45],[.92,.55],[.91,.73]]){cyl(u,v,.13,.3,dark);cyl(u,v,.11,.015,silver,BASE_Y+.3)}
- for(const [v,h,d] of [[.09,1.3,1.6],[.21,1.25,1.8],[.34,1.1,1.6],[.49,1.35,1.8],[.66,1.1,1.7]])mesh.box(toX(.01),BASE_Y+h/2,toZ(v),1.35,h,d,silver);
+ // Los cuerpos traseros se generan exclusivamente en rearIOGeometry().
  for(const [u,v] of [[.04,.04],[.95,.04],[.05,.50],[.95,.51],[.05,.95],[.94,.95]]){cyl(u,v,.22,.04,silver,BASE_Y+.03);cyl(u,v,.12,.05,black,BASE_Y+.07)}
 }
