@@ -144,9 +144,9 @@ function frontPanelPins3D(){
    for(let j=0;j<2;j++)for(let i=0;i<n;i++){
      if(j===1&&i===n-1&&missing)continue;
      const x=u+(i-(n-1)/2)*pitch,z=v+(j-.5)*dz;
-     box(x,z,.0028,.0030,h,metal,BASE_Y+.18);
+     box(x,z,.0028,.0030,h-.055,metal,BASE_Y+.235);
      box(x,z,.0035,.0037,.055,shine,BASE_Y+.62);
-     box(x,z,.006,.007,.045,body,BASE_Y+.14);
+     box(x,z,.006,.007,.045,body,BASE_Y+.19);
    }
    for(const side of [-1,1])box(u+side*((n-1)*pitch+.022)/2,v,.005,.046,.19,body,BASE_Y);
  };
