@@ -60,7 +60,7 @@ for(const [id,name] of boards){
    const io=await page.evaluate(()=>window.io3DStatus);
    expect(io.board).toBe(id);
    expect(io.portGroups).toBeGreaterThan(4);
-   expect(io.frontPins).toBeGreaterThanOrEqual(19);
+   expect(io.frontPins).toBe(id==='asus'?9:id==='msi'?27:19);
    await page.locator('#sideBtn').click();
    await expect(page.locator('#canvas3d')).toBeVisible();
    await page.evaluate(()=>{camera.tarDist=24;camera.dist=24;});
