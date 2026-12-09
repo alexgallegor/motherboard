@@ -43,7 +43,7 @@ function buildAorusGeometry(){
  cpuSocket('am4',.55,.365,.29,.26);
  // Los disipadores serigrafiados y cepillados quedan visibles en la fotografía real.
  // El relieve sólo perfila sus bordes para no tapar el diseño de AORUS.
- box(.15,.31,.012,.488,.28,metal);box(.15,.56,.27,.012,.24,metal);
+ box(.15,.31,.012,.488,.28,metal);box(.18,.56,.21,.012,.24,metal);
  box(.48,.055,.34,.012,.25,metal);
  for(const u of [.755,.795,.835,.875])slot(u,.39,.021,.54,black,'z',true);
  slot(.386,.754,.356,.027,metal,'x',true);slot(.386,.923,.356,.024,black,'x',true);slot(.26,.837,.102,.018,black,'x',true);
