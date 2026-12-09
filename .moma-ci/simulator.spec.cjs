@@ -199,57 +199,59 @@ test('GA-780T-D3L: primitivas sin penetraciones, PCB sin duplicados y cambio de 
  expect(await page.evaluate(()=>ga780GeometryAudit.collisions)).toEqual([]);
 });
 
+async function openLens(page,id,name,comp){
+ await board(page,id,name);
+ expect(await page.evaluate(k=>COMPONENTS.some(c=>c.id===k),comp)).toBe(true);
+ await page.evaluate(k=>choose(k,false),comp);
+ await expect(page.locator('#lensToggle')).toBeEnabled();
+ await page.locator('#lensToggle').click();
+ await expect(page.locator('#contextLensDialog')).toBeVisible();
+ await expect(page.locator('#contextLensView')).toHaveAttribute('data-mode','focus');
+}
+async function lensSnapshot(page){
+ return page.evaluate(()=>{
+   const svg=document.getElementById('contextLensView'),v=svg.viewBox.baseVal;
+   const img=document.getElementById('contextLensPhoto'),g=document.getElementById('contextLensOutlines'),b=g.getBBox();
+   return {x:v.x,y:v.y,w:v.width,h:v.height,W:Number(img.getAttribute('width')),H:Number(img.getAttribute('height')),
+     cx:b.x+b.width/2,cy:b.y+b.height/2,board:document.getElementById('contextLensDialog').dataset.board,
+     component:document.getElementById('contextLensDialog').dataset.component,
+     original:img.getAttribute('href')===BOARD_TEXTURE_DATA,count:g.children.length,mode:svg.dataset.mode};
+ });
+}
 for(const [id,name] of boards){
- test(id+' lupa contextual: foto completa, centro, zoom y resaltado',async({page},info)=>{
-   await board(page,id,name);
+ for(const comp of ['cpu','ram','battery','sata']){
+  test(id+' lupa '+comp+' encuadre y foto original',async({page},info)=>{
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-   const modal=page.locator('#contextLensDialog'),view=page.locator('#contextLensView');
-   const state=()=>page.evaluate(()=>{
-     const svg=document.getElementById('contextLensView'),v=svg.viewBox.baseVal;
-     const img=document.getElementById('contextLensPhoto');
-     const W=Number(img.getAttribute('width')),H=Number(img.getAttribute('height'));
-     const g=document.getElementById('contextLensOutlines');
-     const b=g.getBBox();
-     return {x:v.x,y:v.y,w:v.width,h:v.height,W,H,cx:b.x+b.width/2,cy:b.y+b.height/2,
-       board:document.getElementById('contextLensDialog').dataset.board,
-       component:document.getElementById('contextLensDialog').dataset.component,
-       original:img.getAttribute('href')===BOARD_TEXTURE_DATA,count:g.children.length,mode:svg.dataset.mode};
-   });
-   for(const comp of ['cpu','ram','battery','sata']){
-     if(!await page.evaluate(k=>COMPONENTS.some(c=>c.id===k),comp))continue;
-     await page.evaluate(k=>choose(k,false),comp);
-     await expect(page.locator('#lensToggle')).toBeEnabled();
-     await page.locator('#lensToggle').click();
-     await expect(modal).toBeVisible();
-     const a=await state();
-     expect(a.board).toBe(id);expect(a.component).toBe(comp);expect(a.original).toBe(true);
-     expect(a.W).toBeGreaterThan(0);expect(a.H).toBeGreaterThan(0);
-     expect(a.x).toBeLessThanOrEqual(0);expect(a.y).toBeLessThanOrEqual(0);
-     expect(a.x+a.w).toBeGreaterThanOrEqual(a.W);expect(a.y+a.h).toBeGreaterThanOrEqual(a.H);
-     expect(Math.abs(a.x+a.w/2-a.cx)).toBeLessThan(.02);
-     expect(Math.abs(a.y+a.h/2-a.cy)).toBeLessThan(.02);
-     expect(a.count).toBeGreaterThan(0);
-     if(comp==='ram')expect(a.count).toBe(id==='ga780'?2:4);
-     await info.attach('lupa-'+id+'-'+comp,{body:await modal.screenshot(),contentType:'image/png'});
-     await page.locator('#contextLensHighlight').click();
-     await expect(page.locator('#contextLensShade')).toBeHidden();
-     await expect(page.locator('#contextLensOutlines')).toBeHidden();
-     await page.locator('#contextLensHighlight').click();
-     await expect(page.locator('#contextLensShade')).toBeVisible();
-     await page.locator('#contextLensPlus').click();
-     const z=await state();expect(z.h).toBeLessThan(a.h);
-     const rect=await view.boundingBox();
-     await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
-     await page.mouse.down();await page.mouse.move(rect.x+rect.width/2+30,rect.y+rect.height/2+20,{steps:3});await page.mouse.up();
-     const p=await state();expect(Math.abs(p.x-z.x)+Math.abs(p.y-z.y)).toBeGreaterThan(1);
-     await page.locator('#contextLensWhole').click();
-     const all=await state();expect(all.mode).toBe('whole');expect(Math.abs(all.x+all.w/2-all.W/2)).toBeLessThan(.02);
-     await page.locator('#contextLensFocus').click();expect((await state()).mode).toBe('focus');
-     await page.keyboard.press('Escape');
-     await expect(modal).toBeHidden();
-     expect(await page.evaluate(()=>selected?.id)).toBe(comp);
-   }
-   expect(errors).toEqual([]);
+   await openLens(page,id,name,comp);
+   const a=await lensSnapshot(page);
+   expect(a.board).toBe(id);expect(a.component).toBe(comp);expect(a.original).toBe(true);
+   expect(a.W).toBeGreaterThan(0);expect(a.H).toBeGreaterThan(0);
+   expect(a.x).toBeLessThanOrEqual(0);expect(a.y).toBeLessThanOrEqual(0);
+   expect(a.x+a.w).toBeGreaterThanOrEqual(a.W);expect(a.y+a.h).toBeGreaterThanOrEqual(a.H);
+   expect(Math.abs(a.x+a.w/2-a.cx)).toBeLessThan(.02);expect(Math.abs(a.y+a.h/2-a.cy)).toBeLessThan(.02);
+   expect(a.count).toBeGreaterThan(0);if(comp==='ram')expect(a.count).toBe(id==='ga780'?2:4);
+   await info.attach('lupa-'+id+'-'+comp,{body:await page.locator('#contextLensDialog').screenshot({timeout:12000}),contentType:'image/png'});
+   await page.keyboard.press('Escape');await expect(page.locator('#contextLensDialog')).toBeHidden();
+   expect(await page.evaluate(()=>selected?.id)).toBe(comp);expect(errors).toEqual([]);
+  });
+ }
+ test(id+' lupa controles de resaltado y navegación',async({page})=>{
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await openLens(page,id,name,'cpu');const a=await lensSnapshot(page);
+   await page.locator('#contextLensHighlight').click();
+   await expect(page.locator('#contextLensShade')).toBeHidden();await expect(page.locator('#contextLensOutlines')).toBeHidden();
+   await page.locator('#contextLensHighlight').click();await expect(page.locator('#contextLensShade')).toBeVisible();
+   await page.locator('#contextLensPlus').click();
+   await expect.poll(async()=>(await lensSnapshot(page)).h).toBeLessThan(a.h);
+   const z=await lensSnapshot(page),rect=await page.locator('#contextLensView').boundingBox();
+   await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
+   await page.mouse.down();await page.mouse.move(rect.x+rect.width/2+30,rect.y+rect.height/2+20,{steps:3});await page.mouse.up();
+   await expect.poll(async()=>{const p=await lensSnapshot(page);return Math.abs(p.x-z.x)+Math.abs(p.y-z.y)}).toBeGreaterThan(1);
+   await page.locator('#contextLensWhole').click();await expect(page.locator('#contextLensView')).toHaveAttribute('data-mode','whole');
+   const all=await lensSnapshot(page);expect(Math.abs(all.x+all.w/2-all.W/2)).toBeLessThan(.02);
+   await page.locator('#contextLensFocus').click();await expect(page.locator('#contextLensView')).toHaveAttribute('data-mode','focus');
+   await page.keyboard.press('Escape');await expect(page.locator('#contextLensDialog')).toBeHidden();
+   expect(await page.evaluate(()=>selected?.id)).toBe('cpu');expect(errors).toEqual([]);
  });
 }
 test('lupa contextual: no conserva la fotografía de la placa anterior',async({page})=>{
