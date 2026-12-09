@@ -100,7 +100,7 @@ function rearIOGeometry(){
 }
 function frontPanelPins3D(){
  const spec={
- ga780:{u:.822,v:.983,n:10,missing:1},
+ ga780:{u:.822,v:.975,n:10,missing:1},
  b760:{u:.905,v:.978,n:10,missing:1},
  msi:{u:.888,v:.984,n:10,missing:1,extra:{u:.790,v:.984,n:4}},
  b850:{u:.940,v:.934,n:10,missing:1},
@@ -132,7 +132,7 @@ function sataPortLabels3D(){
  if(!holder){holder=document.createElement('div');holder.id='sataEdgeLabels';holder.setAttribute('aria-label','Identificadores de puertos SATA laterales');parent.appendChild(holder)}
  holder.replaceChildren();
  const profiles={
- ga780:{z:[.864,.901,.938,.864,.901,.938],prefix:'SATA2'},
+ ga780:{x:[.750,.750,.750,.860,.860,.860],z:[.865,.895,.924,.865,.895,.924],prefix:'SATA2'},
  b760:{z:[.723,.764,.807,.845],prefix:'SATA3'},
  msi:{z:[.700,.741,.784,.827,.868,.911],prefix:'SATA'},
  b850:{z:[.745,.805,.85,.89],prefix:'SATA3'},
