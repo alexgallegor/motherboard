@@ -91,7 +91,7 @@ function cpuSocket(type,u,v,w,d){
     }
     box(u-w*.49,v,w*.035,d*.70,.18,grey,BASE_Y+.29);
     for(const t of [-.30,.30])cyl(u-w*.50,v+t*d,.09,.045,silver,BASE_Y+.47);
-    box(u+w*.490,v+d*.05,w*.037,d*.78,.07,silver,BASE_Y+.37);
+    box(u+w*.4935,v+d*.05,w*.037,d*.78,.07,silver,BASE_Y+.37);
     box(u+w*.54,v+d*.43,w*.12,d*.046,.04,white,BASE_Y+.44);
     if(type==='am5'){
       for(const a of [-1,1])for(const b of [-1,1])
