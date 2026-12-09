@@ -128,7 +128,7 @@ function frontPanelPins3D(){
  const pitch=.0086,h=.45,dz=.0115;
  const body=[.072,.083,.105],metal=[.78,.67,.40],shine=[.95,.84,.59];
  const draw=(u,v,n,missing)=>{
-   box(u,v,(n-1)*pitch+.019,.038,.16,body,BASE_Y+.03);
+   box(u,v,(n-1)*pitch+.019,.038,.19,body,BASE_Y);
    for(let j=0;j<2;j++)for(let i=0;i<n;i++){
      if(j===1&&i===n-1&&missing)continue;
      const x=u+(i-(n-1)/2)*pitch,z=v+(j-.5)*dz;
@@ -136,7 +136,7 @@ function frontPanelPins3D(){
      box(x,z,.0035,.0037,.055,shine,BASE_Y+.62);
      box(x,z,.006,.007,.045,body,BASE_Y+.14);
    }
-   for(const side of [-1,1])box(u+side*((n-1)*pitch+.022)/2,v,.005,.046,.16,body,BASE_Y+.03);
+   for(const side of [-1,1])box(u+side*((n-1)*pitch+.022)/2,v,.005,.046,.19,body,BASE_Y);
  };
  draw(spec.u,spec.v,spec.n,spec.missing);
  if(spec.extra)draw(spec.extra.u,spec.extra.v,spec.extra.n,0);
