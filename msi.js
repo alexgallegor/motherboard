@@ -85,6 +85,6 @@ function buildMSIGeometry(){
  for(const [u,v] of [[.37,.208],[.364,.255],[.35,.331],[.347,.388],[.699,.228],[.712,.281],[.710,.349],[.916,.610],[.919,.645],[.912,.908],[.314,.682]]){
   cyl(u,v,.16,.34,dark);cyl(u,v,.14,.016,metal,BASE_Y+.34)}
  // Panel posterior, bloques metálicos volumétricos.
- for(const [v,dep,d] of [[.079,1.15,1.7],[.187,1.45,1.7],[.295,1.15,1.65],[.404,1.30,1.75],[.528,1.35,1.7]])mesh.box(toX(.012),BASE_Y+dep/2,toZ(v),1.50,dep,d,metal);
+ // Los cuerpos traseros se generan exclusivamente en rearIOGeometry().
  for(const [u,v] of [[.055,.018],[.937,.027],[.066,.498],[.927,.511],[.065,.968],[.931,.974]]){cyl(u,v,.20,.035,metal,BASE_Y+.02);cyl(u,v,.12,.025,black,BASE_Y+.055)}
 }
