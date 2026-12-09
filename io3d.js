@@ -43,33 +43,37 @@ function rearIOGeometry(){
  for(const [kind,z,variant,n] of list){
    if(kind==='stack'){
      const count=n||2;
-     const spacing=ga?.40:count===4?.31:.37,center=BASE_Y+(ga?.60:1.02);
+     const spacing=.40,center=BASE_Y+(ga?.60:count===4?.85:.43);
      for(let i=0;i<count;i++){
        let y=center+(i-(count-1)/2)*spacing;
        rect(z,y,.055,.27,variant==='usb2'?[.13,.14,.16]:[.10,.34,.63]);
      }
    }else if(kind==='display'){
-     let y=BASE_Y+(variant==='dp'?1.31:variant==='hdmi'?.70:variant==='usbc'?.58:1.04);
+     const sharedStack=!ga&&list.some(p=>p[0]==='stack'&&p[1]===z);
+     let y=BASE_Y+(variant==='dp'?1.31:variant==='hdmi'?.70:variant==='usbc'?(sharedStack?1.00:.58):variant==='usb2'?.65:1.04);
      rect(z,y,variant==='usbc'?.061:.071,variant==='usbc'?.17:.21,variant==='usb3red'?[.58,.11,.14]:variant==='usb3'?[.13,.39,.69]:[.08,.12,.17]);
      if(variant==='dp'||variant==='hdmi'){
        face(z,y,.054,.107,inside);
        for(let i=0;i<5;i++)face(z+(i-2)*.007,y,.0018,.023,contact);
      }
    }else if(kind==='lan'){
-     const y=BASE_Y+(ga?1.35:1.13);
+     const stacked=!ga&&list.some(p=>p[0]==='stack'&&p[1]===z);
+     const hasC=stacked&&list.some(p=>p[0]==='display'&&p[1]===z&&p[2]==='usbc');
+     const y=BASE_Y+(ga?1.35:hasC?1.50:stacked?1.20:1.13);
      rim(z,y,.079,.52);
      face(z,y+.035,.060,.30,[.043,.056,.071]);
      for(let i=0;i<8;i++)face(z+(i-3.5)*.0065,y+.055,.003,.037,contact);
      for(const side of [-1,1])face(z+side*.029,y+.20,.009,.052,side<0?[.78,.53,.17]:[.13,.65,.28]);
    }else if(kind==='ps2'){
-     const y=BASE_Y+(ga?1.48:.66);
+     const stacked=!ga&&list.some(p=>p[0]==='stack'&&p[1]===z);
+     const y=BASE_Y+(ga?1.48:stacked?1.32:.66);
      mesh.box(bodyX(1.35,-.033),y,toZ(z),1.35,.90,1.08,shell);
      ring(z,y,.42,edge,[.13,.33,.32]);
      for(let i=0;i<6;i++)ring(z+Math.cos(i*Math.PI/3)*.011,y+Math.sin(i*Math.PI/3)*.13,.030,contact,inside);
    }else if(kind==='audio'){
      const count=variant||3,rows=count>3?3:3;
      for(let i=0;i<count;i++){
-       const y=BASE_Y+(ga?1.70:1.51)-(i%rows)*(ga?.67:.62);
+       const y=BASE_Y+(ga?1.70:1.51)-(i%rows)*.67;
        const zz=z+(count>3?(Math.floor(i/rows)-.5)*.066:0);
        mesh.box(bodyX(1.30,-.034),y,toZ(zz),1.30,.65,.76,shell);
        const colors=[[.20,.46,.78],[.27,.72,.37],[.79,.36,.57],[.75,.55,.22],[.26,.27,.29],[.43,.57,.72]];
