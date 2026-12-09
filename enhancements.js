@@ -119,7 +119,7 @@
   const highlightButton=byId('contextLensHighlight'),zoomLabel=byId('contextLensZoomLabel');
   const NS='http://www.w3.org/2000/svg';
   let photo=null,photoSource='',photoRequest=0,detailComponent=null;
-  let lensState=null,drag=null,highlight=true;
+  let lensState=null,drag=null,highlight=true,lensRAF=0,lensAspect=1;
   const photos=new Map();
   function photoShapes(c,board){
     const b=c.b.map(x=>clamp(x,0,1));
@@ -199,8 +199,7 @@
     detailArt.style.backgroundRepeat='';detailArt.querySelector('.art-badge').textContent='MODELO INTERACTIVO';
   };
   function aspect(){
-    const r=view.getBoundingClientRect();
-    return Math.max(.25,r.width/Math.max(1,r.height));
+    return lensAspect;
   }
   function baseSpan(){
     const {W,H}=lensState,a=aspect();
@@ -218,6 +217,11 @@
     s.cx=s.W/2;s.cy=s.H/2;s.span=baseSpan();s.mode='whole';drawLens();
   }
   function drawLens(){
+    if(!lensState||!dialog.open)return;
+    if(lensRAF)return;
+    lensRAF=requestAnimationFrame(()=>{lensRAF=0;paintLensFrame()});
+  }
+  function paintLensFrame(){
     if(!lensState||!dialog.open)return;
     const s=lensState,a=aspect(),width=s.span*a;
     view.setAttribute('viewBox',[s.cx-width/2,s.cy-s.span/2,width,s.span].join(' '));
@@ -252,7 +256,8 @@
     mask.setAttribute('x',0);mask.setAttribute('y',0);mask.setAttribute('width',W);mask.setAttribute('height',H);
     holes.replaceChildren(...shapes.map(s=>svgShape(s,W,H,{fill:'black'})));
     outlines.replaceChildren(...shapes.map(s=>svgShape(s,W,H,{fill:'none',stroke:'#ffca69','stroke-width':2.5,'vector-effect':'non-scaling-stroke'})));
-    dialog.showModal();lensButton.setAttribute('aria-pressed','true');focused();
+    dialog.showModal();const r=view.getBoundingClientRect();lensAspect=Math.max(.25,r.width/Math.max(1,r.height));lensButton.setAttribute('aria-pressed','true');focused();
+    cancelAnimationFrame(lensRAF);lensRAF=0;paintLensFrame();
     byId('contextLensClose').focus();
   }
   function zoomBy(factor,px=.5,py=.5){
@@ -272,6 +277,7 @@
   highlightButton.onclick=()=>{highlight=!highlight;drawLens()};
   dialog.addEventListener('close',()=>{
     if(dialog.open)return; // No limpiar una reapertura antes del evento close pendiente.
+    cancelAnimationFrame(lensRAF);lensRAF=0;
     lensButton.setAttribute('aria-pressed','false');lensState=null;drag=null;
     imageNode.removeAttribute('href');holes.replaceChildren();outlines.replaceChildren();
     view.classList.remove('dragging');
@@ -310,8 +316,9 @@
       s.cy=clamp(s.cy+y*s.span*.08,-s.H*.2,s.H*1.2);s.mode='manual';drawLens();
     }
   });
-  new ResizeObserver(()=>{
+  new ResizeObserver(entries=>{
     if(!lensState||!dialog.open)return;
+    const r=entries[0].contentRect;if(r.width&&r.height)lensAspect=Math.max(.25,r.width/r.height);
     if(lensState.mode==='focus')focused();else if(lensState.mode==='whole')whole();else drawLens();
   }).observe(view);
 
