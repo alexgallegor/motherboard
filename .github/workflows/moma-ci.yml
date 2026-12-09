@@ -55,6 +55,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
       - name: Fusionar solo tras la validación
         env:
@@ -63,3 +64,4 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
+          gh workflow run moma-ci.yml --repo "$GH_REPO" --ref main
