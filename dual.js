@@ -48,9 +48,10 @@
    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.inspectRearPort(el.dataset.rear,el)}});
  });
  function applyTexture(source){
-   const img=new Image();img.onload=()=>{
+   const textureBoard=activeBoard;const img=new Image();img.onload=()=>{
+     if(textureBoard!==activeBoard||source!==BOARD_TEXTURE_DATA)return;
      glState.img=img;
-     if(glState.gl){const gl=glState.gl;gl.bindTexture(gl.TEXTURE_2D,glState.texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);glState.textureReady=true}
+     if(glState.gl){const gl=glState.gl;gl.bindTexture(gl.TEXTURE_2D,glState.texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sceneTextureForBoard(img,textureBoard));glState.textureReady=true}
    };img.src=source;
  }
  function rebuildMesh(){
