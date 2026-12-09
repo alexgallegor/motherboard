@@ -47,6 +47,30 @@
     out+=`<text x="450" y="376" fill="#bad5ea" font-size="17" text-anchor="middle" font-family="sans-serif">DDR${profile.generation} · ${profile.pins} contactos · muesca y clips de retención</text></svg>`;
     return out;
   }
+  function socketGraphic(){
+    const kind=activeBoard==='ga780'?'AM3+':activeBoard==='b760'?'LGA1700':activeBoard==='b850'?'AM5':'AM4';
+    const pga=kind==='AM3+'||kind==='AM4';
+    let svg=head+'<rect x="203" y="24" width="495" height="330" rx="14" fill="#263443" stroke="#718494" stroke-width="7"/>';
+    svg+=pga?'<rect x="250" y="51" width="400" height="278" rx="9" fill="#aab1ae" stroke="#d4d9d4" stroke-width="5"/>':'<rect x="251" y="50" width="398" height="279" rx="8" fill="#182532" stroke="#a8b8c2" stroke-width="6"/>';
+    if(pga){
+      for(let i=0;i<29;i++)for(let j=0;j<20;j++){
+        const x=276+i*12.2,y=76+j*11.9;
+        svg+='<rect x="'+x+'" y="'+y+'" width="5.8" height="5.8" rx="1" fill="#27373b" stroke="#76858a" stroke-width=".55"/>';
+      }
+      for(const y of [28,323])svg+='<rect x="234" y="'+y+'" width="432" height="22" rx="5" fill="#343f4c" stroke="#8e9ba5" stroke-width="2"/>';
+      svg+='<rect x="659" y="70" width="13" height="242" rx="5" fill="#cad4da"/><rect x="648" y="70" width="34" height="17" rx="5" fill="#d9e3e7"/>';
+    }else{
+      for(let i=0;i<31;i++)for(let j=0;j<22;j++){
+        const x=273+i*11.4,y=75+j*11;
+        svg+='<path d="M'+x+' '+y+'l3 0l2 5h-3z" fill="'+((i+j)%8?'#a18c64':'#e0c58c')+'"/>';
+      }
+      for(const x of [234,633])svg+='<rect x="'+x+'" y="43" width="30" height="296" rx="5" fill="url(#shell)" stroke="#d3dce3" stroke-width="3"/>';
+      for(const y of [36,317])svg+='<rect x="240" y="'+y+'" width="413" height="25" rx="5" fill="url(#shell)" stroke="#d3dce3" stroke-width="3"/>';
+      svg+='<rect x="670" y="82" width="13" height="223" rx="5" fill="#b9c9d4"/><rect x="662" y="296" width="29" height="13" rx="4" fill="#d3e2e8"/>';
+    }
+    svg+='<text x="450" y="373" text-anchor="middle" fill="#c0dcea" font-size="21" font-family="sans-serif">'+kind+' · '+(pga?'PGA / ZIF, orificios y palanca':'LGA, contactos internos y marco metálico')+'</text></svg>';
+    return svg;
+  }
   function powerGraphic(id){
     const count=id==='atx'?24:(activeBoard==='ga780'?4:8),cols=count===24?12:(count===8?4:2);
     const pitch=count===24?49:78,side=count===24?42:66,w=cols*pitch+28;
@@ -62,12 +86,12 @@
     return out;
   }
   function refresh(){
-    const c=selected,ok=c&&['ram','atx','atx12'].includes(c.id);
+    const c=selected,ok=c&&['cpu','ram','atx','atx12'].includes(c.id);
     wrap.hidden=!ok;if(!ok)return;
-    const isRam=c.id==='ram',svg=isRam?ramGraphic():powerGraphic(c.id);
+    const isCpu=c.id==='cpu',isRam=c.id==='ram',svg=isCpu?socketGraphic():(isRam?ramGraphic():powerGraphic(c.id));
     document.getElementById('precisionImage').innerHTML=svg;
-    document.getElementById('precisionImage').setAttribute('aria-label',isRam?'Zócalos de memoria RAM con contactos metálicos y pestañas':'Conector de alimentación con cavidades hembra');
-    document.getElementById('precisionNote').textContent=isRam?'Detalle de contactos, muesca y pestañas; modelo esquemático.':'Conector ATX/EPS: cavidades y cierre; no utilizar como diagrama de cableado.';
+    document.getElementById('precisionImage').setAttribute('aria-label',isCpu?'Socket de CPU con retención y contactos':(isRam?'Zócalos de memoria RAM con contactos metálicos y pestañas':'Conector de alimentación con cavidades hembra'));
+    document.getElementById('precisionNote').textContent=isCpu?'Vista explicativa del socket y su sujeción. Los contactos son ilustrativos, no constituyen un pinout.':(isRam?'Detalle de contactos, muesca y pestañas; modelo esquemático.':'Conector ATX/EPS: cavidades y cierre; no utilizar como diagrama de cableado.');
     wrap.dataset.svg=svg;
   }
   document.getElementById('precisionZoom').onclick=()=>{

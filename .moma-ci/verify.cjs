@@ -26,3 +26,21 @@ assert(model.includes('mesh.face(') && model.includes('const spring='),'Contacto
 assert(model.includes("if(orientation!=='z')"),'No se mantiene la geometría PCIe');
 const preview=read('precision.js');
 assert(preview.includes('dimmSocketProfile()'),'El detalle ampliado no usa el perfil real');
+
+
+// Modelos físicos de sockets CPU: PGA AM3+/AM4 y LGA Intel/AMD.
+const cpu=read('cpu_socket.js');
+assert(cpu.includes('function cpuSocket('),'Falta motor común de sockets CPU');
+assert(cpu.includes("type==='am3'") && cpu.includes("type==='am4'"),'Faltan sockets PGA');
+assert(cpu.includes("type==='am5'") && cpu.includes("type==='lga1700'")===false,'Perfiles LGA incorrectos');
+assert(cpu.includes('mesh.face('),'Falta geometría de contactos del socket');
+const map={
+  'app.js':"cpuSocket('am3'",
+  'board2.js':"cpuSocket('lga1700'",
+  'msi.js':"cpuSocket('am4'",
+  'b850.js':"cpuSocket('am5'",
+  'asus.js':"cpuSocket('am4'",
+  'aorus.js':"cpuSocket('am4'"
+};
+for(const [file,call] of Object.entries(map)) assert(read(file).includes(call),'No se usa socket nuevo en '+file);
+assert(read('precision.js').includes('socketGraphic()'),'Falta ficha ampliada de CPU');

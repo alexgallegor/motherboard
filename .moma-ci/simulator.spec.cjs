@@ -35,7 +35,7 @@ for(const [id,name] of boards){
    expect(v.ram.pins).toBe(id==='ga780'?240:288);
    expect(v.ram.contactsPerSide).toBe(v.ram.pins/2);
    expect(v.ram.generation).toBe(id==='ga780'?3:(id==='b850'?5:4));
-   for(const comp of ['ram','atx','atx12']){
+   for(const comp of ['cpu','ram','atx','atx12']){
      await page.evaluate(id=>choose(id,false),comp);
      await expect(page.locator('#detailTitle')).not.toBeEmpty();
      await expect(page.locator('.precision-panel')).toBeVisible();
