@@ -48,7 +48,7 @@ function buildB850Geometry(){
  slot(.45,.65,.53,.027,metal,'x',true);slot(.43,.92,.50,.023,black,'x',true);
  box(.44,.74,.51,.065,.75,dark);box(.81,.81,.26,.23,1.15,dark);
  for(const v of [.74,.83])box(.66,v,.019,.055,.12,black);
- for(const v of [.745,.805,.85,.89])box(.972,v,.065,.035,.56,black);
+ for(const v of [.745,.805,.850,.890])sataDataPort3D(.972,v,.065,.033,black,'side');
  header(.966,.36,2,12,.011,.014,black);header(.255,.035,4,2,.014,.015,black);
  header(.942,.615,2,10,.008,.006,black);/* F_PANEL se dibuja en frontPanelPins3D() */
  for(const [u,v] of [[.63,.036],[.72,.035],[.958,.64],[.58,.982],[.84,.98]])header(u,v,4,1,.011,.008,black);

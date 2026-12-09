@@ -28,6 +28,15 @@ for(const [id,name] of boards){
      gl:!!glState.gl,triangles:glState.drawBuffer?.count||0,n:COMPONENTS.length,ram:dimmSocketProfile(),
      ids:['ram','atx','atx12'].every(k=>COMPONENTS.some(c=>c.id===k))
    }));
+   const sata=await page.evaluate(()=>window.sata3DStatus);
+   const expectedPorts=id==='ga780'||id==='msi'?6:4;
+   expect(sata.board).toBe(id);
+   expect(sata.ports).toBe(expectedPorts);
+   expect(sata.keys).toBe(expectedPorts);
+   expect(sata.pinContacts).toBe(expectedPorts*7);
+   expect(sata.up).toBe(id==='ga780'?6:0);
+   expect(sata.side).toBe(id==='ga780'||id==='asus'?0:expectedPorts);
+   expect(sata.bottom).toBe(id==='asus'?4:0);
    expect(v.n).toBeGreaterThan(15);
    expect(v.ids).toBe(true);
    expect(v.gl,'La geometría WebGL no se puede validar').toBe(true);
