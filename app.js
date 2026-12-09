@@ -282,7 +282,23 @@ function ga780Build(){
      if(a.part!==b.part&&intersects(a,b))collisions.add([a.part,b.part].sort().join(' / '));
    }
  }
- ga780GeometryAudit={parts:parts.length,primitives:primitives.length,collisions:[...collisions],outside:[...outside]};
+ // Captura no destructiva de los sólidos del panel frontal y trasero para
+ // contrastarlos también con todos los componentes montados sobre el PCB.
+ const external=[],oldFace=mesh.face,oldTri=mesh.tri;
+ try{
+   let group='rear';
+   mesh.box=(x,y,z,w,h,d)=>external.push({part:group,x,y,z,w,h,d});
+   mesh.face=()=>{};mesh.tri=()=>{};
+   rearIOGeometry();group='front';frontPanelPins3D();
+ }finally{mesh.box=originalBox;mesh.face=oldFace;mesh.tri=oldTri}
+ for(const b of external)for(const p of primitives){
+   if(intersects(p,b))collisions.add([p.part,b.part].sort().join(' / '));
+ }
+ for(let i=0;i<external.length;i++)for(let j=i+1;j<external.length;j++){
+   const a=external[i],b=external[j];
+   if((a.part==='rear'||a.part!==b.part)&&intersects(a,b))collisions.add(a.part+' / '+b.part+' '+i+'-'+j);
+ }
+ ga780GeometryAudit={parts:parts.length,primitives:primitives.length,externalPrimitives:external.length,collisions:[...collisions],outside:[...outside]};
 }
 // La foto embebida de GA-780 es de rev. 4.0 y contiene componentes y sombras.
 // En WebGL se usa una superficie de PCB sin esas piezas fotografiadas: la
