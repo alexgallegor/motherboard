@@ -10,7 +10,7 @@ function sataDataPort3D(u,v,du,dv,col,orientation='side'){
   if(status){status.ports++;status.keys++;status.pinContacts+=7;status[orientation]++;}
   if(orientation==='up'){
     // GA-780T-D3L: seis bocas verticales en matriz 2×3.
-    box(u,v,du,dv,.19,body,BASE_Y+.02);
+    box(u,v,du,dv,.21,body,BASE_Y);
     box(u,v,du*.81,dv*.74,.024,shade,BASE_Y+.207);
     for(const s of [-1,1]){
       box(u+s*du*.467,v,du*.105,dv,.44,body,BASE_Y+.11);
@@ -18,8 +18,8 @@ function sataDataPort3D(u,v,du,dv,col,orientation='side'){
       box(u+s*du*.466,v,du*.027,dv*.88,.035,edge,BASE_Y+.55);
     }
     // Lengüeta L: barra larga y extremo corto, ambos elevados sobre el fondo.
-    box(u+du*.018,v+dv*.085,du*.68,dv*.145,.085,plastic,BASE_Y+.34);
-    box(u-du*.275,v-dv*.034,du*.102,dv*.35,.085,plastic,BASE_Y+.34);
+    box(u+du*.018,v+dv*.085,du*.68,dv*.145,.194,plastic,BASE_Y+.231);
+    box(u-du*.275,v-dv*.034,du*.102,dv*.35,.194,plastic,BASE_Y+.231);
     box(u+du*.018,v+dv*.165,du*.66,dv*.023,.028,edge,BASE_Y+.421);
     for(let i=0;i<7;i++){
       const x=u+(i-3)*du*.083;
@@ -28,13 +28,13 @@ function sataDataPort3D(u,v,du,dv,col,orientation='side'){
   }else if(orientation==='bottom'){
     // ASUS PRIME B550M-A/CSM: cuatro conectores sobre el borde inferior.
     // La apertura está orientada hacia +Z, no hacia el borde derecho (+X).
-    box(u,v-dv*.29,du,dv*.43,.59,body,BASE_Y+.04);
+    box(u,v-dv*.29,du,dv*.43,.63,body,BASE_Y);
     box(u,v+dv*.13,du*.95,dv*.81,.075,shade,BASE_Y+.25);
     for(const s of [-1,1]){
       box(u+s*du*.463,v+dv*.14,du*.083,dv*.90,.61,body,BASE_Y+.035);
       box(u+s*du*.458,v+dv*.17,du*.029,dv*.83,.032,edge,BASE_Y+.615);
     }
-    box(u,v+dv*.14,du*.98,dv*.90,.095,body,BASE_Y+.035);
+    box(u,v+dv*.14,du*.98,dv*.90,.130,body,BASE_Y);
     box(u,v+dv*.14,du*.98,dv*.90,.095,body,BASE_Y+.553);
     const tipV=v+dv*.25;
     box(u+du*.022,tipV,du*.68,dv*.58,.071,plastic,BASE_Y+.342);
@@ -54,13 +54,13 @@ function sataDataPort3D(u,v,du,dv,col,orientation='side'){
     // B760, MSI, B850 y AORUS: bocas orientadas hacia el borde derecho.
     // Carcasa de cuatro paredes. La apertura frontal queda vacía y muestra
     // el fondo oscuro, sin una tapa opaca que esconda la guía en L.
-    box(u-du*.29,v,du*.43,dv,.59,body,BASE_Y+.04);
+    box(u-du*.29,v,du*.43,dv,.63,body,BASE_Y);
     box(u+du*.13,v,du*.81,dv*.95,.075,shade,BASE_Y+.25);
     for(const s of [-1,1]){
       box(u+du*.14,v+s*dv*.463,du*.90,dv*.083,.61,body,BASE_Y+.035);
       box(u+du*.17,v+s*dv*.458,du*.83,dv*.029,.032,edge,BASE_Y+.615);
     }
-    box(u+du*.14,v,du*.90,dv*.98,.095,body,BASE_Y+.035);
+    box(u+du*.14,v,du*.90,dv*.98,.130,body,BASE_Y);
     box(u+du*.14,v,du*.91,dv*.98,.095,body,BASE_Y+.553);
     // Lengüeta flotante, visible de frente y oblicuamente.
     const tipU=u+du*.25;
