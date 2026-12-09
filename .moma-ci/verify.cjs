@@ -15,3 +15,14 @@ for(const id of ['quizPanel','quizModeBtn','basicStart','advancedStart','quizRes
 }
 assert(scripts.includes('enhancements.js')&&scripts.includes('dual.js')&&scripts.includes('precision.js'),'Faltan módulos críticos');
 console.log('Sintaxis correcta de '+scripts.length+' scripts, seis placas y controles de evaluación.');
+
+// La geometría física de DIMM debe conservar los perfiles DDR3, DDR4 y DDR5
+// y dos láminas elásticas por contacto en el canal, en vez de puntos dorados planos.
+const model=read('app.js');
+assert(model.includes('function dimmSocketProfile('),'Sin perfil DIMM por placa');
+assert(model.includes('contactsPerSide:'),'No se validan las filas de contactos');
+assert(model.includes('pins:240') && model.includes('pins:288'),'Falta el número de contactos DDR3/DDR4/DDR5');
+assert(model.includes('mesh.face(') && model.includes('const spring='),'Contactos DIMM sin relieve inclinado');
+assert(model.includes("if(orientation!=='z')"),'No se mantiene la geometría PCIe');
+const preview=read('precision.js');
+assert(preview.includes('dimmSocketProfile()'),'El detalle ampliado no usa el perfil real');
