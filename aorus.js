@@ -5,9 +5,9 @@ const AORUS_COMPONENTS=[
  bc('cpu','Procesamiento','Socket AMD AM4','Zócalo PGA para Ryzen','PROCESAMIENTO','El socket AM4 recibe procesadores AMD Ryzen de 3.ª generación y modelos Ryzen con gráficos Radeon compatibles.',[['Socket','AM4'],['Tipo','PGA']],6,[.43,.68,.24,.50],1.2,true),
  bc('chipset','Procesamiento','Chipset AMD B550','Bajo el disipador AORUS','CHIPSET','El chipset AMD B550 se encuentra bajo el disipador de la esquina inferior derecha y gestiona las conexiones de E/S.',[['Modelo','AMD B550'],['Ubicación','Bajo el disipador AORUS']],6,[.73,.91,.74,.94],1.25,true),
  bc('ram','Memoria y expansión','DDR4_A1/A2/B1/B2','Cuatro ranuras DIMM','MEMORIA','Cuatro zócalos DDR4 de doble canal con capacidad total documentada de hasta 128 GB.',[['Cantidad','4 × DDR4'],['Máximo','128 GB'],['Canales','2']],6,[.73,.91,.11,.68],.65,true),
- bc('pcie16','Memoria y expansión','PCIEX16','Ranura principal reforzada','EXPANSIÓN','Ranura PCI Express x16 conectada a la CPU: PCIe 4.0 x16 con Ryzen de 3.ª generación, o PCIe 3.0 con modelos Ryzen con gráficos Radeon.',[['Enlace','x16'],['Versión','4.0 o 3.0 según CPU']],6,[.20,.63,.74,.80],.62,true),
- bc('pcie2','Memoria y expansión','PCIEX2','Ranura larga secundaria','EXPANSIÓN','Ranura física x16 conectada al chipset y que funciona en modo PCIe 3.0 x2.',[['Enlace','PCIe 3.0 x2']],6,[.20,.63,.91,.96],.56,false),
- bc('pcie1','Memoria y expansión','PCIEX1','Ranura corta','EXPANSIÓN','Ranura PCIe 3.0 x1 conectada al chipset.',[['Enlace','PCIe 3.0 x1']],6,[.21,.39,.82,.88],.43,false),
+ bc('pcie16','Memoria y expansión','PCIEX16','Ranura principal reforzada','EXPANSIÓN','Ranura PCI Express x16 conectada a la CPU: PCIe 4.0 x16 con Ryzen de 3.ª generación, o PCIe 3.0 con modelos Ryzen con gráficos Radeon.',[['Enlace','x16'],['Versión','4.0 o 3.0 según CPU']],6,[.20,.625,.731,.785],.62,true),
+ bc('pcie2','Memoria y expansión','PCIEX2','Ranura larga secundaria','EXPANSIÓN','Ranura física x16 conectada al chipset y que funciona en modo PCIe 3.0 x2.',[['Enlace','PCIe 3.0 x2']],6,[.20,.625,.90,.952],.56,false),
+ bc('pcie1','Memoria y expansión','PCIEX1','Ranura corta','EXPANSIÓN','Ranura PCIe 3.0 x1 conectada al chipset.',[['Enlace','PCIe 3.0 x1']],6,[.202,.318,.818,.858],.43,false),
  bc('m2a','Almacenamiento','M2A_CPU','M.2 bajo disipador largo','ALMACENAMIENTO','Zócalo M.2 de la CPU para SSD SATA o PCIe. Admite formatos 2242, 2260, 2280 y 22110. La versión PCIe depende del procesador.',[['Formatos','2242/2260/2280/22110'],['Conexión','CPU']],7,[.19,.67,.64,.73],.78,true),
  bc('m2b','Almacenamiento','M2B_SB','M.2 secundario','ALMACENAMIENTO','Zócalo M.2 del chipset para SSD SATA o PCIe 3.0 x4/x2 de formatos 2242, 2260 y 2280.',[['Formatos','2242/2260/2280'],['Conexión','Chipset B550']],7,[.40,.63,.83,.91],.40,false),
  bc('sata','Almacenamiento','SATA3 0/1/2/3','Cuatro puertos SATA','ALMACENAMIENTO','Cuatro conectores SATA de 6 Gb/s ubicados en el borde derecho.',[['Cantidad','4'],['Velocidad','6 Gb/s']],7,[.94,1,.73,.96],.55,true),
@@ -43,15 +43,15 @@ function buildAorusGeometry(){
  cpuSocket('am4',.55,.365,.29,.26);
  // Los disipadores serigrafiados y cepillados quedan visibles en la fotografía real.
  // El relieve sólo perfila sus bordes para no tapar el diseño de AORUS.
- box(.15,.31,.012,.51,.28,metal);box(.15,.56,.27,.012,.24,metal);
+ box(.15,.31,.012,.488,.28,metal);box(.15,.56,.27,.012,.24,metal);
  box(.48,.055,.34,.012,.25,metal);
  for(const u of [.755,.795,.835,.875])slot(u,.39,.021,.54,black,'z',true);
- slot(.42,.77,.48,.027,metal,'x',true);slot(.42,.935,.48,.024,black,'x',true);slot(.29,.85,.17,.018,black,'x',true);
- box(.43,.685,.45,.012,.23,metal);box(.82,.74,.23,.012,.26,metal);
- for(const v of [.780,.840,.890,.940])sataDataPort3D(.973,v,.065,.035,black,'side');
+ slot(.386,.754,.356,.027,metal,'x',true);slot(.386,.923,.356,.024,black,'x',true);slot(.26,.837,.102,.018,black,'x',true);
+ box(.43,.685,.43,.012,.23,metal);box(.831,.744,.162,.012,.26,metal);
+ for(const v of [.780,.840,.890,.940])sataDataPort3D(.960,v,.065,.035,black,'side');
  header(.965,.44,2,12,.011,.014,black);header(.27,.055,4,2,.014,.015,black);
  for(const [u,v] of [[.76,.05],[.83,.05],[.19,.055],[.70,.98],[.57,.98],[.92,.67]])header(u,v,4,1,.012,.008,black);
- cyl(.705,.76,.88,.13,black);cyl(.705,.76,.78,.18,metal,BASE_Y+.13);
- for(const [u,v] of [[.39,.15],[.39,.21],[.39,.27],[.39,.33],[.39,.39],[.39,.45],[.62,.12],[.67,.12]])box(u,v,.032,.029,.35,dark);
+ cyl(.693,.771,1.08,.13,black);cyl(.693,.771,1.0,.18,metal,BASE_Y+.13);
+ for(const [u,v] of [[.337,.167],[.337,.200],[.337,.234],[.337,.268],[.337,.302],[.337,.336],[.337,.370]])box(u,v,.032,.029,.35,dark);
  for(const [u,v] of [[.05,.05],[.95,.05],[.06,.57],[.94,.60],[.06,.96],[.95,.96]]){cyl(u,v,.22,.04,metal,BASE_Y+.03);cyl(u,v,.12,.05,black,BASE_Y+.07)}
 }
