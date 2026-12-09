@@ -85,3 +85,61 @@ for(const [id,name] of boards){
    });
  }
 }
+
+// Cada placa es una prueba independiente: seis placas en una sola prueba
+// agotaban el timeout global de 60 s aunque el resto del recorrido funcionara.
+async function answerCPU(page){
+  const pos=await page.evaluate(()=>{
+    const cpu=COMPONENTS.find(x=>x.id==='cpu');
+    const p=project([toX(cpu.a[0]),Math.max(BASE_Y+.18,cpu.a[2]*.7),toZ(cpu.a[1])]);
+    if(!p)throw new Error('La CPU no se proyecta en pantalla');
+    const rect=document.getElementById('canvas3d').getBoundingClientRect();
+    return {x:rect.left+p.x,y:rect.top+p.y};
+  });
+  await page.mouse.click(pos.x,pos.y);
+  const accept=page.locator('#quizAcceptBtn');
+  await expect(accept).toBeEnabled();
+  await accept.click({timeout:12000});
+}
+for(const [id,name] of boards){
+ test(id+' preguntas básicas inequívocas',async({page})=>{
+   await board(page,id,name);
+   await expect(page.locator('#loading')).toBeHidden();
+   await page.locator('#quizModeBtn').click();
+   await expect(page.locator('#basicStart')).toBeVisible();
+   await page.locator('#basicStart').click({timeout:12000});
+   for(let q=0;q<5;q++){
+     const question=await page.locator('#quizQuestion').innerText();
+     expect(question).toMatch(/^Localiza: .+/);
+     expect(question).not.toMatch(/SATA\s+o\s+(?:ranuras?\s+)?M\.2|SATA\s+o\s+IDE|traseros\s+o\s+internos|fuente de alimentación/i);
+     await answerCPU(page);
+   }
+   await expect(page.locator('#quizResults')).toBeVisible();
+   await expect(page.locator('.result-row')).toHaveCount(5);
+ });
+}
+test('revisar dos errores conserva el resumen y puntuación',async({page})=>{
+ await board(page,'b760','B760 GAMING X DDR4');
+ await expect(page.locator('#loading')).toBeHidden();
+ await page.locator('#quizModeBtn').click();
+ await page.locator('#advancedStart').click({timeout:12000});
+ for(let q=0;q<5;q++)await answerCPU(page);
+ await expect(page.locator('#quizResults')).toBeVisible();
+ const score=await page.locator('.result-score').innerText();
+ const wrong=await page.locator('.result-row.wrong').count();
+ expect(wrong).toBeGreaterThanOrEqual(2);
+ for(let i=0;i<2;i++){
+   await page.locator('.result-row.wrong').nth(i).getByRole('button',{name:'Revisar error en la placa'}).click({timeout:12000});
+   await expect(page.locator('#quizReviewBanner')).toBeVisible();
+   await expect(page.locator('#quizPanel')).toBeHidden();
+   await expect(page.locator('#detailTitle')).not.toBeEmpty();
+   await page.locator('#quizReviewMine').click({timeout:12000});
+   await expect(page.locator('#quizReviewMine')).toHaveAttribute('aria-pressed','true');
+   await page.locator('#quizReviewCorrect').click({timeout:12000});
+   await expect(page.locator('#quizReviewCorrect')).toHaveAttribute('aria-pressed','true');
+   await page.locator('#quizReviewBack').click({timeout:12000});
+   await expect(page.locator('#quizResults')).toBeVisible();
+   await expect(page.locator('.result-row')).toHaveCount(5);
+   expect(await page.locator('.result-score').innerText()).toBe(score);
+ }
+});

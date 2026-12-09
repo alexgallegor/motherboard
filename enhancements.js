@@ -29,77 +29,29 @@
   });
   const ADVANCED_GA780=['cpu','north','south','ram','pcie16','pci','atx','atx12','ide','sata','fpanel','usbhead','bios','battery','cmos','audio'];
   const BASIC_BY_BOARD={
-    ga780:[
-      ['Socket del procesador',['cpu']],
-      ['Puente norte, puente sur o chipset',['north','south']],
-      ['Zócalos de memoria RAM',['ram']],
-      ['Ranuras o slots de expansión',['pcie16','pcie1','pci']],
-      ['Puertos de almacenamiento SATA o IDE',['sata','ide']],
-      ['Puertos USB (traseros o internos)',['usbrear','usbhead']],
-      ['Conexiones de la fuente de alimentación',['atx','atx12']],
-      ['Conectores para ventiladores',['fan']],
-      ['Conector del panel frontal',['fpanel']],
-      ['Chip de la BIOS',['bios']]
-    ],
-    b760:[
-      ['Socket del procesador',['cpu']],
-      ['Chipset / PCH Intel B760',['chipset']],
-      ['Zócalos de memoria RAM',['ram']],
-      ['Ranuras o slots de expansión',['pcie16','pcie1']],
-      ['Puertos de almacenamiento SATA o M.2',['sata','m2cpu','m2south']],
-      ['Puertos USB (traseros o internos)',['usbrear','usbfront','usbtypec','usbhead']],
-      ['Conexiones de la fuente de alimentación',['atx','atx12']],
-      ['Conectores para ventiladores',['fan','sysfan']],
-      ['Conector del panel frontal',['fpanel']],
-      ['Chip de la BIOS',['bios']]
-    ],
-    msi:[
-      ['Socket del procesador',['cpu']],
-      ['Chipset AMD B550',['chipset']],
-      ['Zócalos de memoria RAM',['ram']],
-      ['Ranuras o slots de expansión',['pcie16','pcie3','pcie1']],
-      ['Puertos de almacenamiento SATA o M.2',['sata','m2_1','m2_2']],
-      ['Puertos USB (traseros o internos)',['usbrear','usbtypec','usb3front','usb2front']],
-      ['Conexiones de la fuente de alimentación',['atx','atx12']],
-      ['Conectores para ventiladores',['cpufan','sysfan']],
-      ['Conector del panel frontal',['fpanel']]
-    ],
-    b850:[
-      ['Socket del procesador',['cpu']],
-      ['Chipset AMD B850',['chipset']],
-      ['Zócalos de memoria RAM',['ram']],
-      ['Ranuras de expansión PCI Express',['pcie16','pcie4']],
-      ['Puertos SATA o ranuras M.2',['sata','m2a','m2b']],
-      ['Puertos USB traseros o internos',['usbrear','usbcfront','usb3front','usb2front']],
-      ['Conexiones de la fuente de alimentación',['atx','atx12']],
-      ['Conectores de ventilación',['cpufan','sysfan']],
-      ['Conector del panel frontal',['fpanel']],
-      ['Chip de la BIOS',['bios']]
-    ],
-    asus:[
-      ['Socket del procesador',['cpu']],
-      ['Chipset AMD B550',['chipset']],
-      ['Zócalos de memoria RAM',['ram']],
-      ['Ranuras de expansión PCI Express',['pcie16','pcie1a','pcie1b']],
-      ['Puertos SATA o ranuras M.2',['sata','m2_1','m2_2']],
-      ['Puertos USB traseros o internos',['usbrear','usb32front','usb2front']],
-      ['Conexiones de la fuente de alimentación',['atx','atx12']],
-      ['Conectores de ventilación',['cpufan','chafan']],
-      ['Conector del panel frontal',['fpanel']]
-    ],
-    aorus:[
-      ['Socket del procesador',['cpu']],
-      ['Chipset AMD B550',['chipset']],
-      ['Zócalos de memoria RAM',['ram']],
-      ['Ranuras de expansión PCI Express',['pcie16','pcie2','pcie1']],
-      ['Puertos SATA o ranuras M.2',['sata','m2a','m2b']],
-      ['Puertos USB traseros o internos',['usbrear','usbcfront','usb3front','usb2front']],
-      ['Conexiones de la fuente de alimentación',['atx','atx12']],
-      ['Conectores de ventilación',['cpufan','sysfan']],
-      ['Conector del panel frontal',['fpanel']],
-      ['Pila CMOS',['battery']]
-    ]
+    ga780:['cpu','north','south','ram','pcie16','pcie1','pci','sata','ide','usbrear','usbhead','atx','atx12','fan','fpanel','bios'],
+    b760:['cpu','chipset','ram','pcie16','pcie1','sata','m2cpu','m2south','usbrear','usbfront','usbtypec','usbhead','atx','atx12','fan','sysfan','fpanel','bios'],
+    msi:['cpu','chipset','ram','pcie16','pcie3','pcie1','sata','m2_1','m2_2','usbrear','usbtypec','usb3front','usb2front','atx','atx12','cpufan','sysfan','fpanel'],
+    b850:['cpu','chipset','ram','pcie16','pcie4','sata','m2a','m2b','usbrear','usbcfront','usb3front','usb2front','atx','atx12','cpufan','sysfan','fpanel','bios'],
+    asus:['cpu','chipset','ram','pcie16','pcie1a','pcie1b','sata','m2_1','m2_2','usbrear','usb32front','usb2front','atx','atx12','cpufan','chafan','fpanel'],
+    aorus:['cpu','chipset','ram','pcie16','pcie2','pcie1','sata','m2a','m2b','usbrear','usbcfront','usb3front','usb2front','atx','atx12','cpufan','sysfan','fpanel','battery']
   };
+  // Etiquetas singulares incluso cuando el catálogo representa varios zócalos de un mismo tipo.
+  const QUIZ_LABELS={
+    ga780:{ram:'un zócalo DDR3',pcie1:'una ranura PCI Express x1',pci:'una ranura PCI',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usbhead:'una cabecera USB interna',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 4 pines',fan:'un conector de ventilador',bios:'un chip DualBIOS'},
+    b760:{ram:'un zócalo DDR4',pcie1:'una ranura PCI Express x1',m2cpu:'la ranura M.2 M2A_CPU',m2south:'una ranura M.2 del chipset',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usbhead:'una cabecera USB interna',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 8 pines',fan:'un conector de ventilador CPU',sysfan:'un conector de ventilador de caja',vrm:'la etapa VRM de alimentación CPU'},
+    msi:{ram:'un zócalo DDR4',pcie1:'una ranura PCI Express x1',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usb2front:'una cabecera USB 2.0 frontal',atx:'el conector ATX_PWR1 de 24 pines',atx12:'el conector CPU_PWR1 de 8 pines',cpufan:'un conector para ventilador CPU',sysfan:'un conector para ventilador de caja',fpanel:'un conector del panel frontal',vrm:'la etapa VRM de alimentación CPU'},
+    b850:{ram:'un zócalo DDR5',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usb2front:'una cabecera USB 2.0 frontal',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 8 pines',cpufan:'un conector para ventilador CPU',sysfan:'un conector de ventilador de caja',vrm:'la etapa VRM de alimentación CPU'},
+    asus:{ram:'un zócalo DDR4',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usb2front:'una cabecera USB 2.0 frontal',atx:'el conector EATXPWR de 24 pines',atx12:'el conector EATX12V de 8 pines',cpufan:'un conector para ventilador CPU',chafan:'un conector de ventilador de caja',vrm:'la etapa VRM de alimentación CPU'},
+    aorus:{ram:'un zócalo DDR4',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usb2front:'una cabecera USB 2.0 frontal',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 8 pines',cpufan:'un conector para ventilador CPU',sysfan:'un conector de ventilador de caja'}
+  };
+  // El avanzado tampoco pregunta por grupos con varios tipos de conector incompatibles.
+  const ADVANCED_EXCLUDED={msi:['audio','rgb'],b850:['rgb','debug','reset'],asus:['video','rgb']};
+  function questionLabel(id){
+    const c=COMPONENTS.find(c=>c.id===id);
+    if(!c)throw new Error('Componente no disponible: '+id);
+    return QUIZ_LABELS[activeBoard]?.[id]||c.name;
+  }
 
   // Selección geométrica mediante polígonos proyectados. Proporciona alternativas cuando se solapan
   // las proyecciones (más preciso que escoger siempre el primer volumen intersectado).
@@ -334,11 +286,13 @@
   }
   function startQuiz(difficulty=quiz.difficulty){
     quiz.difficulty=difficulty;quiz.mode='active';
-    const candidates=difficulty==='basic'
-      ?BASIC_BY_BOARD[activeBoard].map(([label,valid])=>({prompt:`Localiza: ${label}`,valid,canonical:valid[0]}))
-      :(activeBoard==='aorus'?AORUS_ADVANCED_POOL:(activeBoard==='asus'?ASUS_ADVANCED_POOL:(activeBoard==='b850'?B850_ADVANCED_POOL:(activeBoard==='msi'?MSI_ADVANCED_POOL:(activeBoard==='b760'?B760_ADVANCED_POOL:ADVANCED_GA780))))).filter(id=>COMPONENTS.some(c=>c.id===id)).map(id=>{
-        const c=COMPONENTS.find(x=>x.id===id);return {prompt:`Localiza: ${c.name}`,valid:[id],canonical:id};
-       });
+    const ids=difficulty==='basic'
+      ?BASIC_BY_BOARD[activeBoard]
+      :(activeBoard==='aorus'?AORUS_ADVANCED_POOL:(activeBoard==='asus'?ASUS_ADVANCED_POOL:(activeBoard==='b850'?B850_ADVANCED_POOL:(activeBoard==='msi'?MSI_ADVANCED_POOL:(activeBoard==='b760'?B760_ADVANCED_POOL:ADVANCED_GA780)))));
+    const candidates=ids.filter(id=>COMPONENTS.some(c=>c.id===id)&&
+      !(difficulty==='advanced'&&(ADVANCED_EXCLUDED[activeBoard]||[]).includes(id)))
+      .map(id=>({prompt:'Localiza: '+questionLabel(id),valid:[id],canonical:id}));
+    if(candidates.length<5)throw new Error('Banco insuficiente: '+activeBoard);
     quiz.questions=shuffle(candidates).slice(0,5);quiz.answers=[];quiz.index=0;quiz.candidates=[];quiz.alternative=0;
     selected=null;hovered=null;byId('hoverTip').hidden=true;
     byId('quizSetup').hidden=true;
@@ -383,6 +337,51 @@
     quiz.index++;selected=null;hovered=null;quiz.candidates=[];
     if(quiz.index>=5){finishQuiz();return}renderQuestion();
   }
+  // Revisión reversible: conserva las cinco respuestas y la nota.
+  const reviewBar=document.createElement('div');
+  reviewBar.id='quizReviewBanner';reviewBar.className='quiz-review-banner';reviewBar.hidden=true;
+  reviewBar.innerHTML='<strong id="quizReviewLabel"></strong><div><button id="quizReviewMine" type="button">Mi respuesta</button><button id="quizReviewCorrect" type="button">Ubicación correcta</button><button id="quizReviewBack" type="button">Volver al resumen</button></div>';
+  stage.appendChild(reviewBar);
+  let reviewScrollTop=0,reviewedAnswer=null;
+  function showReviewLocation(id){
+    const c=COMPONENTS.find(x=>x.id===id);
+    if(!c)return;
+    selected=c;hovered=null;renderLibrary();renderDetail();focusOn(c);
+  }
+  function reviewAnswer(a,index){
+    if(quiz.mode!=='finished')return;
+    reviewedAnswer=a;reviewScrollTop=byId('quizPanel').scrollTop;
+    quiz.mode='review';document.body.classList.remove('quiz-mode');
+    document.body.classList.add('quiz-review-mode');
+    byId('quizPanel').hidden=true;byId('quizAside').hidden=true;
+    byId('quizReviewLabel').textContent='Revisión de la pregunta '+(index+1)+' de 5';
+    reviewBar.hidden=false;
+    byId('quizReviewMine').setAttribute('aria-pressed','false');
+    byId('quizReviewCorrect').setAttribute('aria-pressed','true');
+    showReviewLocation(a.question.canonical);
+  }
+  function returnToResults(){
+    if(quiz.mode!=='review')return;
+    quiz.mode='finished';reviewedAnswer=null;reviewBar.hidden=true;
+    document.body.classList.remove('quiz-review-mode');
+    document.body.classList.add('quiz-mode');
+    byId('quizPanel').hidden=false;byId('quizAside').hidden=false;
+    selected=null;hovered=null;home();
+    byId('quizPanel').scrollTop=reviewScrollTop;
+  }
+  byId('quizReviewMine').onclick=()=>{
+    if(!reviewedAnswer)return;
+    showReviewLocation(reviewedAnswer.answer);
+    byId('quizReviewMine').setAttribute('aria-pressed','true');
+    byId('quizReviewCorrect').setAttribute('aria-pressed','false');
+  };
+  byId('quizReviewCorrect').onclick=()=>{
+    if(!reviewedAnswer)return;
+    showReviewLocation(reviewedAnswer.question.canonical);
+    byId('quizReviewMine').setAttribute('aria-pressed','false');
+    byId('quizReviewCorrect').setAttribute('aria-pressed','true');
+  };
+  byId('quizReviewBack').onclick=returnToResults;
   function finishQuiz(){
     quiz.mode='finished';
     const correct=quiz.answers.filter(isCorrect).length;
@@ -403,8 +402,8 @@
       top.append(mark,question);row.append(top);
       const detail=document.createElement('p');detail.textContent=good?`Correcto. Identificaste: ${displayResultName(a.answer)}.`:`Seleccionaste: ${displayResultName(a.answer)}. Ubicación válida: ${a.question.valid.map(displayResultName).join(' o ')}.`;
       row.append(detail);
-      const review=document.createElement('button');review.type='button';review.textContent='Ver una ubicación correcta';
-      review.addEventListener('click',()=>{leaveQuiz(true);choose(a.question.canonical,true)});
+      const review=document.createElement('button');review.type='button';review.textContent=good?'Revisar ubicación':'Revisar error en la placa';
+      review.addEventListener('click',()=>reviewAnswer(a,i));
       row.append(review);result.append(row);
     });
     const repeat=document.createElement('button');repeat.className='quiz-repeat';repeat.textContent='Repetir este nivel con otras preguntas';
@@ -416,8 +415,8 @@
   }
   function leaveQuiz(force=false){
     if(quiz.mode==='active'&&!force&&!window.confirm('¿Salir de la prueba? Se perderán las respuestas aún no calificadas.'))return;
-    quiz.mode='explore';quiz.questions=[];quiz.candidates=[];quiz.answers=[];selected=null;hovered=null;
-    document.body.classList.remove('quiz-mode');byId('quizPanel').hidden=true;byId('quizAside').hidden=true;
+    quiz.mode='explore';quiz.questions=[];quiz.candidates=[];quiz.answers=[];selected=null;hovered=null;reviewedAnswer=null;reviewBar.hidden=true;
+    document.body.classList.remove('quiz-mode','quiz-review-mode');byId('quizPanel').hidden=true;byId('quizAside').hidden=true;
     byId('quizModeBtn').classList.remove('active');byId('quizModeBtn').setAttribute('aria-pressed','false');
     byId('exploreModeBtn').classList.add('active');byId('exploreModeBtn').setAttribute('aria-pressed','true');
     renderLibrary();renderDetail();home();
@@ -425,7 +424,7 @@
   window.leaveQuizForSwitch=()=>leaveQuiz(true);
   byId('basicStart').onclick=()=>startQuiz('basic');
   byId('advancedStart').onclick=()=>startQuiz('advanced');
-  byId('quizModeBtn').onclick=()=>{if(quiz.mode==='explore'||quiz.mode==='finished')enterQuizSetup()};
+  byId('quizModeBtn').onclick=()=>{if(quiz.mode==='review')returnToResults();else if(quiz.mode==='explore'||quiz.mode==='finished')enterQuizSetup()};
   byId('exploreModeBtn').onclick=()=>{if(quiz.mode!=='explore')leaveQuiz()};
   byId('quizLeaveBtn').onclick=()=>leaveQuiz();
   byId('quizAcceptBtn').onclick=acceptAnswer;
