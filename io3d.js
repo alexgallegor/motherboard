@@ -116,7 +116,7 @@ function frontPanelPins3D(){
  b760:{u:.905,v:.975,n:10,missing:1},
  msi:{u:.888,v:.984,n:10,missing:1,extra:{u:.790,v:.984,n:4}},
  b850:{u:.940,v:.934,n:10,missing:1},
- asus:{u:.835,v:.981,n:10,missing:1},
+ asus:{u:.646,v:.974,n:5,missing:1},
  aorus:{u:.830,v:.981,n:10,missing:1}
  }[activeBoard];
  if(!spec)throw Error("F_PANEL no localizado");
