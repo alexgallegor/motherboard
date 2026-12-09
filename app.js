@@ -92,7 +92,7 @@ function richRAM(u,v,du,dv,col,orientation,latch=true){
   box(u,v,du*.96,dv*.953,.32,dark);
   box(u,v,du*.55,dv*.917,.026,C.black,BASE_Y+.321);
   for(const s of [-1,1]){
-    box(u+s*du*.424,v,du*.182,dv*.933,.58,plastic,BASE_Y+.29);
+    box(u+s*du*.424,v,du*.182,dv*.933,.55,plastic,BASE_Y+.32);
     box(u+s*du*.417,v,du*.15,dv*.910,.052,lip,BASE_Y+.854);
     box(u+s*du*.308,v,du*.052,dv*.898,.10,dark,BASE_Y+.735);
     // Nervios de refuerzo del moldeado, discretos y no superpuestos a los contactos.
@@ -134,12 +134,12 @@ function richRAM(u,v,du,dv,col,orientation,latch=true){
   // En GA-780 se conservan las pestañas marfil; en placas modernas, las oscuras.
   if(latch)for(const s of [-1,1]){
     const end=v+s*dv*.502;
-    box(u,end,du*1.27,dv*.041,.54,plastic,BASE_Y+.20);
-    box(u,end+s*dv*.018,du*1.02,dv*.030,.38,clip,BASE_Y+.49);
-    box(u,end+s*dv*.038,du*1.48,dv*.018,.14,clip,BASE_Y+.84);
-    box(u,end+s*dv*.044,du*1.05,dv*.012,.040,light,BASE_Y+.985);
-    box(u,end-s*dv*.026,du*.71,dv*.019,.15,clip,BASE_Y+.66);
-    cyl(u,end-s*dv*.018,Math.min(du*BOARD_W*.20,.112),.11,C.darkSilver,BASE_Y+.37);
+    box(u,end,du*1.27,dv*.041,.50,plastic,BASE_Y);
+    box(u,end+s*dv*.018,du*1.02,dv*.030,.34,clip,BASE_Y+.50);
+    box(u,end+s*dv*.034,du*1.48,dv*.018,.14,clip,BASE_Y+.84);
+    box(u,end+s*dv*.040,du*1.05,dv*.012,.040,light,BASE_Y+.980);
+    box(u,end-s*dv*.004,du*.71,dv*.018,.15,clip,BASE_Y+.65);
+    cyl(u,end-s*dv*.018,Math.min(du*BOARD_W*.20,.112),.055,C.darkSilver,BASE_Y+.50);
   }
 }
 function richPower(u,v,cols,rows,spacingU,spacingV,col){
@@ -155,17 +155,17 @@ function richPower(u,v,cols,rows,spacingU,spacingV,col){
     box(x,z,w*.72,d*.72,.020,inside,BASE_Y+.736);
     box(x-w*.42,z,w*.15,d*.9,.20,rim,BASE_Y+.74);
     box(x+w*.42,z,w*.15,d*.9,.20,rim,BASE_Y+.74);
-    box(x,z-d*.42,w*.85,d*.15,.20,rim,BASE_Y+.74);
-    box(x,z+d*.42,w*.85,d*.15,.20,rim,BASE_Y+.74);
+    box(x,z-d*.42,w*.69,d*.15,.20,rim,BASE_Y+.74);
+    box(x,z+d*.42,w*.69,d*.15,.20,rim,BASE_Y+.74);
     box(x,z,w*.23,d*.28,.018,metal,BASE_Y+.759);
     if((i+j)%3===0)box(x+w*.17,z+d*.12,w*.13,d*.14,.021,C.gold,BASE_Y+.765);
   }
   // Uña de anclaje en el lado largo del conector.
   if(rows>=8){
-    box(u-du*.59,v,du*.14,dv*.61,.37,col,BASE_Y+.49);
+    box(u-du*.59,v,du*.14,dv*.61,.29,col,BASE_Y+.49);
     box(u-du*.64,v,du*.20,dv*.30,.11,rim,BASE_Y+.78);
   }else{
-    box(u,v+dv*.61,du*.53,dv*.17,.36,col,BASE_Y+.49);
+    box(u,v+dv*.61,du*.53,dv*.17,.29,col,BASE_Y+.49);
     box(u,v+dv*.67,du*.30,dv*.13,.11,rim,BASE_Y+.78);
   }
 }
@@ -260,7 +260,7 @@ function ga780Build(){
   for(const [i,[u,v,n]] of [[.194,.476,4],[.789,.025,3],[.976,.981,3],[.969,.584,3]].entries())
     P('fan-'+i,()=>header(u,v,n,1,.011,.015,C.white));
   P('audio',()=>header(.038,.546,5,2,.010,.007,C.black2));
-  P('clr-cmos',()=>{for(const u of [.447,.464]){box(u,.863,.006,.006,.22,C.gold);box(u,.863,.013,.009,.06,C.black2)}});
+  P('clr-cmos',()=>{for(const u of [.447,.464]){box(u,.863,.006,.006,.16,C.gold,BASE_Y+.06);box(u,.863,.013,.009,.06,C.black2)}});
   for(const [i,[u,v]] of [[.121,.018],[.896,.574],[.025,.573],[.893,.950],[.054,.973]].entries())
     P('mount-'+i,()=>{cyl(u,v,.28,.07,C.silver);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)});
  }finally{mesh.box=originalBox;mesh.cylinder=originalCylinder}
