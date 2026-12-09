@@ -52,7 +52,7 @@ class Mesh{
   this.face([x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[x0,y0,z0],[-1,0,0],color);
   this.face([x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1],[1,0,0],color);
  }
- cylinder(x,y,z,r,h,col,seg=18){const y0=y-h/2,y1=y+h/2;for(let i=0;i<seg;i++){const a=i*2*Math.PI/seg,b=(i+1)*2*Math.PI/seg,c0=Math.cos(a),s0=Math.sin(a),c1=Math.cos(b),s1=Math.sin(b);const p1=[x+r*c0,y0,z+r*s0],p2=[x+r*c1,y0,z+r*s1],p3=[x+r*c1,y1,z+r*s1],p4=[x+r*c0,y1,z+r*s0];this.tri(p1,p2,p3,norm([c0+c1,0,s0+s1]),col);this.tri(p1,p3,p4,norm([c0+c1,0,s0+s1]),col);this.tri([x,y1,z],p4,p3,[0,1,0],col);this.tri([x,y0,z],p2,p1,[0,-1,0],col)}}
+ cylinder(x,y,z,r,h,col,seg=18){const y0=y-h/2,y1=y+h/2;for(let i=0;i<seg;i++){const a=i*2*Math.PI/seg,b=(i+1)*2*Math.PI/seg,c0=Math.cos(a),s0=Math.sin(a),c1=Math.cos(b),s1=Math.sin(b);const p1=[x+r*c0,y0,z+r*s0],p2=[x+r*c1,y0,z+r*s1],p3=[x+r*c1,y1,z+r*s1],p4=[x+r*c0,y1,z+r*s0];this.tri(p1,p3,p2,norm([c0+c1,0,s0+s1]),col);this.tri(p1,p4,p3,norm([c0+c1,0,s0+s1]),col);this.tri([x,y1,z],p3,p4,[0,1,0],col);this.tri([x,y0,z],p1,p2,[0,-1,0],col)}}
  buffer(gl){const a=new Float32Array(this.a),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return {buffer:b,count:this.count}}
 }
 const mesh=new Mesh();
