@@ -57,3 +57,67 @@ function cpuSocket(type,u,v,w,d){
     }else box(u,v-d*.49,w*.69,d*.032,.10,white,BASE_Y+.40);
   }
 }
+
+// Variante ASUS PRIME B550M-A/CSM: carcasa negra, abertura central y doble soporte.
+function cpuSocketAsusAM4(u,v,w,d){
+  const base=[.075,.083,.093],frame=[.118,.128,.145],top=[.205,.220,.239];
+  const rim=[.32,.34,.36],holes=[.041,.049,.058],steel=[.59,.63,.66];
+  const screw=[.74,.76,.76],spring=[.83,.85,.82],gold=[.64,.52,.33];
+  const face=(x,z,ww,dd,y,color)=>{
+    mesh.face([toX(x-ww/2),y,toZ(z-dd/2)],[toX(x-ww/2),y,toZ(z+dd/2)],
+      [toX(x+ww/2),y,toZ(z+dd/2)],[toX(x+ww/2),y,toZ(z-dd/2)],[0,1,0],color);
+  };
+  // Carcasa negra baja: no utilizar el bloque beige/gris del AM4 genérico.
+  box(u,v,w*.92,d*.93,.22,base,BASE_Y);
+  box(u,v,w*.87,d*.87,.055,frame,BASE_Y+.20);
+  box(u,v,w*.785,d*.79,.058,top,BASE_Y+.245);
+  for(const s of [-1,1]){
+    box(u+s*w*.426,v,w*.045,d*.82,.095,frame,BASE_Y+.242);
+    box(u,v+s*d*.423,w*.82,d*.043,.063,rim,BASE_Y+.28);
+  }
+  // Cuadrícula de orificios PGA visibles sobre la cubierta oscura.
+  // El patrón es visual, NO representa la localización eléctrica de los 1331 pines.
+  const n=33;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    const x=(i/(n-1)-.5)*.735,z=(j/(n-1)-.5)*.740;
+    // Ventana central, característica del socket de la placa real.
+    if(Math.abs(x)<.100&&Math.abs(z)<.123)continue;
+    if((i<=1||i>=n-2)&&(j<=1||j>=n-2))continue;
+    face(u+x*w,v+z*d,w*.735/n*.47,d*.740/n*.48,BASE_Y+.306,
+      (i+j)%8===0?[.072,.083,.096]:holes);
+  }
+  // Abertura central rectangular, fondo rebajado y pequeño conjunto metálico.
+  box(u,v,w*.208,d*.245,.012,rim,BASE_Y+.305);
+  box(u,v,w*.185,d*.223,.009,holes,BASE_Y+.318);
+  box(u,v,w*.124,d*.142,.008,[.23,.20,.14],BASE_Y+.326);
+  for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+    face(u+(i-2)*w*.022,v+(j-2)*d*.023,w*.012,d*.011,BASE_Y+.335,
+      (i+j)%2?gold:[.82,.70,.46]);
+  }
+  // Guía y palanca ZIF: metal delgado sobre el lateral derecho de la cubierta.
+  const right=u+w*.43;
+  box(right,v,w*.031,d*.74,.070,[.31,.34,.38],BASE_Y+.248);
+  box(right+w*.050,v+d*.05,w*.022,d*.77,.045,steel,BASE_Y+.338);
+  box(right+w*.05,v-d*.35,w*.075,d*.045,.076,steel,BASE_Y+.317);
+  box(right+w*.058,v+d*.411,w*.105,d*.030,.060,spring,BASE_Y+.337);
+  cyl(right+w*.040,v-d*.35,.105,.065,steel,BASE_Y+.316);
+  // Dos sujeciones negras del disipador, independientes del marco ZIF.
+  // Bridas horizontales y tornillos metálicos en sus cuatro extremos.
+  for(const side of [-1,1]){
+    const zz=v+side*d*.557;
+    box(u,zz,w*1.04,d*.096,.225,base,BASE_Y+.070);
+    box(u,zz,w*.99,d*.039,.043,frame,BASE_Y+.284);
+    box(u,zz-side*d*.026,w*.54,d*.025,.10,frame,BASE_Y+.282);
+    box(u,zz-side*d*.048,w*.20,d*.045,.13,base,BASE_Y+.28);
+    for(const t of [-1,1]){
+      const xx=u+t*w*.468;
+      cyl(xx,zz,.128,.050,screw,BASE_Y+.296);
+      cyl(xx,zz,.067,.018,holes,BASE_Y+.349);
+      box(xx,zz,.006,.025,.006,steel,BASE_Y+.366);
+    }
+  }
+  // Marca de esquina de orientación sobre el plástico, sin ocultar orificios.
+  const x=u-w*.368,z=v-d*.365,y=BASE_Y+.316;
+  mesh.tri([toX(x),y,toZ(z)],[toX(x+w*.055),y,toZ(z)],
+    [toX(x),y,toZ(z+d*.054)],[0,1,0],[.76,.66,.42]);
+}

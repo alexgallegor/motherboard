@@ -143,3 +143,17 @@ test('revisar dos errores conserva el resumen y puntuación',async({page})=>{
    expect(await page.locator('.result-score').innerText()).toBe(score);
  }
 });
+
+test('ASUS: socket AM4 oscuro con vista específica sin afectar el resto',async({page})=>{
+  await board(page,'asus','PRIME B550M-A/CSM');
+  const ok=await page.evaluate(()=>typeof cpuSocketAsusAM4==='function' &&
+    typeof cpuSocket==='function' &&
+    ASUS_COMPONENTS.some(x=>x.id==='cpu'));
+  expect(ok).toBe(true);
+  await page.evaluate(()=>choose('cpu',false));
+  await expect(page.locator('#precisionImage svg')).toBeVisible();
+  await expect(page.locator('#precisionImage svg')).toContainText('ASUS PRIME B550M-A/CSM');
+  await page.locator('#precisionZoom').click();
+  await expect(page.locator('.precision-modal')).toBeVisible();
+  await page.locator('#precisionClose').click();
+});

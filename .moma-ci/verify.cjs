@@ -39,7 +39,7 @@ const map={
   'board2.js':"cpuSocket('lga1700'",
   'msi.js':"cpuSocket('am4'",
   'b850.js':"cpuSocket('am5'",
-  'asus.js':"cpuSocket('am4'",
+  'asus.js':"cpuSocketAsusAM4(",
   'aorus.js':"cpuSocket('am4'"
 };
 for(const [file,call] of Object.entries(map)) assert(read(file).includes(call),'No se usa socket nuevo en '+file);
@@ -64,3 +64,7 @@ for(const board of ['ga780','b760','msi','b850','asus','aorus']){
   assert(pools[board].every(id=>typeof id==='string'),'Una pregunta incluye varios tipos de componente: '+board);
 }
 assert(source.includes('function returnToResults()')&&source.includes('reviewAnswer(a,i)'),'No existe retorno al resumen');
+
+assert(cpu.includes('function cpuSocketAsusAM4('),'Falta perfil de socket ASUS');
+assert(cpu.includes('Ventana central') || cpu.includes('Abertura central'),'No se modela la abertura central ASUS');
+assert(read('precision.js').includes("if(activeBoard==='asus')return asusSocketGraphic();"),'La ficha ASUS utiliza ilustración genérica');
