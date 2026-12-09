@@ -166,3 +166,22 @@ test('ASUS: socket AM4 oscuro con vista específica sin afectar el resto',async(
   await expect(page.locator('.precision-modal')).toBeVisible();
   await page.locator('#precisionClose').click();
 });
+
+test('GA-780T-D3L: primitivas sin penetraciones, PCB sin duplicados y cambio de placa',async({page},info)=>{
+ await board(page,'ga780','GA-780T-D3L');
+ await expect.poll(()=>page.evaluate(()=>glState.textureReady)).toBe(true);
+ const audit=await page.evaluate(()=>ga780GeometryAudit);
+ expect(audit.parts).toBeGreaterThan(80);
+ expect(audit.primitives).toBeGreaterThan(900);
+ expect(audit.collisions).toEqual([]);
+ expect(audit.outside).toEqual([]);
+ expect(await page.evaluate(()=>sceneTextureForBoard(glState.img,'ga780').dataset.ga780Clean)).toBe('true');
+ for(const [id,view] of [['cpu','top'],['ram','iso'],['battery','iso']]){
+   await page.evaluate(({id,view})=>{setView(view);choose(id);camera.az=camera.tarAz;camera.el=camera.tarEl;camera.dist=camera.tarDist;camera.target=[...camera.tarTarget]},{id,view});
+   await expect(page.locator('#detailTitle')).not.toBeEmpty();
+   await info.attach('GA780-'+id,{body:await page.locator('#stage').screenshot(),contentType:'image/png'});
+ }
+ await page.locator('#boardSelect').selectOption('b760');
+ await page.locator('#boardSelect').selectOption('ga780');
+ expect(await page.evaluate(()=>ga780GeometryAudit.collisions)).toEqual([]);
+});
