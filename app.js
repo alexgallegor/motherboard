@@ -230,7 +230,7 @@ function ga780Build(){
     mesh.cylinder(toX(.826),BASE_Y+.285,toZ(.803),1.00,.23,[.77,.81,.82],48);
     mesh.cylinder(toX(.826),BASE_Y+.407,toZ(.803),.94,.014,[.82,.84,.83],48);
     box(.898,.803,.013,.019,.17,C.darkSilver,BASE_Y+.13);
-    box(.879,.803,.017,.007,.055,C.lightSilver,BASE_Y+.40);
+    box(.879,.803,.017,.007,.055,C.lightSilver,BASE_Y+.414);
     box(.826,.803,.021,.004,.004,C.darkSilver,BASE_Y+.416);
     box(.826,.803,.0064,.013,.004,C.darkSilver,BASE_Y+.421);
   });
