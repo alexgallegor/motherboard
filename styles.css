@@ -232,7 +232,7 @@
 
 /* Lupa contextual, independiente del lienzo WebGL. */
 .context-lens-dialog{width:min(1120px,96vw);max-width:96vw;max-height:94dvh;padding:14px;border:1px solid #456781;border-radius:14px;background:#0b1727;color:var(--fg);box-shadow:0 20px 70px #000b;overflow:auto}
-.context-lens-dialog::backdrop{background:#020a15b8;backdrop-filter:blur(4px)}
+.context-lens-dialog::backdrop{background:#020a15e6}
 .context-lens-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .context-lens-header h2{margin:4px 0 0;font-size:clamp(16px,2.4vw,23px)}
 .context-lens-dialog button{background:#19334b;color:#eaf5fe;border:1px solid #436885;border-radius:7px;padding:8px 11px;font-size:12px;line-height:1.2;white-space:nowrap;cursor:pointer}
