@@ -11,7 +11,7 @@ function bc(id,group,name,short,cat,desc,spec,manual,b,y,key=false){
 const B760_COMPONENTS=[
  bc('cpu','Procesamiento','Socket LGA1700','Zócalo Intel · CPU','PROCESAMIENTO','Zócalo LGA1700 para procesadores Intel Core de 12.ª, 13.ª y 14.ª generación compatibles. Incluye marco metálico y palanca de sujeción.',[['Socket','LGA1700'],['Procesadores','Intel Core 12.ª/13.ª/14.ª generación'],['Contacto','LGA: contactos en la placa']],8,[.405,.668,.178,.422],1.0,true),
  bc('chipset','Procesamiento','Chipset Intel B760','PCH · sustituto del puente sur','CHIPSET','El chipset Intel B760 o PCH se sitúa bajo el disipador con el logotipo GIGABYTE. Las funciones tradicionales del puente norte se integran en el procesador: esta placa no tiene puentes norte y sur independientes.',[['Modelo','Intel B760 Express'],['Arquitectura','PCH + funciones integradas en CPU'],['Ubicación','Debajo del disipador GIGABYTE']],8,[.700,.887,.548,.844],1.25,true),
- bc('ram','Memoria y expansión','Memoria DDR4 DIMM','4 zócalos · doble canal','MEMORIA','Cuatro zócalos DDR4 DIMM distribuidos en dos canales. Para dos módulos se recomienda DDR4_A2 y DDR4_B2.',[['Zócalos','4 × DDR4 DIMM'],['Máximo (manual)','128 GB'],['Arquitectura','Dual Channel']],8,[.737,.904,.048,.537],.72,true),
+ bc('ram','Memoria y expansión','Memoria DDR4 DIMM','4 zócalos · doble canal','MEMORIA','Cuatro zócalos DDR4 DIMM distribuidos en dos canales. Para dos módulos se recomienda DDR4_A2 y DDR4_B2.',[['Zócalos','4 × DDR4 DIMM'],['Máximo (manual)','128 GB'],['Arquitectura','Dual Channel']],8,[.737,.904,.075,.558],.72,true),
  bc('pcie16','Memoria y expansión','PCI Express 4.0 x16','Ranura PCIe principal','EXPANSIÓN','Ranura principal reforzada, conectada al procesador, con formato y conexión eléctrica x16 para tarjeta gráfica o adaptador compatible.',[['Cantidad','1 principal'],['Velocidad','PCIe 4.0 x16'],['Identificador','PCIEX16']],9,[.179,.664,.572,.645],.62,true),
  bc('pcie1','Memoria y expansión','PCIe 3.0 x1 (ranuras largas)','2 ranuras · físicas x16','EXPANSIÓN','Dos ranuras PCI Express de tamaño físico x16, pero conectadas eléctricamente como PCIe 3.0 x1. No tienen 16 líneas eléctricas.',[['Cantidad','2'],['Tamaño físico','PCIe x16'],['Conexión eléctrica','PCIe 3.0 x1']],9,[.188,.644,.831,.944],.55,false),
  bc('m2cpu','Almacenamiento','M.2 M2A_CPU','M.2 PCIe 4.0 · CPU','ALMACENAMIENTO','Conector M.2 para SSD NVMe PCIe conectado a la CPU, junto a la ranura PCIe principal. Admite tamaños 2280 y 22110 y lleva disipador.',[['Interfaz','PCIe 4.0 x4/x2'],['Formato','M.2 Socket 3, M key'],['SATA M.2','No compatible']],9,[.193,.656,.503,.580],.84,true),
@@ -49,9 +49,9 @@ function buildB760Geometry(){
  // Intel LGA1700, contactos LGA, bisagra y palanca.
  cpuSocket('lga1700',.528,.293,.249,.226);
  // Disipadores oscuros y sus aletas: parte superior, izquierda y chipset.
- box(.475,.087,.290,.116,1.15,[.16,.17,.20]);
- for(let i=0;i<18;i++)box(.337+i*.016,.037,.008,.024,.10,[.23,.25,.29],BASE_Y+1.15);
- box(.244,.283,.148,.444,1.65,[.16,.18,.21]);
+ box(.480,.087,.280,.116,1.15,[.16,.17,.20]);
+ for(let i=0;i<18;i++)box(.344+i*.0155,.037,.008,.024,.10,[.23,.25,.29],BASE_Y+1.15);
+ box(.244,.291,.148,.428,1.65,[.16,.18,.21]);
  for(let i=0;i<12;i++)box(.176+i*.012,.292,.005,.414,.36,dark2,BASE_Y+1.65);
  box(.798,.711,.158,.250,1.10,[.18,.20,.23]);
  for(let i=0;i<11;i++)box(.729+i*.0138,.714,.007,.23,.24,[.28,.30,.33],BASE_Y+1.10);
@@ -60,7 +60,7 @@ function buildB760Geometry(){
  for(let i=0;i<22;i++)box(.226+i*.0175,.554,.006,.042,.09,gunmetal,BASE_Y+.79);
  // La figura gris del sector inferior es serigrafía de la fotografía, no un disipador físico.
  // Cuatro ranuras DDR4, color negro con dos pestañas por ranura.
- for(const u of [.748,.783,.822,.859])slot(u,.286,.022,.474,blk,'z',true);
+ for(const u of [.748,.783,.822,.859])slot(u,.317,.022,.440,blk,'z',true);
  // PCIe x16 principal blanca metálica, y dos x16 físicas a x1 eléctrico.
  slot(.420,.604,.441,.024,[.78,.79,.76],'x');
  slot(.429,.864,.434,.022,blk,'x');slot(.429,.931,.434,.021,blk,'x');
@@ -69,13 +69,13 @@ function buildB760Geometry(){
  // Zócalos M.2, en vertical a la derecha de las aletas centrales.
  for(const v of [.725,.805]){box(.605,v,.030,.070,.14,blk);for(let i=0;i<7;i++)box(.594,v-.027+i*.009,.007,.003,.025,[.71,.57,.35],BASE_Y+.14)}
  // Principal 24 pines (2x12) y auxiliar 8 pines (2x4).
- header(.968,.215,2,12,.012,.014,blk);header(.293,.035,4,2,.015,.014,blk);
+ header(.968,.215,2,12,.012,.014,blk);header(.280,.035,4,2,.015,.014,blk);
  // Panel frontal y USB internos.
  /* F_PANEL se dibuja en frontPanelPins3D() */
  for(const u of [.531,.590])header(u,.975,5,2,.010,.006,blk);
  header(.956,.485,2,8,.009,.008,blk);
  // Conectores para ventiladores.
- for(const [u,v,n] of [[.727,.042,4],[.781,.042,4],[.958,.347,4],[.958,.391,4],[.785,.974,4],[.843,.974,4]])header(u,v,n,1,.010,.012,blk);
+ for(const [u,v,n] of [[.727,.042,4],[.781,.042,4],[.958,.347,4],[.958,.391,4],[.767,.974,4],[.817,.974,4]])header(u,v,n,1,.010,.012,blk);
  // Pila CMOS con disco superior.
  cyl(.885,.902,.89,.18,blk);cyl(.885,.902,.80,.15,[.65,.69,.72],BASE_Y+.16);cyl(.885,.902,.68,.019,[.84,.86,.88],BASE_Y+.30);
  // Chip BIOS + chipset I/O (encapsulados con patillas visibles).
@@ -86,5 +86,5 @@ function buildB760Geometry(){
  for(const [u,v] of [[.398,.169],[.430,.169],[.460,.169],[.490,.169],[.521,.169],[.552,.169],[.345,.221],[.345,.246],[.345,.270],[.345,.294],[.345,.318],[.345,.344],[.686,.277],[.686,.318],[.921,.622],[.928,.650],[.206,.645],[.236,.645]]){cyl(u,v,.15,.30,[.33,.40,.44]);cyl(u,v,.13,.02,[.79,.81,.83],BASE_Y+.31)}
  // Volúmenes E/S traseros y orificios de fijación.
  // Los cuerpos traseros se generan exclusivamente en rearIOGeometry().
- for(const [u,v] of [[.048,.026],[.96,.020],[.07,.474],[.93,.504],[.060,.97],[.93,.97]]){cyl(u,v,.20,.022,silver,BASE_Y+.02);cyl(u,v,.12,.026,blk,BASE_Y+.043)}
+ for(const [u,v] of [[.048,.026],[.96,.020],[.07,.474],[.93,.504],[.060,.97],[.965,.937]]){cyl(u,v,.20,.022,silver,BASE_Y+.02);cyl(u,v,.12,.026,blk,BASE_Y+.043)}
 }
