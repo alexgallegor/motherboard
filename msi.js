@@ -91,5 +91,5 @@ function buildMSIGeometry(){
   cyl(u,v,.16,.34,dark);cyl(u,v,.14,.016,metal,BASE_Y+.34)}
  // Panel posterior, bloques metálicos volumétricos.
  // Los cuerpos traseros se generan exclusivamente en rearIOGeometry().
- for(const [u,v] of [[.055,.018],[.937,.027],[.066,.498],[.927,.511],[.065,.968],[.971,.947]]){cyl(u,v,.20,.035,metal,BASE_Y+.02);cyl(u,v,.12,.025,black,BASE_Y+.055)}
+ for(const [u,v] of [[.055,.018],[.937,.027],[.066,.498],[.927,.511],[.065,.968],[.971,.947]]){cyl(u,v,.20,0.055,metal);cyl(u,v,.12,.025,black,BASE_Y+.055)}
 }
