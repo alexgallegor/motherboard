@@ -271,6 +271,7 @@
   byId('contextLensMinus').onclick=()=>zoomBy(1.25);
   highlightButton.onclick=()=>{highlight=!highlight;drawLens()};
   dialog.addEventListener('close',()=>{
+    if(dialog.open)return; // No limpiar una reapertura antes del evento close pendiente.
     lensButton.setAttribute('aria-pressed','false');lensState=null;drag=null;
     imageNode.removeAttribute('href');holes.replaceChildren();outlines.replaceChildren();
     view.classList.remove('dragging');
