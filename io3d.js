@@ -101,7 +101,7 @@ function rearIOGeometry(){
      // AORUS: salida óptica debajo de los dos jacks de la segunda columna.
      const y=BASE_Y+(activeBoard==='aorus'?.26:.70);
      if(variant==='coax'){
-       if(ga)housing(z,BASE_Y+.38,.76,.62,shell);
+       if(ga)housing(z,BASE_Y+.38,.76,.58,shell);
        ring(z,y,.25,edge,[.65,.47,.21]);
      }
      else {rim(z,y,.052,.36);face(z,y,.039,.24,[.11,.15,.19]);}
@@ -148,7 +148,7 @@ function frontPanelPins3D(){
      box(x,z,.0035,.0037,.055,shine,BASE_Y+.62);
      box(x,z,.006,.007,.045,body,BASE_Y+.19);
    }
-   for(const side of [-1,1])box(u+side*((n-1)*pitch+.022)/2,v,.005,.046,.19,body,BASE_Y);
+   for(const side of [-1,1])box(u+side*((n-1)*pitch+.022)/2,v,.003,.046,.19,body,BASE_Y);
  };
  draw(spec.u,spec.v,spec.n,spec.missing);
  if(spec.extra)draw(spec.extra.u,spec.extra.v,spec.extra.n,0);
