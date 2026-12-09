@@ -15,3 +15,15 @@ for(const id of ['quizPanel','quizModeBtn','basicStart','advancedStart','quizRes
 }
 assert(scripts.includes('enhancements.js')&&scripts.includes('dual.js')&&scripts.includes('precision.js'),'Faltan módulos críticos');
 console.log('Sintaxis correcta de '+scripts.length+' scripts, seis placas y controles de evaluación.');
+
+// Sin preguntas compuestas: cada objetivo básico corresponde a UN id de componente.
+const source=read('enhancements.js');
+const match=source.match(/const BASIC_BY_BOARD\s*=\s*(\{[\s\S]*?\n\s*\});/);
+assert(match,'No existe el banco básico');
+const pools=new Function(match[0]+';return BASIC_BY_BOARD;')();
+for(const board of ['ga780','b760','msi','b850','asus','aorus']){
+  assert(Array.isArray(pools[board])&&pools[board].length>=5,'Banco insuficiente: '+board);
+  assert(new Set(pools[board]).size===pools[board].length,'Preguntas repetidas: '+board);
+  assert(pools[board].every(id=>typeof id==='string'),'Una pregunta incluye varios tipos de componente: '+board);
+}
+assert(source.includes('function returnToResults()')&&source.includes('reviewAnswer(a,i)'),'No existe retorno al resumen');
