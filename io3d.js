@@ -113,7 +113,7 @@ function rearIOGeometry(){
 function frontPanelPins3D(){
  const spec={
  ga780:{u:.822,v:.975,n:10,missing:1},
- b760:{u:.905,v:.978,n:10,missing:1},
+ b760:{u:.905,v:.975,n:10,missing:1},
  msi:{u:.888,v:.984,n:10,missing:1,extra:{u:.790,v:.984,n:4}},
  b850:{u:.940,v:.934,n:10,missing:1},
  asus:{u:.835,v:.981,n:10,missing:1},
@@ -145,7 +145,7 @@ function sataPortLabels3D(){
  holder.replaceChildren();
  const profiles={
  ga780:{x:[.750,.750,.750,.860,.860,.860],z:[.865,.895,.924,.865,.895,.924],prefix:'SATA2'},
- b760:{z:[.723,.764,.807,.845],prefix:'SATA3'},
+ b760:{z:[.755,.788,.821,.854],x:[.958,.958,.958,.958],prefix:'SATA3'},
  msi:{z:[.700,.741,.784,.827,.868,.911],prefix:'SATA'},
  b850:{z:[.745,.805,.85,.89],prefix:'SATA3'},
  asus:{x:[.72,.78,.84,.90],z:[.972,.972,.972,.972],prefix:'SATA6G'},
