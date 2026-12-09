@@ -177,6 +177,7 @@ function header(u,v,cols,rows,su,sv,col=C.white){
   for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)box(u+(i-(cols-1)/2)*su,v+(j-(rows-1)/2)*sv,su*.47,sv*.48,.07,C.gold,BASE_Y+.44);
 }
 function buildGeometry(){
+ resetSata3D();
  if(activeBoard==='b760')return buildB760Geometry();
  if(activeBoard==='msi')return buildMSIGeometry();
  if(activeBoard==='b850')return buildB850Geometry();
@@ -204,7 +205,7 @@ function buildGeometry(){
  // IDE 40 contactos: dos hileras, veinte posiciones
  header(.968,.803,2,20,.0105,.0105,C.white);
  // SATA: 2x3 bloques de conectores 7p
- for(let x of [.774,.87])for(let v of [.864,.901,.938]){box(x,v,.079,.024,.49,C.blue);box(x,v,.060,.012,.06,C.black,BASE_Y+.485);box(x,v-.006,.046,.003,.07,C.silver,BASE_Y+.47)}
+ for(const x of [.774,.87])for(const v of [.864,.901,.938])sataDataPort3D(x,v,.079,.024,C.blue,'up');
  // Panel frontal y USB internos
  /* El F_PANEL se dibuja en frontPanelPins3D() */header(.436,.986,5,2,.013,.008,C.blueEdge);header(.615,.986,5,2,.013,.008,C.blueEdge);
  // Pila CMOS: soporte negro, disco plateado y brillo

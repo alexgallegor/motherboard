@@ -67,7 +67,7 @@ function buildB760Geometry(){
  slot(.420,.604,.441,.024,[.78,.79,.76],'x');
  slot(.429,.864,.434,.022,blk,'x');slot(.429,.931,.434,.021,blk,'x');
  // Conectores SATA: dos bloques apilados en el borde derecho.
- for(const v of [.723,.764,.807,.845]){box(.967,v,.069,.032,.47,blk);box(.970,v,.054,.014,.015,silver,BASE_Y+.462)}
+ for(const v of [.723,.764,.807,.845])sataDataPort3D(.967,v,.069,.032,blk,'side');
  // Zócalos M.2, en vertical a la derecha de las aletas centrales.
  for(const v of [.675,.800]){box(.621,v,.030,.077,.14,blk);for(let i=0;i<7;i++)box(.610,v-.032+i*.0106,.007,.003,.025,[.71,.57,.35],BASE_Y+.143)}
  // Principal 24 pines (2x12) y auxiliar 8 pines (2x4).

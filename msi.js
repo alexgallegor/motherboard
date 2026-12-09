@@ -66,7 +66,7 @@ function buildMSIGeometry(){
  slot(.410,.620,.435,.026,metal,'x',true);slot(.405,.812,.443,.026,black,'x',true);
  for(const v of [.730,.911])slot(.244,v,.155,.018,black,'x',false);
  // SATA en tres bloques dobles colocados en el borde derecho.
- for(const v of [.713,.763,.811,.855]){box(.966,v,.066,.033,.55,black);box(.971,v,.046,.011,.018,metal,BASE_Y+.544)}
+ for(const v of [.700,.741,.784,.827,.868,.911])sataDataPort3D(.966,v,.066,.030,black,'side');
  // M2_1 oculto bajo disipador; M2_2 con contactos y anclaje.
  for(const v of [.569,.881]){box(.695,v,.028,.052,.12,black);for(let j=0;j<8;j++)box(.681,v-.022+j*.0061,.004,.0024,.012,gold,BASE_Y+.13)}
  // Alimentación ATX y CPU EPS.

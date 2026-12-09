@@ -136,7 +136,7 @@ function sataPortLabels3D(){
  b760:{z:[.723,.764,.807,.845],prefix:'SATA3'},
  msi:{z:[.700,.741,.784,.827,.868,.911],prefix:'SATA'},
  b850:{z:[.745,.805,.85,.89],prefix:'SATA3'},
- asus:{z:[.810,.854,.900,.944],prefix:'SATA6G'},
+ asus:{x:[.72,.78,.84,.90],z:[.972,.972,.972,.972],prefix:'SATA6G'},
  aorus:{z:[.78,.84,.89,.94],prefix:'SATA3'}
  }[activeBoard];
  if(!profiles)return;
@@ -144,7 +144,7 @@ function sataPortLabels3D(){
    const el=document.createElement('span');el.className='sata-edge-label';
    el.textContent=profiles.prefix+' '+(activeBoard==='ga780'?i+1:activeBoard==='msi'?i+1:i);
    el.dataset.z=profiles.z[i];
-   el.dataset.x=(i>=3&&activeBoard==='ga780')?.89:.96;
+   el.dataset.x=profiles.x?profiles.x[i]:((i>=3&&activeBoard==='ga780')?.89:.96);
    holder.appendChild(el);
  }
 }

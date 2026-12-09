@@ -48,7 +48,7 @@ function buildAorusGeometry(){
  for(const u of [.755,.795,.835,.875])slot(u,.39,.021,.54,black,'z',true);
  slot(.42,.77,.48,.027,metal,'x',true);slot(.42,.935,.48,.024,black,'x',true);slot(.29,.85,.17,.018,black,'x',true);
  box(.43,.685,.45,.012,.23,metal);box(.82,.74,.23,.012,.26,metal);
- for(const v of [.78,.84,.89,.94])box(.973,v,.065,.038,.52,black);
+ for(const v of [.780,.840,.890,.940])sataDataPort3D(.973,v,.065,.035,black,'side');
  header(.965,.44,2,12,.011,.014,black);header(.27,.055,4,2,.014,.015,black);
  for(const [u,v] of [[.76,.05],[.83,.05],[.19,.055],[.70,.98],[.57,.98],[.92,.67]])header(u,v,4,1,.012,.008,black);
  cyl(.705,.76,.88,.13,black);cyl(.705,.76,.78,.18,metal,BASE_Y+.13);

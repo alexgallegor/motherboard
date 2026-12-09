@@ -68,3 +68,16 @@ assert(source.includes('function returnToResults()')&&source.includes('reviewAns
 assert(cpu.includes('function cpuSocketAsusAM4('),'Falta perfil de socket ASUS');
 assert(cpu.includes('Ventana central') || cpu.includes('Abertura central'),'No se modela la abertura central ASUS');
 assert(read('precision.js').includes("if(activeBoard==='asus')return asusSocketGraphic();"),'La ficha ASUS utiliza ilustración genérica');
+
+
+// Puertos SATA de datos: canal hueco, guía asimétrica L y exactamente siete contactos.
+const sata3d=read('sata3d.js');
+assert(scripts.includes('sata3d.js'),'No se carga el modelador SATA 3D');
+assert(sata3d.includes('function sataDataPort3D('),'Falta la función de geometría SATA');
+assert(sata3d.includes("status.pinContacts+=7"),'No se representan siete contactos por puerto');
+assert(sata3d.includes("if(orientation==='up')"),'Falta la disposición SATA superior de la GA-780T-D3L');
+assert(sata3d.includes("orientation==='bottom'"),'Falta la abertura hacia el borde inferior de ASUS');
+for(const [path,count] of [['app.js',6],['board2.js',4],['msi.js',6],['b850.js',4],['asus.js',4],['aorus.js',4]]){
+  assert(read(path).includes('sataDataPort3D('),'Falta el puerto SATA 3D en '+path);
+}
+assert(model.includes('resetSata3D();'),'No se reinicia la cuenta de SATA al cambiar de placa');
