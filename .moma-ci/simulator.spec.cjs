@@ -75,3 +75,60 @@ for(const [id,name] of boards){
    });
  }
 }
+
+test('modo básico: cinco preguntas sin alternativas de varios componentes, en las seis placas',async({page})=>{
+  for(const [id] of boards){
+    await page.goto('/index.html',{waitUntil:'load'});
+    await page.locator('#boardSelect').selectOption(id);
+    await page.locator('#quizModeBtn').click();
+    await page.locator('#basicStart').click();
+    for(let n=0;n<5;n++){
+      const label=await page.locator('#quizQuestion').innerText();
+      expect(label).toMatch(/^Localiza: .+/);
+      expect(label).not.toMatch(/SATA\s+o\s+(?:ranuras?\s+)?M\.2|SATA\s+o\s+IDE|traseros\s+o\s+internos|fuente de alimentación/i);
+      const p=await page.evaluate(()=>{
+        const c=COMPONENTS.find(x=>x.id==='cpu');
+        const pt=project([toX(c.a[0]),Math.max(BASE_Y+.18,c.a[2]*.7),toZ(c.a[1])]);
+        const r=document.getElementById('canvas3d').getBoundingClientRect();
+        return{x:r.left+pt.x,y:r.top+pt.y};
+      });
+      await page.mouse.click(p.x,p.y);
+      await expect(page.locator('#quizAcceptBtn')).toBeEnabled();
+      await page.locator('#quizAcceptBtn').click();
+    }
+    await expect(page.locator('#quizResults')).toBeVisible();
+  }
+});
+test('revisar varios errores conserva nota y resumen de la misma prueba',async({page})=>{
+  await board(page,'b760','B760 GAMING X DDR4');
+  await page.locator('#quizModeBtn').click();
+  await page.locator('#advancedStart').click();
+  for(let n=0;n<5;n++){
+    const p=await page.evaluate(()=>{
+      const c=COMPONENTS.find(x=>x.id==='cpu');
+      const pt=project([toX(c.a[0]),Math.max(BASE_Y+.18,c.a[2]*.7),toZ(c.a[1])]);
+      const r=document.getElementById('canvas3d').getBoundingClientRect();
+      return{x:r.left+pt.x,y:r.top+pt.y};
+    });
+    await page.mouse.click(p.x,p.y);
+    await expect(page.locator('#quizAcceptBtn')).toBeEnabled();
+    await page.locator('#quizAcceptBtn').click();
+  }
+  const score=await page.locator('.result-score').innerText();
+  const wrong=await page.locator('.result-row.wrong').count();
+  expect(wrong).toBeGreaterThanOrEqual(2);
+  for(const index of [0,1]){
+    await page.locator('.result-row.wrong').nth(index).getByRole('button',{name:'Revisar error en la placa'}).click();
+    await expect(page.locator('#quizReviewBanner')).toBeVisible();
+    await expect(page.locator('#quizPanel')).toBeHidden();
+    await expect(page.locator('#detailTitle')).not.toBeEmpty();
+    await page.locator('#quizReviewMine').click();
+    await expect(page.locator('#quizReviewMine')).toHaveAttribute('aria-pressed','true');
+    await page.locator('#quizReviewCorrect').click();
+    await expect(page.locator('#quizReviewCorrect')).toHaveAttribute('aria-pressed','true');
+    await page.locator('#quizReviewBack').click();
+    await expect(page.locator('#quizResults')).toBeVisible();
+    await expect(page.locator('.result-row')).toHaveCount(5);
+    expect(await page.locator('.result-score').innerText()).toBe(score);
+  }
+});
