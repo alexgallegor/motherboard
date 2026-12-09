@@ -46,12 +46,8 @@ const B760_REAR_INFO={
 function buildB760Geometry(){
  const blk=[.10,.125,.16],dark=[.18,.21,.25],dark2=[.27,.30,.34],silver=[.66,.69,.73],gunmetal=[.35,.38,.43],cream=[.89,.87,.82];
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,[.055,.059,.067]);
- // Alojamiento LGA1700, anillo metálico con tapa y palanca de retención.
- box(.528,.293,.249,.226,.24,dark);box(.528,.293,.227,.204,.075,silver,BASE_Y+.24);
- box(.528,.293,.177,.163,.07,[.17,.18,.19],BASE_Y+.34);
- for(let i=0;i<19;i++)for(let j=0;j<18;j++)box(.455+i*.0079,.235+j*.0073,.0031,.0027,.010,[.68,.56,.37],BASE_Y+.412);
- for(const u of [.41,.65])for(const v of [.18,.40])cyl(u,v,.165,.075,silver,BASE_Y+.28);
- box(.649,.314,.010,.224,.11,silver,BASE_Y+.35);box(.651,.442,.028,.015,.09,silver,BASE_Y+.35);
+ // Intel LGA1700, contactos LGA, bisagra y palanca.
+ cpuSocket('lga1700',.528,.293,.249,.226);
  // Disipadores oscuros y sus aletas: parte superior, izquierda y chipset.
  box(.483,.083,.395,.107,1.15,[.16,.17,.20]);
  for(let i=0;i<25;i++)box(.292+i*.0155,.126,.009,.048,.55,[.23,.25,.29],BASE_Y+.7);

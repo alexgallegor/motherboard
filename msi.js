@@ -48,13 +48,8 @@ const MSI_REAR_INFO={
 function buildMSIGeometry(){
  const black=[.09,.10,.12],matte=[.16,.17,.20],metal=[.67,.70,.73],dark=[.24,.27,.30],gold=[.70,.54,.33];
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,[.045,.051,.06]);
- // Socket AM4 con marco negro y su matriz de orificios.
- box(.542,.306,.244,.212,.31,black);box(.542,.306,.201,.171,.07,dark,BASE_Y+.31);
- box(.542,.306,.178,.144,.02,[.12,.13,.15],BASE_Y+.38);
- for(let i=0;i<20;i++)for(let j=0;j<20;j++)box(.455+i*.0092,.235+j*.0074,.0024,.0024,.006,gold,BASE_Y+.404);
- box(.542,.213,.283,.028,.59,black);box(.542,.405,.282,.024,.60,black);
- for(const [u,v] of [[.397,.214],[.685,.214],[.399,.404],[.684,.404]])cyl(u,v,.20,.09,metal,BASE_Y+.57);
- box(.668,.314,.018,.18,.48,metal,BASE_Y+.31);
+ // AMD AM4, cuerpo PGA ZIF y marco de retención.
+ cpuSocket('am4',.542,.306,.244,.212);
  // Disipador MSI vertical de VRM e I/O.
  box(.219,.268,.230,.485,1.75,matte);
  for(let i=0;i<14;i++)box(.145+i*.012,.24,.007,.40,.12,dark,BASE_Y+1.74);

@@ -184,12 +184,8 @@ function buildGeometry(){
  if(activeBoard==='aorus')return buildAorusGeometry();
  // Base circuit board (material thickness and painted edges) 
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,C.board);
- // AM3+ socket, hinge and black retention frame
- box(.505,.277,.26,.234,.39,C.socket);box(.505,.279,.225,.205,.045,[.22,.24,.26],BASE_Y+.387);box(.505,.279,.204,.18,.018,[.15,.16,.18],BASE_Y+.435);
- for(let i=0;i<25;i++)for(let j=0;j<22;j++){const u=.409+i*.00814,v=.197+j*.00815;box(u,v,.0019,.0014,.006,C.metalHole,BASE_Y+.46)}
- box(.505,.091,.360,.021,.80,C.black);box(.505,.448,.358,.021,.76,C.black);box(.342,.274,.022,.36,.35,C.black);box(.685,.274,.022,.36,.38,C.black);
- for(let s of [-1,1]){cyl(.385+s*.25,.087,.29,.21,C.silver,BASE_Y+.72);cyl(.385+s*.25,.45,.29,.21,C.silver,BASE_Y+.70)}
- box(.618,.279,.029,.21,.60,C.darkSilver,BASE_Y+.38);box(.617,.279,.009,.20,.22,C.black2,BASE_Y+.94);
+ // AMD AM3+: ZIF PGA y fijación del disipador.
+ cpuSocket('am3',.505,.277,.26,.234);
  // Disipador de aluminio del puente norte: base, aletas y placa central
  box(.584,.535,.328,.164,.62,C.darkSilver);for(let i=0;i<17;i++){let u=.435+i*.0185;box(u,.535,.011,.156,.92,i%2?C.silver:C.lightSilver,BASE_Y+.57)}box(.592,.535,.053,.151,.036,[.82,.83,.84],BASE_Y+1.49);
  // Puente sur, aletas finas
