@@ -10,27 +10,27 @@ const GROUPS={
  'Control y otros':{color:'#c9b9ea',code:'IC'}
 };
 let COMPONENTS=[
-{id:'cpu',group:'Procesamiento',name:'Socket AM3+',short:'Zócalo del procesador',cat:'PROCESAMIENTO',desc:'Zócalo PGA para procesadores AMD AM3+ FX y determinados modelos AM3 Phenom II y Athlon II. En el modelo se distinguen la matriz de contactos y el marco de fijación del disipador.',spec:[['Tipo','AM3+'],['Procesadores','AMD FX / Phenom II / Athlon II'],['Posición','Zona superior de la placa']],manual:10,b:[.30,.72,.06,.46],a:[.505,.29,1.0],key:true},
+{id:'cpu',group:'Procesamiento',name:'Socket AM3+',short:'Zócalo del procesador',cat:'PROCESAMIENTO',desc:'Zócalo PGA para procesadores AMD AM3+ FX y determinados modelos AM3 Phenom II y Athlon II. En el modelo se distinguen la matriz de contactos y el marco de fijación del disipador.',spec:[['Tipo','AM3+'],['Procesadores','AMD FX / Phenom II / Athlon II'],['Posición','Zona superior de la placa']],manual:10,b:[.296,.781,.069,.45],a:[.558,.258,.70],key:true},
 {id:'north',group:'Procesamiento',name:'AMD 760G',short:'Chipset · puente norte',cat:'CHIPSET',desc:'Chipset AMD 760G. El puente norte se encuentra protegido por el disipador grande identificado con la marca GIGABYTE, bajo el zócalo de CPU.',spec:[['Modelo','AMD 760G'],['Función','Control del enlace con PCI Express y chipset sur'],['Protección','Disipador pasivo de aluminio']],manual:10,b:[.41,.77,.45,.61],a:[.59,.535,1.65],key:true},
-{id:'south',group:'Procesamiento',name:'AMD SB710',short:'Chipset · puente sur',cat:'CHIPSET',desc:'Puente sur AMD SB710, encargado, entre otras funciones, de las conexiones SATA, IDE y USB. Se representa bajo el disipador de aluminio de menor tamaño.',spec:[['Modelo','AMD SB710'],['Almacenamiento','6 SATA 3 Gb/s; 1 IDE'],['USB','Hasta 10 USB 2.0/1.1']],manual:10,b:[.54,.77,.70,.85],a:[.64,.78,1.1],key:false},
-{id:'ram',group:'Memoria y expansión',name:'Zócalos DDR3 DIMM',short:'2 ranuras · doble canal',cat:'MEMORIA',desc:'Dos ranuras DDR3 DIMM de 1,5 V con arquitectura de doble canal. Para que el doble canal funcione deben instalarse dos módulos compatibles.',spec:[['Cantidad','2 DDR3 DIMM'],['Voltaje','1,5 V'],['Frecuencias','1066 / 1333 / 1666 MHz (OC)'],['Capacidad (manual)','Hasta 8 GB*']],manual:10,b:[.78,.91,.01,.53],a:[.85,.26,.86],key:true,note:'*El manual aportado señala 8 GB; la ficha web actual del fabricante menciona 16 GB.'},
-{id:'pcie16',group:'Memoria y expansión',name:'PCI Express x16',short:'Ranura para tarjeta gráfica',cat:'EXPANSIÓN',desc:'Ranura PCI Express 2.0 x16 larga y de color azul, prevista principalmente para tarjetas gráficas. Su pestaña de retención se encuentra en uno de los extremos.',spec:[['Cantidad','1'],['Versión','PCI Express 2.0'],['Enlace','x16']],manual:10,b:[.20,.85,.598,.658],a:[.55,.623,.65],key:true},
+{id:'south',group:'Procesamiento',name:'AMD SB710',short:'Chipset · puente sur',cat:'CHIPSET',desc:'Puente sur AMD SB710, encargado, entre otras funciones, de las conexiones SATA, IDE y USB. Se representa bajo el disipador de aluminio de menor tamaño.',spec:[['Modelo','AMD SB710'],['Almacenamiento','6 SATA 3 Gb/s; 1 IDE'],['USB','Hasta 10 USB 2.0/1.1']],manual:10,b:[.530,.786,.712,.835],a:[.654,.773,1.1],key:false},
+{id:'ram',group:'Memoria y expansión',name:'Zócalos DDR3 DIMM',short:'2 ranuras · doble canal',cat:'MEMORIA',desc:'Dos ranuras DDR3 DIMM de 1,5 V con arquitectura de doble canal. Para que el doble canal funcione deben instalarse dos módulos compatibles.',spec:[['Cantidad','2 DDR3 DIMM'],['Voltaje','1,5 V'],['Frecuencias','1066 / 1333 / 1666 MHz (OC)'],['Capacidad (manual)','Hasta 8 GB*']],manual:10,b:[.823,.938,.005,.527],a:[.881,.267,1.18],key:true,note:'*El manual aportado señala 8 GB; la ficha web actual del fabricante menciona 16 GB.'},
+{id:'pcie16',group:'Memoria y expansión',name:'PCI Express x16',short:'Ranura para tarjeta gráfica',cat:'EXPANSIÓN',desc:'Ranura PCI Express 2.0 x16 larga y de color azul, prevista principalmente para tarjetas gráficas. Su pestaña de retención se encuentra en uno de los extremos.',spec:[['Cantidad','1'],['Versión','PCI Express 2.0'],['Enlace','x16']],manual:10,b:[.173,.852,.619,.651],a:[.514,.635,.65],key:true},
 {id:'pcie1',group:'Memoria y expansión',name:'PCI Express x1',short:'4 ranuras de expansión',cat:'EXPANSIÓN',desc:'Cuatro ranuras PCI Express 2.0 x1, cortas y de color blanco, destinadas a tarjetas de red, sonido, capturadoras y otras ampliaciones.',spec:[['Cantidad','4'],['Versión','PCI Express 2.0'],['Enlace','x1']],manual:10,b:[.18,.39,.53,.84],a:[.26,.695,.55],key:false},
-{id:'pci',group:'Memoria y expansión',name:'Ranuras PCI',short:'2 conectores PCI clásicos',cat:'EXPANSIÓN',desc:'Dos ranuras PCI convencionales de color blanco, situadas en la parte inferior de la placa. Son diferentes de PCI Express y no utilizan el mismo tipo de tarjeta.',spec:[['Cantidad','2'],['Tipo','PCI convencional'],['Ubicación','Parte inferior de la placa']],manual:10,b:[.18,.69,.857,.975],a:[.44,.924,.55],key:false},
-{id:'atx',group:'Alimentación',name:'Conector ATX',short:'Alimentación principal · 24 pines',cat:'ALIMENTACIÓN',desc:'Conector ATX principal de 24 pines que suministra distintas tensiones a la placa base. Se encuentra junto a las ranuras de memoria.',spec:[['Tipo','ATX (2 × 12)'],['Pines','24'],['Función','Alimentación general de placa']],manual:21,b:[.928,1,.34,.655],a:[.967,.497,.9],key:true},
+{id:'pci',group:'Memoria y expansión',name:'Ranuras PCI',short:'2 conectores PCI clásicos',cat:'EXPANSIÓN',desc:'Dos ranuras PCI convencionales de color blanco, situadas en la parte inferior de la placa. Son diferentes de PCI Express y no utilizan el mismo tipo de tarjeta.',spec:[['Cantidad','2'],['Tipo','PCI convencional'],['Ubicación','Parte inferior de la placa']],manual:10,b:[.191,.673,.885,.975],a:[.432,.929,.60],key:false},
+{id:'atx',group:'Alimentación',name:'Conector ATX',short:'Alimentación principal · 24 pines',cat:'ALIMENTACIÓN',desc:'Conector ATX principal de 24 pines que suministra distintas tensiones a la placa base. Se encuentra junto a las ranuras de memoria.',spec:[['Tipo','ATX (2 × 12)'],['Pines','24'],['Función','Alimentación general de placa']],manual:21,b:[.942,1,.338,.556],a:[.970,.447,1.1],key:true},
 {id:'atx12',group:'Alimentación',name:'ATX 12 V',short:'Alimentación del procesador · 4 pines',cat:'ALIMENTACIÓN',desc:'Conector adicional de 12 V para alimentar el procesador. El manual indica que sin él el equipo no arrancará.',spec:[['Tipo','ATX_12V (2 × 2)'],['Pines','4'],['Función','Alimentación de la CPU']],manual:21,b:[.03,.14,.015,.105],a:[.085,.055,.84],key:false},
 {id:'fan',group:'Alimentación',name:'Conectores de ventilador',short:'CPU_FAN · SYS_FAN · PWR_FAN',cat:'REFRIGERACIÓN',desc:'La placa incorpora un conector CPU_FAN de cuatro contactos, dos SYS_FAN (de cuatro y tres contactos) y un PWR_FAN de tres contactos para monitorización o alimentación de ventiladores.',spec:[['CPU_FAN','4 pines'],['SYS_FAN1','4 pines'],['SYS_FAN2','3 pines'],['PWR_FAN','3 pines']],manual:22,b:[.1,.31,.50,.595],a:[.205,.545,.62],key:false},
 {id:'ide',group:'Almacenamiento',name:'Conector IDE',short:'PATA · hasta 2 dispositivos',cat:'ALMACENAMIENTO',desc:'Conector IDE paralelo de 40 pines para dos dispositivos mediante cable maestro/esclavo. Compatible con ATA-133/100/66/33.',spec:[['Cantidad','1 conector'],['Pines','40'],['Dispositivos','Hasta 2 unidades IDE'],['Norma','ATA-133/100/66/33']],manual:22,b:[.926,1,.70,.94],a:[.968,.807,.91],key:false},
-{id:'sata',group:'Almacenamiento',name:'Conectores SATA',short:'6 × SATA de 3 Gb/s',cat:'ALMACENAMIENTO',desc:'Seis puertos SATA2 dispuestos en dos columnas, para seis unidades de almacenamiento. Cada puerto conecta una sola unidad y funciona hasta 3 Gb/s.',spec:[['Cantidad','6'],['Velocidad','3 Gb/s'],['Identificadores','SATA2 0–5'],['RAID','0, 1, 10 y JBOD']],manual:23,b:[.73,.92,.846,.957],a:[.829,.898,.68],key:true},
+{id:'sata',group:'Almacenamiento',name:'Conectores SATA',short:'6 × SATA de 3 Gb/s',cat:'ALMACENAMIENTO',desc:'Seis puertos SATA2 dispuestos en dos columnas, para seis unidades de almacenamiento. Cada puerto conecta una sola unidad y funciona hasta 3 Gb/s.',spec:[['Cantidad','6'],['Velocidad','3 Gb/s'],['Identificadores','SATA2 0–5'],['RAID','0, 1, 10 y JBOD']],manual:23,b:[.703,.907,.852,.937],a:[.805,.895,.71],key:true},
 {id:'fpanel',group:'Conectores y puertos',name:'Panel frontal',short:'F_PANEL · botón de encendido y LED',cat:'CONECTORES INTERNOS',desc:'Cabecera F_PANEL para el botón de encendido, reset, LED de alimentación, actividad del disco duro y altavoz. Es importante respetar la polaridad de los indicadores LED.',spec:[['Identificador','F_PANEL'],['Señales','PW, RESET, HD LED, POWER LED, SPEAKER'],['Precaución','Respetar +/− de los LED']],manual:24,b:[.73,.91,.966,1],a:[.824,.983,.52],key:false},
 {id:'usbhead',group:'Conectores y puertos',name:'USB internos',short:'F_USB1 y F_USB2',cat:'CONECTORES INTERNOS',desc:'Dos cabeceras USB 2.0/1.1 internas. Cada una puede proporcionar dos puertos USB de panel frontal mediante cableado compatible.',spec:[['Cabeceras','2'],['Puertos posibles','4 USB 2.0/1.1'],['Identificadores','F_USB1, F_USB2']],manual:26,b:[.35,.68,.968,1],a:[.53,.988,.60],key:false},
 {id:'usbrear',group:'Conectores y puertos',name:'USB traseros',short:'6 puertos USB 2.0/1.1',cat:'PANEL TRASERO',desc:'Puertos USB que se encuentran físicamente en el bloque de conectores del borde trasero. La placa dispone de seis puertos USB 2.0/1.1 traseros.',spec:[['Puertos traseros','6'],['Norma','USB 2.0/1.1'],['Localización','Panel de conexiones trasero']],manual:19,b:[0,.09,.33,.54],a:[.02,.43,1.1],key:false},
 {id:'lan',group:'Conectores y puertos',name:'Puerto de red RJ-45',short:'Gigabit Ethernet',cat:'PANEL TRASERO',desc:'Conector de red RJ-45 asociado al controlador Realtek GbE LAN. Admite conexiones Ethernet de 10, 100 y 1000 Mbit/s.',spec:[['Controlador','Realtek GbE LAN'],['Interfaz','RJ-45'],['Velocidad','10/100/1000 Mbit/s']],manual:19,b:[0,.14,.43,.55],a:[.035,.49,1.2],key:false},
 {id:'audio',group:'Conectores y puertos',name:'Audio frontal',short:'F_AUDIO · HD Audio / AC’97',cat:'CONECTORES INTERNOS',desc:'Cabecera F_AUDIO para conectar los conectores de audio del chasis. Admite módulos de audio HD y AC’97 con asignaciones de contactos diferentes.',spec:[['Identificador','F_AUDIO'],['Compatibilidad','HD Audio / AC’97'],['Códec integrado','Realtek ALC887']],manual:25,b:[.01,.17,.49,.63],a:[.085,.57,.53],key:false},
 {id:'rear',group:'Conectores y puertos',name:'Panel de conexiones',short:'PS/2, paralelo, serie y audio',cat:'PANEL TRASERO',desc:'Bloque de conectores de entrada y salida. Incluye PS/2, paralelo LPT, serie COM, salida digital S/PDIF, USB, red RJ-45 y tres conectores analógicos de audio.',spec:[['Puertos heredados','PS/2, LPT y COM'],['Audio digital','S/PDIF coaxial'],['Audio analógico','3 conectores']],manual:19,b:[0,.11,.01,.61],a:[.04,.25,1.5],key:false},
-{id:'bios',group:'Control y otros',name:'DualBIOS AWARD',short:'BIOS principal y copia',cat:'FIRMWARE',desc:'La placa incorpora dos chips físicos de BIOS: una principal y otra de reserva. El fabricante del firmware indicado en el manual es AWARD.',spec:[['Fabricante','AWARD BIOS'],['Diseño','DualBIOS'],['Memoria flash','2 × 16 Mbit']],manual:11,b:[.38,.59,.77,.90],a:[.475,.834,.47],key:false},
-{id:'battery',group:'Control y otros',name:'Pila CMOS',short:'Mantiene fecha y configuración',cat:'CONTROL',desc:'Pila que mantiene los parámetros de la CMOS y el reloj cuando el ordenador está desconectado. El polo positivo debe quedar hacia arriba.',spec:[['Identificador','BAT'],['Función','Mantener datos CMOS y reloj'],['Mantenimiento','Sustituir por pila equivalente']],manual:23,b:[.75,.89,.762,.857],a:[.817,.816,.63],key:true},
-{id:'cmos',group:'Control y otros',name:'Jumper CLR_CMOS',short:'Restablecer configuración',cat:'CONTROL',desc:'Jumper de dos contactos que permite borrar los valores guardados de configuración de la CMOS. Antes de utilizarlo se debe apagar y desconectar el equipo.',spec:[['Identificador','CLR_CMOS'],['Función','Restablecer valores de CMOS'],['Seguridad','Apagar y desconectar']],manual:26,b:[.33,.58,.84,.9],a:[.45,.865,.48],key:false},
+{id:'bios',group:'Control y otros',name:'DualBIOS AWARD',short:'BIOS principal y copia',cat:'FIRMWARE',desc:'La placa incorpora dos chips físicos de BIOS: una principal y otra de reserva. El fabricante del firmware indicado en el manual es AWARD.',spec:[['Fabricante','AWARD BIOS'],['Diseño','DualBIOS'],['Memoria flash','2 × 16 Mbit']],manual:11,b:[.378,.430,.765,.847],a:[.405,.807,.35],key:false},
+{id:'battery',group:'Control y otros',name:'Pila CMOS',short:'Mantiene fecha y configuración',cat:'CONTROL',desc:'Pila que mantiene los parámetros de la CMOS y el reloj cuando el ordenador está desconectado. El polo positivo debe quedar hacia arriba.',spec:[['Identificador','BAT'],['Función','Mantener datos CMOS y reloj'],['Mantenimiento','Sustituir por pila equivalente']],manual:23,b:[.759,.899,.762,.844],a:[.826,.803,.58],key:true},
+{id:'cmos',group:'Control y otros',name:'Jumper CLR_CMOS',short:'Restablecer configuración',cat:'CONTROL',desc:'Jumper de dos contactos que permite borrar los valores guardados de configuración de la CMOS. Antes de utilizarlo se debe apagar y desconectar el equipo.',spec:[['Identificador','CLR_CMOS'],['Función','Restablecer valores de CMOS'],['Seguridad','Apagar y desconectar']],manual:26,b:[.439,.472,.856,.870],a:[.455,.863,.40],key:false},
 {id:'vrm',group:'Control y otros',name:'Etapa de alimentación',short:'VRM · condensadores y bobinas',cat:'ELECTRÓNICA',desc:'Conjunto de bobinas, MOSFET y condensadores cercano al socket que regula la alimentación del procesador. El diseño comercial se describe como 4+1 fases.',spec:[['Función','Regulación de tensión para CPU'],['Elementos','Bobinas, MOSFET, condensadores'],['Ubicación','Junto al socket AM3+']],manual:7,b:[.14,.34,.09,.51],a:[.22,.3,.81],key:false}
 ];
 const $=id=>document.getElementById(id);
@@ -176,6 +176,151 @@ function header(u,v,cols,rows,su,sv,col=C.white){
   box(u,v,du,dv,.42,col);box(u,v,du*.67,dv*.75,.04,C.black2,BASE_Y+.415);
   for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)box(u+(i-(cols-1)/2)*su,v+(j-(rows-1)/2)*sv,su*.47,sv*.48,.07,C.gold,BASE_Y+.44);
 }
+
+// GA-780T-D3L: agrupación por componente físico y auditoría de las primitivas
+// reales. Se permiten uniones internas de un ensamblaje, no penetraciones entre
+// piezas independientes. Los cilindros se verifican por su sección circular.
+let ga780GeometryAudit=null;
+function ga780Build(){
+ const parts=[],primitives=[];
+ const originalBox=mesh.box,originalCylinder=mesh.cylinder;
+ let part='';
+ mesh.box=function(x,y,z,w,h,d,color){
+   if(part)primitives.push({part,x,y,z,w,h,d});
+   return originalBox.call(this,x,y,z,w,h,d,color);
+ };
+ mesh.cylinder=function(x,y,z,r,h,col,seg){
+   if(part)primitives.push({part,x,y,z,w:2*r,h,d:2*r,r});
+   return originalCylinder.call(this,x,y,z,r,h,col,seg);
+ };
+ const P=(name,fn)=>{part=name;parts.push(name);try{fn()}finally{part=''}};
+ const cap=(u,v,r=.20)=>{cyl(u,v,r,.45,[.28,.41,.52]);cyl(u,v,r*.89,.055,[.79,.83,.85],BASE_Y+.45);cyl(u,v,r*.55,.008,[.60,.65,.71],BASE_Y+.505)};
+ try{
+  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,C.board);
+  P('cpu',()=>cpuSocket('am3',.558,.258,.292,.164));
+  P('north',()=>{
+    box(.600,.531,.334,.148,.57,C.darkSilver);
+    for(let i=0;i<17;i++)box(.445+i*.019,.531,.011,.148,.92,i%2?C.silver:C.lightSilver,BASE_Y+.57);
+    box(.600,.531,.052,.148,.035,[.82,.83,.84],BASE_Y+1.49);
+    cyl(.421,.595,.27,.15,C.lightSilver,BASE_Y+.08);
+    cyl(.790,.469,.27,.15,C.lightSilver,BASE_Y+.08);
+  });
+  P('south',()=>{
+    box(.654,.773,.192,.113,.34,C.darkSilver);
+    for(let i=0;i<12;i++)box(.564+i*.0163,.773,.0105,.113,.56,i%2?C.silver:C.lightSilver,BASE_Y+.34);
+    cyl(.546,.817,.27,.15,C.lightSilver,BASE_Y+.08);
+    cyl(.770,.725,.27,.15,C.lightSilver,BASE_Y+.08);
+  });
+  P('dimm-1',()=>slot(.850,.267,.035,.470,C.blue,'z'));
+  P('dimm-2',()=>slot(.911,.267,.035,.470,C.blue,'z'));
+  P('pcie16',()=>slot(.514,.635,.610,.019,C.blue,'x'));
+  for(const [i,v] of [.899,.962].entries())P('pci-'+i,()=>slot(.432,v,.478,.026,C.white,'x',false));
+  for(const [i,v] of [.567,.704,.769,.837].entries())P('pcie1-'+i,()=>slot(.282,v,.145,.022,C.white,'x',false));
+  P('atx',()=>header(.970,.447,2,12,.013,.0157,C.white));
+  P('atx12',()=>header(.091,.061,2,2,.024,.018,C.white));
+  P('ide',()=>header(.971,.804,2,20,.0105,.0105,C.white));
+  for(const [i,x] of [.750,.860].entries())for(const [j,v] of [.865,.895,.924].entries())
+    P('sata-'+i+'-'+j,()=>sataDataPort3D(x,v,.089,.023,C.blue,'up'));
+  P('usb1',()=>header(.482,.987,5,2,.013,.008,C.blueEdge));
+  P('usb2',()=>header(.651,.987,5,2,.013,.008,C.blueEdge));
+  P('battery',()=>{
+    // CR2032: disco de 20 mm, soporte negro y presilla lateral. Las capas
+    // tienen alturas distintas para evitar caras coincidentes y parpadeos.
+    mesh.cylinder(toX(.826),BASE_Y+.085,toZ(.803),1.24,.17,C.black2,48);
+    mesh.cylinder(toX(.826),BASE_Y+.285,toZ(.803),1.00,.23,[.77,.81,.82],48);
+    mesh.cylinder(toX(.826),BASE_Y+.407,toZ(.803),.94,.014,[.82,.84,.83],48);
+    box(.891,.803,.013,.019,.17,C.darkSilver,BASE_Y+.13);
+    box(.879,.803,.017,.007,.055,C.lightSilver,BASE_Y+.34);
+    box(.826,.803,.021,.004,.004,C.darkSilver,BASE_Y+.416);
+    box(.826,.803,.0064,.013,.004,C.darkSilver,BASE_Y+.421);
+  });
+  for(const [i,[u,v,du,dv]] of [[.403,.785,.033,.026],[.406,.829,.033,.026],[.076,.754,.050,.045],[.408,.704,.054,.032],[.112,.909,.065,.060],[.304,.060,.040,.034]].entries())
+    P('chip-'+i,()=>{
+      box(u,v,du,dv,.12,C.chip);
+      for(let j=0;j<7;j++){
+        const t=(j/6-.5)*dv*.81;
+        box(u-du*.55,v+t,du*.09,dv*.045,.015,C.silver,BASE_Y+.055);
+        box(u+du*.55,v+t,du*.09,dv*.045,.015,C.silver,BASE_Y+.055);
+      }
+    });
+  for(const [i,v] of [.095,.161,.228,.296,.363].entries())
+    P('vrm-'+i,()=>box(.237,v,.078,.028,.53,[.14,.17,.22]));
+  for(const [i,[u,v]] of [[.235,.514],[.364,.514],[.962,.211]].entries())
+    P('coil-'+i,()=>box(u,v,.066,.028,.53,[.14,.17,.22]));
+  const caps=[
+    [.118,.122],[.118,.191],[.118,.323],[.213,.126],[.262,.126],
+    [.212,.193],[.261,.193],[.220,.260],[.263,.260],[.220,.325],[.264,.325],
+    [.273,.395],[.052,.021],[.966,.100],[.960,.142],[.970,.263],[.970,.300],
+    [.281,.474],[.280,.507],[.280,.547],[.410,.474],[.410,.501],[.410,.527],
+    [.178,.506],[.252,.605],[.248,.674],[.255,.739],[.402,.862],
+    [.586,.839],[.394,.934],[.630,.934],[.872,.715],[.936,.657],[.979,.656],
+    [.017,.809],[.060,.808],[.021,.833],[.060,.833],[.094,.678],[.945,.952]
+  ];
+  caps.forEach(([u,v],i)=>P('cap-'+i,()=>cap(u,v,i<12?.20:.17)));
+  for(const [i,[u,v,n]] of [[.194,.476,4],[.789,.025,3],[.976,.981,3],[.969,.584,3]].entries())
+    P('fan-'+i,()=>header(u,v,n,1,.011,.015,C.white));
+  P('audio',()=>header(.038,.546,5,2,.010,.007,C.black2));
+  P('clr-cmos',()=>{for(const u of [.447,.464]){box(u,.863,.006,.006,.22,C.gold);box(u,.863,.013,.009,.06,C.black2)}});
+  for(const [i,[u,v]] of [[.121,.018],[.896,.574],[.025,.573],[.893,.950],[.054,.973]].entries())
+    P('mount-'+i,()=>{cyl(u,v,.28,.04,C.silver,BASE_Y+.03);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)});
+ }finally{mesh.box=originalBox;mesh.cylinder=originalCylinder}
+ const eps=.025,intersects=(a,b)=>{
+   if(Math.min(a.x+a.w/2,b.x+b.w/2)-Math.max(a.x-a.w/2,b.x-b.w/2)<=eps||
+      Math.min(a.y+a.h/2,b.y+b.h/2)-Math.max(a.y-a.h/2,b.y-b.h/2)<=eps||
+      Math.min(a.z+a.d/2,b.z+b.d/2)-Math.max(a.z-a.d/2,b.z-b.d/2)<=eps)return false;
+   if(a.r&&b.r)return Math.hypot(a.x-b.x,a.z-b.z)<a.r+b.r-eps;
+   const disk=a.r?a:b.r?b:null,rect=disk===a?b:a;
+   if(disk)return Math.hypot(Math.max(0,Math.abs(disk.x-rect.x)-rect.w/2),Math.max(0,Math.abs(disk.z-rect.z)-rect.d/2))<disk.r-eps;
+   return true;
+ };
+ const collisions=new Set(),outside=new Set();
+ for(let i=0;i<primitives.length;i++){
+   const a=primitives[i];
+   if(Math.abs(a.x)+a.w/2>BOARD_W/2+eps||Math.abs(a.z)+a.d/2>BOARD_D/2+eps)outside.add(a.part);
+   for(let j=i+1;j<primitives.length;j++){
+     const b=primitives[j];
+     if(a.part!==b.part&&intersects(a,b))collisions.add([a.part,b.part].sort().join(' / '));
+   }
+ }
+ ga780GeometryAudit={parts:parts.length,primitives:primitives.length,collisions:[...collisions],outside:[...outside]};
+}
+// La foto embebida de GA-780 es de rev. 4.0 y contiene componentes y sombras.
+// En WebGL se usa una superficie de PCB sin esas piezas fotografiadas: la
+// geometría 3D es su única representación. La foto sigue disponible en fichas
+// y modo de compatibilidad; no se altera ni se presenta como CAD de rev. 3.1.
+function sceneTextureForBoard(img,board=activeBoard){
+ if(board!=='ga780')return img;
+ const canvas=document.createElement('canvas');
+ canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+ const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ ctx.drawImage(img,0,0,W,H);
+ // Máscaras de la foto, no límites de selección: incluyen los bordes de
+ // las piezas originales, sus sombras y las partes que quedaban duplicadas.
+ const regions=[
+  [0,.088,0,.532],[.280,.793,.048,.449],[.809,.951,0,.541],
+  [.407,.815,.451,.613],[.519,.788,.709,.837],[.752,.913,.759,.845],
+  [.191,.840,.606,.658],[.185,.681,.876,.923],[.185,.681,.938,.981],
+  [.189,.356,.546,.588],[.191,.362,.683,.724],[.196,.368,.747,.790],[.201,.368,.815,.855],
+  [.947,1,.341,.543],[.949,1,.696,.945],[.691,.912,.844,.939],
+  [.047,.146,.025,.095],[.749,.817,.003,.048],[.158,.218,.450,.496],
+  [0,.085,.530,.558],[.424,.690,.975,1],[.719,.917,.974,1],
+  [.179,.282,.076,.387],[.188,.286,.477,.541],[.317,.401,.483,.543],
+  [.382,.429,.767,.843],[.050,.102,.727,.784],[.365,.443,.682,.725],
+  [.063,.157,.875,.948],[.273,.334,.040,.082],[.940,1,.183,.239],
+  [0,.018,.945,1]
+ ];
+ // Conserva las pistas y la serigrafía fuera de las huellas. El azul de
+ // las huellas se toma de una zona libre del PCB de esta misma imagen.
+ const px=ctx.getImageData(Math.floor(.49*W),Math.floor(.35*H),1,1).data;
+ ctx.fillStyle='rgb('+px[0]+','+px[1]+','+px[2]+')';
+ for(const [x0,x1,z0,z1] of regions)ctx.fillRect(x0*W,z0*H,(x1-x0)*W,(z1-z0)*H);
+ const photoCaps=[[.118,.122],[.118,.191],[.118,.323],[.213,.126],[.262,.126],[.212,.193],[.261,.193],[.220,.260],[.263,.260],[.220,.325],[.264,.325],[.273,.395],[.052,.021],[.966,.100],[.960,.142],[.970,.263],[.970,.300],[.281,.474],[.280,.507],[.280,.547],[.410,.474],[.410,.501],[.410,.527],[.178,.506],[.252,.605],[.248,.674],[.255,.739],[.402,.862],[.586,.839],[.394,.934],[.630,.934],[.872,.715],[.936,.657],[.979,.656],[.017,.809],[.060,.808],[.021,.833],[.060,.833],[.094,.678],[.945,.952]];
+ for(const [x,z] of photoCaps){ctx.beginPath();ctx.ellipse(x*W,z*H,.026*W,.016*H,0,0,Math.PI*2);ctx.fill()}
+ for(const [x,z] of [[.114,.024],[.896,.574],[.025,.573],[.893,.950],[.054,.973]]){ctx.beginPath();ctx.ellipse(x*W,z*H,.036*W,.023*H,0,0,Math.PI*2);ctx.fill()}
+ canvas.dataset.ga780Clean='true';
+ return canvas;
+}
+
 function buildGeometry(){
  resetSata3D();
  if(activeBoard==='b760')return buildB760Geometry();
@@ -183,49 +328,7 @@ function buildGeometry(){
  if(activeBoard==='b850')return buildB850Geometry();
  if(activeBoard==='asus')return buildASUSGeometry();
  if(activeBoard==='aorus')return buildAorusGeometry();
- // Base circuit board (material thickness and painted edges) 
- mesh.box(0,0,0,BOARD_W,.30,BOARD_D,C.board);
- // AMD AM3+: ZIF PGA y fijación del disipador.
- cpuSocket('am3',.505,.277,.26,.234);
- // Disipador de aluminio del puente norte: base, aletas y placa central
- box(.584,.535,.328,.164,.62,C.darkSilver);for(let i=0;i<17;i++){let u=.435+i*.0185;box(u,.535,.011,.156,.92,i%2?C.silver:C.lightSilver,BASE_Y+.57)}box(.592,.535,.053,.151,.036,[.82,.83,.84],BASE_Y+1.49);
- // Puente sur, aletas finas
- box(.641,.784,.222,.139,.34,C.darkSilver);for(let i=0;i<12;i++){let u=.546+i*.019;box(u,.784,.0105,.139,.56,i%2?C.silver:C.lightSilver,BASE_Y+.34)}
- for(const [u,v] of [[.546,.719],[.751,.731],[.559,.844]])cyl(u,v,.22,.14,C.lightSilver,BASE_Y+.6);
- // RAM: 2 ranuras verticales azules, lengüetas blancas
- slot(.817,.27,.032,.493,C.blue,'z');slot(.873,.27,.032,.493,C.blue,'z');
- // PCI Express x16 y PCI convencionales
- slot(.527,.621,.625,.017,C.blue,'x');slot(.451,.886,.523,.021,C.white,'x',false);slot(.451,.956,.523,.021,C.white,'x',false);
- // Cuatro PCI Express x1, distinguir de PCI
- for(let v of [.543,.704,.770,.827])slot(.283,v,.15,.016,C.white,'x',false);
- // ATX principal, 24 huecos, 2x12
- header(.97,.493,2,12,.011,.019,C.white);
- // Conector 12V de cuatro pines
- header(.085,.055,2,2,.024,.018,C.white);
- // IDE 40 contactos: dos hileras, veinte posiciones
- header(.968,.803,2,20,.0105,.0105,C.white);
- // SATA: 2x3 bloques de conectores 7p
- for(const x of [.774,.87])for(const v of [.864,.901,.938])sataDataPort3D(x,v,.079,.024,C.blue,'up');
- // Panel frontal y USB internos
- /* El F_PANEL se dibuja en frontPanelPins3D() */header(.436,.986,5,2,.013,.008,C.blueEdge);header(.615,.986,5,2,.013,.008,C.blueEdge);
- // Pila CMOS: soporte negro, disco plateado y brillo
- cyl(.815,.813,1.13,.20,C.black2);cyl(.815,.813,1.01,.22,[.77,.81,.82],BASE_Y+.18);cyl(.815,.813,.79,.012,[.89,.90,.88],BASE_Y+.397);
- // Chips BIOS y controladores: encapsulados negros con pequeñas patas
- for(const [u,v,du,dv] of [[.457,.844,.052,.03],[.485,.79,.047,.027],[.12,.72,.073,.07],[.316,.752,.06,.041],[.11,.913,.06,.069],[.26,.07,.055,.049]]){
- box(u,v,du,dv,.12,C.chip);for(let i=0;i<7;i++){const t=(i/6-.5)*dv*.81;box(u-du*.55,v+t,du*.09,dv*.045,.015,C.silver,BASE_Y+.055);box(u+du*.55,v+t,du*.09,dv*.045,.015,C.silver,BASE_Y+.055)}}
- // VRM: 5 bobinas oscuras, MOSFET y condensadores metálicos
- for(let v of [.12,.18,.24,.30,.36,.42])box(.273,v,.077,.028,.53,[.14,.17,.22]);
- const caps=[[.145,.16],[.145,.22],[.15,.28],[.15,.34],[.16,.40],[.205,.20],[.21,.27],[.216,.34],[.21,.45],[.403,.5],[.355,.49],[.293,.52],[.41,.44],[.09,.23],[.27,.49],[.317,.55],[.88,.58],[.918,.64],[.69,.7],[.39,.87],[.56,.97],[.75,.97],[.06,.765],[.123,.79]];
- caps.forEach(([u,v],i)=>{let r=(i<10?.20:.16);cyl(u,v,r,.45,[.28,.41,.52]);cyl(u,v,r*.89,.055,[.79,.83,.85],BASE_Y+.44);cyl(u,v,r*.55,.008,[.60,.65,.71],BASE_Y+.493)});
- // Conectores ventiladores: 4 contactos y 3 contactos
- for(let [u,v,n] of [[.199,.542,4],[.748,.018,3],[.954,.968,3],[.925,.59,3]])header(u,v,n,1,.011,.022,C.white);
- // Conector audio frontal
- header(.08,.554,5,2,.012,.007,C.black2);
- // CLR_CMOS: dos pines visibles
- for(const u of [.442,.458]){box(u,.865,.006,.006,.22,C.gold);box(u,.865,.013,.009,.06,C.black2)}
- // Panel I/O integrado en rearIOGeometry(), sin cajas genéricas.
- // Orificios de fijación visibles sobre PCB
- for(const [u,v] of [[.084,.02],[.93,.055],[.07,.565],[.92,.61],[.075,.936],[.915,.97]]){cyl(u,v,.28,.04,C.silver,BASE_Y+.03);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)}
+ ga780Build();
 }
 // Modelo de cámara: órbita, paneo al elemento, zoom y vistas predeterminadas
 const camera={az:0.52,el:1.04,dist:FIT_DIST,tarAz:.52,tarEl:1.04,tarDist:FIT_DIST,target:[0,0,0],tarTarget:[0,0,0]};
@@ -244,7 +347,7 @@ const prog=makeProgram(gl,vs,fs);glState.program=prog;glState.loc={aP:gl.getAttr
  b.tri([x,y,z],[X,y,Z],[X,y,z],[0,1,0],[1,1,1],[[0,1],[1,0],[1,1]]);
  glState.boardBuffer=b.buffer(gl);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([27,62,102,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);glState.texture=tex;
- const img=new Image();img.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);glState.textureReady=true;glState.img=img;$('loading').hidden=true;};img.onerror=()=>{$('loading').hidden=true;};img.src=BOARD_TEXTURE_DATA;
+ const img=new Image();img.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sceneTextureForBoard(img,'ga780'));glState.textureReady=true;glState.img=img;$('loading').hidden=true;};img.onerror=()=>{$('loading').hidden=true;};img.src=BOARD_TEXTURE_DATA;
  // Efecto de selección como contorno 3D basado en líneas
  glState.outlineProg=makeProgram(gl,`attribute vec3 aP;uniform mat4 uV;uniform mat4 uP;void main(){gl_Position=uP*uV*vec4(aP,1.);}`,`precision mediump float;uniform vec4 uColor;void main(){gl_FragColor=uColor;}`);glState.outlineLoc={aP:gl.getAttribLocation(glState.outlineProg,'aP'),uV:gl.getUniformLocation(glState.outlineProg,'uV'),uP:gl.getUniformLocation(glState.outlineProg,'uP'),uColor:gl.getUniformLocation(glState.outlineProg,'uColor')};glState.outlineBuffer=gl.createBuffer();
  requestAnimationFrame(frame);return true}
