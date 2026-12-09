@@ -87,6 +87,6 @@ function buildB760Geometry(){
  for(let i=0;i<11;i++){const u=.345+(i%6)*.055,v=.155+Math.floor(i/6)*.05;box(u,v,.032,.027,.37,[.19,.22,.26])}
  for(const [u,v] of [[.38,.18],[.40,.23],[.35,.34],[.366,.386],[.68,.25],[.67,.34],[.922,.48],[.933,.62],[.17,.85],[.22,.88],[.24,.96]]){cyl(u,v,.15,.30,[.33,.40,.44]);cyl(u,v,.13,.02,[.79,.81,.83],BASE_Y+.31)}
  // Volúmenes E/S traseros y orificios de fijación.
- for(const [v,depth,width] of [[.09,1.0,1.40],[.19,1.25,1.4],[.30,1.0,1.65],[.405,1.2,1.35],[.505,1.3,1.50]]){mesh.box(toX(.022),BASE_Y+depth/2,toZ(v),width,depth,2.45,[.51,.56,.60])}
+ // Los cuerpos traseros se generan exclusivamente en rearIOGeometry().
  for(const [u,v] of [[.048,.026],[.96,.020],[.07,.474],[.93,.504],[.060,.97],[.93,.97]]){cyl(u,v,.20,.022,silver,BASE_Y+.02);cyl(u,v,.12,.026,blk,BASE_Y+.043)}
 }
