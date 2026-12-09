@@ -266,3 +266,42 @@ test('lupa contextual: no conserva la fotografía de la placa anterior',async({p
  expect(await page.evaluate(()=>document.getElementById('contextLensPhoto').getAttribute('href')===ASUS_TEXTURE_DATA)).toBe(true);
  await page.locator('#contextLensClose').click();
 });
+
+// Evidencias visuales por perfil, independientes de la lupa y los cuestionarios.
+// No se autoaprueban baselines: las imágenes necesitan inspección explícita.
+async function geometryView(page,id,view,component=null){
+ await page.evaluate(({view,component})=>{
+   home();setView(view);
+   if(component)choose(component,true);else camera.tarDist=FIT_DIST;
+   camera.az=camera.tarAz;camera.el=camera.tarEl;camera.dist=camera.tarDist;
+   camera.target=[...camera.tarTarget];
+   resize();draw();renderTags();renderSataPortLabels3D();
+ },{view,component});
+ await expect.poll(()=>page.evaluate(()=>({
+   board:activeBoard,ready:glState.textureReady,textureBoard:glState.textureBoard,selected:selected?.id||null
+ }))).toEqual({board:id,ready:true,textureBoard:id,selected:component});
+ const error=await page.evaluate(()=>glState.gl.getError());
+ expect(error,'Error WebGL al capturar geometría').toBe(0);
+}
+for(const [id,name] of boards){
+ test(id+' evidencia geométrica superior, lateral y perspectiva',async({page},info)=>{
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await board(page,id,name);
+   await expect.poll(()=>page.evaluate(()=>glState.textureBoard)).toBe(id);
+   for(const view of ['top','side','iso']){
+     await geometryView(page,id,view);
+     await info.attach(id+'-geometria-'+view,{body:await page.locator('#stage').screenshot({timeout:12000}),contentType:'image/png'});
+   }
+   expect(errors).toEqual([]);
+ });
+ test(id+' evidencia de CPU, RAM y pila CMOS',async({page},info)=>{
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await board(page,id,name);
+   await expect.poll(()=>page.evaluate(()=>glState.textureBoard)).toBe(id);
+   for(const component of ['cpu','ram','battery']){
+     await geometryView(page,id,'iso',component);
+     await info.attach(id+'-detalle-'+component,{body:await page.locator('#stage').screenshot({timeout:12000}),contentType:'image/png'});
+   }
+   expect(errors).toEqual([]);
+ });
+}
