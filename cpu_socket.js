@@ -59,13 +59,13 @@ function cpuSocket(type,u,v,w,d){
       if((i<3||i>n-4)&&(j<3||j>n-4))continue;
       mark(u+(i/(n-1)-.5)*w*.73,v+(j/(n-1)-.5)*d*.72,w*.73/n*.38,d*.72/n*.38,BASE_Y+.293,dark);
     }
-    const x=u+w*.49;
-    box(x,v,w*.037,d*.76,.12,grey,BASE_Y+.24);
-    box(x+w*.052,v+d*.05,w*.022,d*.77,.055,white,BASE_Y+.32);
-    box(x+w*.05,v+d*.41,w*.10,d*.034,.10,silver,BASE_Y+.32);
+    const x=u+w*.478;
+    box(x,v,w*.037,d*.76,.17,grey,BASE_Y+.19);
+    box(x+w*.026,v+d*.05,w*.035,d*.77,.055,white,BASE_Y+.32);
+    box(x+w*.025,v+d*.41,w*.10,d*.034,.10,silver,BASE_Y+.32);
     for(const s of [-1,1]){
       const zz=v+s*d*.55;
-      box(u,zz,w*1.10,d*.09,.33,dark,BASE_Y+.09);
+      box(u,zz,w*1.10,d*.09,.42,dark,BASE_Y);
       box(u,zz,w*.45,d*.024,.16,grey,BASE_Y+.41);
       for(const t of [-1,1]){
         const xx=u+t*w*.48;
@@ -89,10 +89,10 @@ function cpuSocket(type,u,v,w,d){
       box(u+s*w*.435,v,w*.025,d*.91,.027,white,BASE_Y+.445);
       for(const t of [-1,1])cyl(u+s*w*.445,v+t*d*.445,.09,.04,grey,BASE_Y+.42);
     }
-    box(u-w*.545,v,w*.043,d*.70,.15,grey,BASE_Y+.32);
-    for(const t of [-.30,.30])cyl(u-w*.55,v+t*d,.09,.13,silver,BASE_Y+.34);
-    box(u+w*.55,v+d*.05,w*.037,d*.78,.07,silver,BASE_Y+.37);
-    box(u+w*.62,v+d*.43,w*.12,d*.046,.09,white,BASE_Y+.39);
+    box(u-w*.49,v,w*.035,d*.70,.18,grey,BASE_Y+.29);
+    for(const t of [-.30,.30])cyl(u-w*.50,v+t*d,.09,.13,silver,BASE_Y+.34);
+    box(u+w*.490,v+d*.05,w*.037,d*.78,.07,silver,BASE_Y+.37);
+    box(u+w*.54,v+d*.43,w*.12,d*.046,.09,white,BASE_Y+.39);
     if(type==='am5'){
       for(const a of [-1,1])for(const b of [-1,1])
         box(u+a*w*.33,v+b*d*.34,w*.077,d*.085,.056,white,BASE_Y+.442);
@@ -147,7 +147,7 @@ function cpuSocketAsusAM4(u,v,w,d){
   // Bridas horizontales y tornillos metálicos en sus cuatro extremos.
   for(const side of [-1,1]){
     const zz=v+side*d*.557;
-    box(u,zz,w*1.04,d*.096,.225,base,BASE_Y+.070);
+    box(u,zz,w*1.04,d*.096,.295,base,BASE_Y);
     box(u,zz,w*.99,d*.039,.043,frame,BASE_Y+.284);
     box(u,zz-side*d*.026,w*.54,d*.025,.10,frame,BASE_Y+.282);
     box(u,zz-side*d*.048,w*.20,d*.045,.13,base,BASE_Y+.28);
