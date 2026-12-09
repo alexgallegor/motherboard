@@ -7,6 +7,48 @@ function cpuSocket(type,u,v,w,d){
     mesh.face([toX(x-ww/2),y,toZ(z-dd/2)],[toX(x-ww/2),y,toZ(z+dd/2)],
       [toX(x+ww/2),y,toZ(z+dd/2)],[toX(x+ww/2),y,toZ(z-dd/2)],[0,1,0],color);
   };
+
+  if(type==='am3'&&activeBoard==='ga780'){
+    // AM3+: carcasa central y marco de retención separado. El brazo ZIF
+    // discurre por el borde inferior del socket de esta placa.
+    const plastic=[.105,.12,.135],rail=[.145,.16,.17],top=[.245,.26,.27];
+    box(u,v,w,d,.18,plastic);
+    box(u,v,w*.96,d*.94,.11,rail,BASE_Y+.18);
+    box(u-w*.045,v,w*.77,d*.88,.045,top,BASE_Y+.29);
+    const n=35;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+      if((i<2||i>n-3)&&(j<2||j>n-3))continue;
+      if(Math.abs(i-(n-1)/2)<4&&Math.abs(j-(n-1)/2)<4)continue;
+      const x=u-w*.045+(i/(n-1)-.5)*w*.70,z=v+(j/(n-1)-.5)*d*.80;
+      mark(x,z,w*.70/n*.47,d*.80/n*.47,BASE_Y+.337,dark);
+    }
+    box(u+w*.43,v,w*.105,d*.93,.12,rail,BASE_Y+.21);
+    box(u-w*.045,v+d*.49,w*.96,d*.028,.045,silver,BASE_Y+.27);
+    box(u+w*.43,v+d*.45,w*.028,d*.07,.047,silver,BASE_Y+.27);
+    // Soporte del disipador: cuatro patas y dos brazos unidos por laterales.
+    // La zona central de PCB permanece visible alrededor del zócalo.
+    for(const s of [-1,1]){
+      const zz=v+s*.163;
+      box(u-.018,zz,.365,.036,.34,plastic);
+      box(u-.018,zz,.300,.019,.20,rail,BASE_Y+.34);
+      box(u-.018,zz+s*.012,.070,.031,.13,plastic,BASE_Y+.36);
+      for(const t of [-1,1]){
+        const xx=u-.018+t*.148;
+        cyl(xx,zz,.30,.15,plastic,BASE_Y+.27);
+        cyl(xx,zz,.18,.055,silver,BASE_Y+.42);
+        box(xx,zz,.008,.003,.008,dark,BASE_Y+.475);
+      }
+    }
+    for(const s of [-1,1]){
+      const xx=u-.018+s*.222;
+      box(xx,v,.028,.233,.22,plastic);
+      for(const t of [-1,1]){
+        box(xx-s*.017,v+t*.128,.060,.025,.22,plastic);
+        box(xx-s*.049,v+t*.145,.072,.020,.22,plastic);
+      }
+    }
+    return;
+  }
   box(u,v,w,d,.19,dark);
   if(pga){
     // AMD ZIF/PGA: orificios en el zócalo; los pines están en la CPU.
