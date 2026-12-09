@@ -47,7 +47,46 @@
     out+=`<text x="450" y="376" fill="#bad5ea" font-size="17" text-anchor="middle" font-family="sans-serif">DDR${profile.generation} · ${profile.pins} contactos · muesca y clips de retención</text></svg>`;
     return out;
   }
+  function asusSocketGraphic(){
+    let s=head;
+    // Placa base estilizada en planta; solo el zócalo de la ASUS.
+    s+='<rect x="139" y="12" width="627" height="350" rx="14" fill="#121a25" stroke="#334655" stroke-width="3"/>';
+    for(const [bx,by] of [[197,36],[638,36],[197,323],[638,323]]){
+      s+=`<circle cx="${bx}" cy="${by}" r="13" fill="#161c27" stroke="#283847" stroke-width="4"/>`;
+    }
+    // Carcasa AM4 oscura y marco superior perforado.
+    s+='<rect x="254" y="65" width="391" height="251" rx="5" fill="#0c121a" stroke="#485667" stroke-width="9"/>';
+    s+='<rect x="278" y="82" width="345" height="220" rx="2" fill="#272f3a" stroke="#7b858b" stroke-width="2"/>';
+    // Matriz de orificios PGA. La ventana central deja libre el área del encapsulado.
+    for(let i=0;i<35;i++)for(let j=0;j<23;j++){
+      if(i>14&&i<21&&j>8&&j<15)continue;
+      const x=288+i*9.52,y=91+j*8.98;
+      s+=`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="3.7" height="4.3" rx=".7" fill="#0c141c" stroke="#495663" stroke-width=".45"/>`;
+    }
+    // Ventana rectangular central y pequeños contactos visibles en su interior.
+    s+='<rect x="416" y="155" width="71" height="73" rx="2" fill="#111922" stroke="#707d85" stroke-width="2"/>';
+    s+='<rect x="425" y="164" width="53" height="54" rx="1" fill="#423c30"/>';
+    for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+      s+=`<rect x="${431+i*10}" y="${170+j*10}" width="5" height="5" fill="${(i+j)%2?'#b4a078':'#e0c58b'}"/>`;
+    }
+    // Palanca de cierre ZIF gris metálica situada a la derecha.
+    s+='<rect x="626" y="96" width="13" height="194" rx="5" fill="#82919d"/>';
+    s+='<rect x="644" y="90" width="14" height="206" rx="6" fill="#adb9c2"/>';
+    s+='<rect x="640" y="82" width="33" height="13" rx="5" fill="#d0dbe0"/>';
+    // Sujetadores negros independientes, dos tornillos cada uno.
+    for(const y of [26,311]){
+      s+=`<rect x="195" y="${y}" width="508" height="37" rx="10" fill="#0d131c" stroke="#455365" stroke-width="3"/>`;
+      s+=`<rect x="351" y="${y+12}" width="200" height="12" rx="5" fill="#1e2b37"/>`;
+      for(const x of [231,668]){
+        s+=`<circle cx="${x}" cy="${y+18}" r="14" fill="#a2afb8" stroke="#2b3846" stroke-width="2"/>`;
+        s+=`<circle cx="${x}" cy="${y+18}" r="6" fill="#263544"/>`;
+      }
+    }
+    s+='<text x="452" y="379" text-anchor="middle" fill="#d4e5ef" font-size="18" font-family="sans-serif">ASUS PRIME B550M-A/CSM · AM4 PGA / ZIF · abrazaderas negras</text></svg>';
+    return s;
+  }
   function socketGraphic(){
+    if(activeBoard==='asus')return asusSocketGraphic();
     const kind=activeBoard==='ga780'?'AM3+':activeBoard==='b760'?'LGA1700':activeBoard==='b850'?'AM5':'AM4';
     const pga=kind==='AM3+'||kind==='AM4';
     let svg=head+'<rect x="203" y="24" width="495" height="330" rx="14" fill="#263443" stroke="#718494" stroke-width="7"/>';

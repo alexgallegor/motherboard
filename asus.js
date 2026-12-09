@@ -40,7 +40,7 @@ const ASUS_REAR_INFO={
 function buildASUSGeometry(){
  const black=[.09,.10,.12],dark=[.17,.18,.21],silver=[.75,.77,.79],metal=[.58,.62,.65],gold=[.72,.55,.31];
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,[.045,.047,.055]);
- cpuSocket('am4',.55,.36,.25,.23);
+ cpuSocketAsusAM4(.55,.36,.25,.23);
  box(.285,.28,.15,.37,1.35,silver);for(let i=0;i<11;i++)box(.22+i*.011,.28,.003,.33,.06,metal,BASE_Y+1.35);
  for(const u of [.754,.793,.832,.871])slot(u,.39,.025,.59,black,'z',true);
  slot(.45,.755,.53,.026,black,'x',true);for(const v of [.85,.93])slot(.29,v,.18,.02,black,'x',false);
