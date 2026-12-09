@@ -2,7 +2,7 @@
 function rearIOGeometry(){
  const shell=[.49,.55,.61],edge=[.79,.83,.85],inside=[.035,.051,.068],contact=[.75,.65,.41];
  const configs={
- ga780:[['stack',.08,'usb2',2],['ps2',.08],['dsub',.25,'lpt'],['dsub',.25,'com'],['spdif',.44,'coax'],['stack',.55,'usb2',2],['lan',.70],['stack',.70,'usb2',2],['audio',.87,3]],
+ ga780:[['stack',.037,'usb2',2],['ps2',.037],['dsub',.185,'lpt'],['dsub',.185,'com'],['spdif',.289,'coax'],['stack',.328,'usb2',2],['lan',.405],['stack',.405,'usb2',2],['audio',.492,3]],
  b760:[['stack',.075,'usb2',2],['stack',.17,'usb2',2],['display',.28,'dp'],['display',.28,'hdmi'],['stack',.40,'usb3',2],['display',.51,'usb2'],['display',.51,'usb3red'],['lan',.64],['audio',.84,6]],
  msi:[['button',.045],['ps2',.12],['stack',.12,'usb2',2],['display',.255,'dp'],['display',.255,'hdmi'],['stack',.39,'usb2',2],['lan',.535],['stack',.535,'usb3',2],['display',.68,'usb3'],['display',.68,'usbc'],['audio',.855,5],['spdif',.94,'optical']],
  b850:[['display',.09,'dp'],['display',.09,'hdmi'],['stack',.21,'usb2',2],['display',.21,'dp'],['stack',.345,'usb2',2],['ps2',.345],['button',.44],['display',.49,'usb3red'],['display',.49,'usbc'],['lan',.64],['stack',.64,'usb3',2],['wifi',.77],['audio',.91,3]],
@@ -11,13 +11,18 @@ function rearIOGeometry(){
  };
  const list=configs[activeBoard]; if(!list)throw Error('Perfil del panel trasero desconocido: '+activeBoard);
  window.io3DStatus={board:activeBoard,portGroups:list.length,frontPins:0};
- const px=toX(-.033)-.78;
+ const ga=activeBoard==='ga780',px=toX(ga?-.002:-.033)-.78;
+ // En GA el conector ocupa el borde del PCB, con la boca hacia fuera.
+ // Los cuerpos de distinto tipo de un bloque apilado tienen altura propia.
+ const bodyX=(w,old)=>ga?px+.035+w/2:toX(old);
  const face=(z,y,w,h,col)=>{
    const a=toZ(z-w/2),b=toZ(z+w/2),lo=y-h/2,hi=y+h/2;
    mesh.face([px,lo,a],[px,hi,a],[px,hi,b],[px,lo,b],[-1,0,0],col);
  };
  const rim=(z,y,w,h,body=shell)=>{
-   mesh.box(toX(-.033),y,toZ(z),1.48,h+0.12,w*BOARD_D+.11,body);
+   const bottom=y-(h+.12)/2,low=ga&&bottom>BASE_Y&&bottom<BASE_Y+.40?BASE_Y:bottom;
+   const high=y+(h+.12)/2;
+   mesh.box(bodyX(1.48,-.033),(low+high)/2,toZ(z),1.48,high-low,w*BOARD_D+.11,body);
    face(z,y,w,h,edge);
    face(z,y,w*.84,h*.77,inside);
  };
@@ -38,7 +43,7 @@ function rearIOGeometry(){
  for(const [kind,z,variant,n] of list){
    if(kind==='stack'){
      const count=n||2;
-     const spacing=count===4?.31:.37,center=BASE_Y+1.02;
+     const spacing=ga?.40:count===4?.31:.37,center=BASE_Y+(ga?.60:1.02);
      for(let i=0;i<count;i++){
        let y=center+(i-(count-1)/2)*spacing;
        rect(z,y,.055,.27,variant==='usb2'?[.13,.14,.16]:[.10,.34,.63]);
@@ -51,22 +56,22 @@ function rearIOGeometry(){
        for(let i=0;i<5;i++)face(z+(i-2)*.007,y,.0018,.023,contact);
      }
    }else if(kind==='lan'){
-     const y=BASE_Y+1.13;
+     const y=BASE_Y+(ga?1.35:1.13);
      rim(z,y,.079,.52);
      face(z,y+.035,.060,.30,[.043,.056,.071]);
      for(let i=0;i<8;i++)face(z+(i-3.5)*.0065,y+.055,.003,.037,contact);
      for(const side of [-1,1])face(z+side*.029,y+.20,.009,.052,side<0?[.78,.53,.17]:[.13,.65,.28]);
    }else if(kind==='ps2'){
-     const y=BASE_Y+.66;
-     mesh.box(toX(-.033),y,toZ(z),1.35,.90,1.08,shell);
+     const y=BASE_Y+(ga?1.48:.66);
+     mesh.box(bodyX(1.35,-.033),y,toZ(z),1.35,.90,1.08,shell);
      ring(z,y,.42,edge,[.13,.33,.32]);
      for(let i=0;i<6;i++)ring(z+Math.cos(i*Math.PI/3)*.011,y+Math.sin(i*Math.PI/3)*.13,.030,contact,inside);
    }else if(kind==='audio'){
      const count=variant||3,rows=count>3?3:3;
      for(let i=0;i<count;i++){
-       const y=BASE_Y+1.51-(i%rows)*.62;
+       const y=BASE_Y+(ga?1.70:1.51)-(i%rows)*(ga?.67:.62);
        const zz=z+(count>3?(Math.floor(i/rows)-.5)*.066:0);
-       mesh.box(toX(-.034),y,toZ(zz),1.30,.65,.76,shell);
+       mesh.box(bodyX(1.30,-.034),y,toZ(zz),1.30,.65,.76,shell);
        const colors=[[.20,.46,.78],[.27,.72,.37],[.79,.36,.57],[.75,.55,.22],[.26,.27,.29],[.43,.57,.72]];
        ring(zz,y,.22,edge,colors[i%colors.length]);
        circle(zz,y,.11,[.028,.034,.041]);
@@ -79,7 +84,10 @@ function rearIOGeometry(){
      }
    }else if(kind==='spdif'){
      const y=BASE_Y+.70;
-     if(variant==='coax')ring(z,y,.25,edge,[.65,.47,.21]);
+     if(variant==='coax'){
+       if(ga)mesh.box(bodyX(1.25,-.033),BASE_Y+.38,toZ(z),1.25,.76,.62,shell);
+       ring(z,y,.25,edge,[.65,.47,.21]);
+     }
      else {rim(z,y,.052,.36);face(z,y,.039,.24,[.11,.15,.19]);}
    }else if(kind==='dsub'){
      let y=BASE_Y+(variant==='lpt'||variant==='vga'?1.36:.59);
@@ -100,7 +108,7 @@ function rearIOGeometry(){
 }
 function frontPanelPins3D(){
  const spec={
- ga780:{u:.822,v:.983,n:10,missing:1},
+ ga780:{u:.822,v:.975,n:10,missing:1},
  b760:{u:.905,v:.978,n:10,missing:1},
  msi:{u:.888,v:.984,n:10,missing:1,extra:{u:.790,v:.984,n:4}},
  b850:{u:.940,v:.934,n:10,missing:1},
@@ -132,7 +140,7 @@ function sataPortLabels3D(){
  if(!holder){holder=document.createElement('div');holder.id='sataEdgeLabels';holder.setAttribute('aria-label','Identificadores de puertos SATA laterales');parent.appendChild(holder)}
  holder.replaceChildren();
  const profiles={
- ga780:{z:[.864,.901,.938,.864,.901,.938],prefix:'SATA2'},
+ ga780:{x:[.750,.750,.750,.860,.860,.860],z:[.865,.895,.924,.865,.895,.924],prefix:'SATA2'},
  b760:{z:[.723,.764,.807,.845],prefix:'SATA3'},
  msi:{z:[.700,.741,.784,.827,.868,.911],prefix:'SATA'},
  b850:{z:[.745,.805,.85,.89],prefix:'SATA3'},
