@@ -11,16 +11,18 @@ function rearIOGeometry(){
  };
  const list=configs[activeBoard]; if(!list)throw Error('Perfil del panel trasero desconocido: '+activeBoard);
  window.io3DStatus={board:activeBoard,portGroups:list.length,frontPins:0};
- const ga=activeBoard==='ga780',px=toX(ga?-.002:-.033)-.78;
+ const ga=activeBoard==='ga780',px=toX(-.002)-.78;
+ let faceLayer=0;
  // En GA el conector ocupa el borde del PCB, con la boca hacia fuera.
  // Los cuerpos de distinto tipo de un bloque apilado tienen altura propia.
- const bodyX=(w,old)=>ga?px+.035+w/2:toX(old);
+ const bodyX=(w,old)=>px+.035+w/2;
  const face=(z,y,w,h,col)=>{
    const a=toZ(z-w/2),b=toZ(z+w/2),lo=y-h/2,hi=y+h/2;
-   mesh.face([px,lo,a],[px,hi,a],[px,hi,b],[px,lo,b],[-1,0,0],col);
+   const x=px-(faceLayer++)*.001;
+   mesh.face([x,lo,a],[x,hi,a],[x,hi,b],[x,lo,b],[-1,0,0],col);
  };
  const rim=(z,y,w,h,body=shell)=>{
-   const bottom=y-(h+.12)/2,low=ga&&bottom>BASE_Y&&bottom<BASE_Y+.40?BASE_Y:bottom;
+   const bottom=y-(h+.12)/2,low=bottom>BASE_Y&&bottom<BASE_Y+.40?BASE_Y:bottom;
    const high=y+(h+.12)/2;
    mesh.box(bodyX(1.48,-.033),(low+high)/2,toZ(z),1.48,high-low,w*BOARD_D+.11,body);
    face(z,y,w,h,edge);
@@ -33,14 +35,15 @@ function rearIOGeometry(){
    for(const t of [-1,1])face(z+t*w*.18,y-h*.09,w*.036,h*.22,edge);
  };
  const circle=(z,y,r,col)=>{
-   const N=16,center=[px,y,toZ(z)],points=[];
-   for(let i=0;i<N;i++){const a=i*2*Math.PI/N;points.push([px,y+Math.sin(a)*r,toZ(z)+Math.cos(a)*r]);}
+   const N=16,x=px-(faceLayer++)*.001,center=[x,y,toZ(z)],points=[];
+   for(let i=0;i<N;i++){const a=i*2*Math.PI/N;points.push([x,y+Math.sin(a)*r,toZ(z)+Math.cos(a)*r]);}
    for(let i=0;i<N;i++)mesh.tri(center,points[i],points[(i+1)%N],[-1,0,0],col);
  };
  const ring=(z,y,r,outer,inner)=>{
    circle(z,y,r,outer);circle(z,y,r*.71,inner);circle(z,y,r*.38,[.12,.15,.19]);
  };
  for(const [kind,z,variant,n] of list){
+   faceLayer=0;
    if(kind==='stack'){
      const count=n||2;
      const spacing=.40,center=BASE_Y+(ga?.60:count===4?.85:.43);
@@ -82,7 +85,7 @@ function rearIOGeometry(){
      }
    }else if(kind==='wifi'){
      for(const y of [BASE_Y+.60,BASE_Y+1.40]){
-       mesh.box(toX(-.032),y,toZ(z),1.30,.62,1.0,shell);
+       mesh.box(bodyX(1.30,-.032),y,toZ(z),1.30,.62,1.0,shell);
        ring(z,y,.26,[.80,.70,.42],inside);
        circle(z,y,.09,[.75,.65,.39]);
      }
@@ -106,7 +109,7 @@ function rearIOGeometry(){
      for(const s of [-1,1])ring(z+s*w*.56,y,.075,edge,inside);
    }else if(kind==='button'){
      const y=BASE_Y+.66;
-     mesh.box(toX(-.035),y,toZ(z),1.0,.38,.55,shell);
+     mesh.box(bodyX(1.0,-.035),y,toZ(z),1.0,.38,.55,shell);
      circle(z,y,.15,[.18,.25,.29]);circle(z,y,.08,[.58,.68,.72]);
    }
  }
