@@ -97,8 +97,8 @@
    document.title='Laboratorio 3D · '+(toA?'ASUS ':(toM?'MSI ':'GIGABYTE '))+board.name;
  }
  const selector=get('boardSelect');selector.onchange=()=>{
-   if(document.body.classList.contains('quiz-mode')){
-     if(!window.confirm('¿Cambiar de placa? Se perderá la prueba en curso.')){selector.value=activeBoard;return}
+   if(document.body.classList.contains('quiz-mode')||document.body.classList.contains('quiz-review-mode')){
+     if(!window.confirm(document.body.classList.contains('quiz-review-mode')?'¿Cambiar de placa? Se perderá el resumen de la prueba.':'¿Cambiar de placa? Se perderá la prueba en curso.')){selector.value=activeBoard;return}
      window.leaveQuizForSwitch?.();
    }
    setBoard(selector.value);

@@ -52,3 +52,15 @@ assert(!read('index.html').includes('id="rearBtn"'),'El botón trasero sigue vis
 assert(read('index.html').includes('src="io3d.js"'),'No carga la geometría 3D');
 assert(read('app.js').includes('rearIOGeometry();frontPanelPins3D();'),'La escena inicial no incorpora el panel 3D');
 assert(read('dual.js').includes('rearIOGeometry();frontPanelPins3D();'),'Cambio de placa sin panel trasero');
+
+// Sin preguntas compuestas: cada objetivo básico corresponde a UN id de componente.
+const source=read('enhancements.js');
+const match=source.match(/const BASIC_BY_BOARD\s*=\s*(\{[\s\S]*?\n\s*\});/);
+assert(match,'No existe el banco básico');
+const pools=new Function(match[0]+';return BASIC_BY_BOARD;')();
+for(const board of ['ga780','b760','msi','b850','asus','aorus']){
+  assert(Array.isArray(pools[board])&&pools[board].length>=5,'Banco insuficiente: '+board);
+  assert(new Set(pools[board]).size===pools[board].length,'Preguntas repetidas: '+board);
+  assert(pools[board].every(id=>typeof id==='string'),'Una pregunta incluye varios tipos de componente: '+board);
+}
+assert(source.includes('function returnToResults()')&&source.includes('reviewAnswer(a,i)'),'No existe retorno al resumen');
