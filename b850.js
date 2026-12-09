@@ -56,6 +56,6 @@ function buildB850Geometry(){
  cyl(.304,.79,.92,.15,black);cyl(.304,.79,.8,.18,metal,BASE_Y+.14);
  for(const [u,v] of [[.30,.16],[.35,.20],[.34,.26],[.34,.32],[.34,.38],[.34,.44],[.49,.12],[.54,.12],[.59,.12]])box(u,v,.032,.029,.35,dark);
  for(const [u,v] of [[.38,.14],[.38,.21],[.38,.28],[.38,.35],[.70,.18],[.70,.28],[.69,.40],[.91,.56],[.91,.67]]){cyl(u,v,.13,.32,dark);cyl(u,v,.11,.015,metal,BASE_Y+.32)}
- for(const [v,h,d] of [[.09,1.5,2.1],[.22,1.4,1.7],[.37,1.1,1.5],[.52,1.55,2],[.67,1.2,1.8]])mesh.box(toX(.01),BASE_Y+h/2,toZ(v),1.4,h,d,metal);
+ // Los cuerpos traseros se generan exclusivamente en rearIOGeometry().
  for(const [u,v] of [[.06,.04],[.95,.04],[.07,.58],[.94,.61],[.06,.95],[.94,.95]]){cyl(u,v,.22,.04,metal,BASE_Y+.03);cyl(u,v,.12,.05,black,BASE_Y+.07)}
 }
