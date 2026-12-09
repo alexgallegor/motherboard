@@ -11,7 +11,7 @@ function rearIOGeometry(){
  };
  const list=configs[activeBoard]; if(!list)throw Error('Perfil del panel trasero desconocido: '+activeBoard);
  window.io3DStatus={board:activeBoard,portGroups:list.length,frontPins:0};
- const ga=activeBoard==='ga780',px=toX(ga?.022:-.033)-.78;
+ const ga=activeBoard==='ga780',px=toX(ga?-.002:-.033)-.78;
  // En GA el conector ocupa el borde del PCB, con la boca hacia fuera.
  // Los cuerpos de distinto tipo de un bloque apilado tienen altura propia.
  const bodyX=(w,old)=>ga?px+.035+w/2:toX(old);
