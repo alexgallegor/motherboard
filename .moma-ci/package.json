@@ -5,7 +5,8 @@
   "scripts": {
     "check:syntax": "node verify.cjs",
     "test": "playwright test",
-    "check": "node verify.cjs && playwright test"
+    "check": "node verify.cjs && playwright test && node geometry-audit.cjs",
+    "check:geometry": "node geometry-audit.cjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"
