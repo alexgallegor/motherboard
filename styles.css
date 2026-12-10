@@ -193,10 +193,7 @@
 .lens-toggle{position:absolute;z-index:5;top:8px;right:8px;border:1px solid #6aabc8;border-radius:7px;padding:6px 9px;background:#102e42eb;color:#dcf4ff;font-size:11px;font-weight:800;line-height:1}
 .lens-toggle:hover,.lens-toggle.active{background:#246283;border-color:#a1e2fb}
 .lens-toggle:disabled{opacity:.42;cursor:not-allowed}
-.detail-lens{position:absolute;z-index:4;width:144px;height:144px;border-radius:50%;border:3px solid #d5f3ff;box-shadow:0 0 0 4px #0b2f48aa,0 12px 30px #000b;transform:translate(-50%,-50%);pointer-events:none;background:#14283b}
-.detail-lens[hidden]{display:none}
-.detail-illustration.lens-active{touch-action:none;cursor:crosshair}
-@media(max-width:630px){.pan-controls{left:8px;bottom:93px;grid-template-columns:repeat(3,28px);grid-template-rows:repeat(3,28px);gap:2px;padding:4px}.pan-controls button{font-size:16px}.detail-lens{width:112px;height:112px}}
+@media(max-width:630px){.pan-controls{left:8px;bottom:93px;grid-template-columns:repeat(3,28px);grid-template-rows:repeat(3,28px);gap:2px;padding:4px}.pan-controls button{font-size:16px}}
 
 
 /* Detalles 3D de memoria y alimentación: ficha y ampliación */
@@ -232,3 +229,19 @@
 .quiz-review-mode #rearBtn{opacity:.35;pointer-events:none}
 @media(max-width:630px){.quiz-review-banner{top:48px;left:8px;right:8px;transform:none;width:auto;padding:8px 10px}.quiz-review-banner strong{width:100%}.quiz-review-banner button{padding:7px;font-size:10px}}
 
+
+/* Lupa contextual, independiente del lienzo WebGL. */
+.context-lens-dialog{width:min(1120px,96vw);max-width:96vw;max-height:94dvh;padding:14px;border:1px solid #456781;border-radius:14px;background:#0b1727;color:var(--fg);box-shadow:0 20px 70px #000b;overflow:auto}
+.context-lens-dialog::backdrop{background:#020a15e6}
+.context-lens-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.context-lens-header h2{margin:4px 0 0;font-size:clamp(16px,2.4vw,23px)}
+.context-lens-dialog button{background:#19334b;color:#eaf5fe;border:1px solid #436885;border-radius:7px;padding:8px 11px;font-size:12px;line-height:1.2;white-space:nowrap;cursor:pointer}
+.context-lens-dialog button:hover{background:#26516d}
+.context-lens-dialog button[aria-pressed="true"]{border-color:var(--yellow);color:var(--yellow)}
+.context-lens-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.context-lens-zoom{display:flex;align-items:center;gap:8px;margin-left:auto}
+.context-lens-zoom output{min-width:52px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+#contextLensView{width:100%;height:min(67dvh,720px);min-height:180px;display:block;background:#07101b;border:1px solid #273c51;border-radius:9px;touch-action:none;cursor:grab;user-select:none;overflow:hidden}
+#contextLensView.dragging{cursor:grabbing}
+.context-lens-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 14px;padding-top:9px;color:var(--muted);font-size:11px;line-height:1.4}
+@media(max-width:630px){.context-lens-dialog{padding:10px}.context-lens-toolbar{gap:5px}.context-lens-dialog button{padding:7px;font-size:11px}.context-lens-zoom{margin-left:0}#contextLensView{height:55dvh}}

@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "moma-web/lupa-contextual": false
+    }
+  }
+}

@@ -52,7 +52,7 @@ class Mesh{
   this.face([x0,y0,z1],[x0,y1,z1],[x0,y1,z0],[x0,y0,z0],[-1,0,0],color);
   this.face([x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1],[1,0,0],color);
  }
- cylinder(x,y,z,r,h,col,seg=18){const y0=y-h/2,y1=y+h/2;for(let i=0;i<seg;i++){const a=i*2*Math.PI/seg,b=(i+1)*2*Math.PI/seg,c0=Math.cos(a),s0=Math.sin(a),c1=Math.cos(b),s1=Math.sin(b);const p1=[x+r*c0,y0,z+r*s0],p2=[x+r*c1,y0,z+r*s1],p3=[x+r*c1,y1,z+r*s1],p4=[x+r*c0,y1,z+r*s0];this.tri(p1,p2,p3,norm([c0+c1,0,s0+s1]),col);this.tri(p1,p3,p4,norm([c0+c1,0,s0+s1]),col);this.tri([x,y1,z],p4,p3,[0,1,0],col);this.tri([x,y0,z],p2,p1,[0,-1,0],col)}}
+ cylinder(x,y,z,r,h,col,seg=18){const y0=y-h/2,y1=y+h/2;for(let i=0;i<seg;i++){const a=i*2*Math.PI/seg,b=(i+1)*2*Math.PI/seg,c0=Math.cos(a),s0=Math.sin(a),c1=Math.cos(b),s1=Math.sin(b);const p1=[x+r*c0,y0,z+r*s0],p2=[x+r*c1,y0,z+r*s1],p3=[x+r*c1,y1,z+r*s1],p4=[x+r*c0,y1,z+r*s0];this.tri(p1,p3,p2,norm([c0+c1,0,s0+s1]),col);this.tri(p1,p4,p3,norm([c0+c1,0,s0+s1]),col);this.tri([x,y1,z],p3,p4,[0,1,0],col);this.tri([x,y0,z],p1,p2,[0,-1,0],col)}}
  buffer(gl){const a=new Float32Array(this.a),b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return {buffer:b,count:this.count}}
 }
 const mesh=new Mesh();
@@ -78,7 +78,7 @@ function richRAM(u,v,du,dv,col,orientation,latch=true){
     const h=.44;box(u,v,du,dv,h,col);
     box(u,v,du*.97,dv*.42,.032,C.black,BASE_Y+.43);
     for(let i=0;i<38;i++){const t=(i/37-.5)*du*.91;box(u+t,v-.03*dv,du/38*.35,dv*.22,.029,C.gold,BASE_Y+.454)}
-    if(latch){box(u+du*.535,v,du*.035,dv*1.4,.32,col,BASE_Y+.18);box(u-du*.535,v,du*.02,dv*1.2,.27,col,BASE_Y+.18)}
+    if(latch){box(u+du*.5175,v,du*.035,dv*1.4,.32,col,BASE_Y+.18);box(u-du*.510,v,du*.020,dv*1.2,.27,col,BASE_Y+.18)}
     return;
   }
   const p=dimmSocketProfile();
@@ -92,7 +92,7 @@ function richRAM(u,v,du,dv,col,orientation,latch=true){
   box(u,v,du*.96,dv*.953,.32,dark);
   box(u,v,du*.55,dv*.917,.026,C.black,BASE_Y+.321);
   for(const s of [-1,1]){
-    box(u+s*du*.424,v,du*.182,dv*.933,.58,plastic,BASE_Y+.29);
+    box(u+s*du*.424,v,du*.182,dv*.933,.55,plastic,BASE_Y+.32);
     box(u+s*du*.417,v,du*.15,dv*.910,.052,lip,BASE_Y+.854);
     box(u+s*du*.308,v,du*.052,dv*.898,.10,dark,BASE_Y+.735);
     // Nervios de refuerzo del moldeado, discretos y no superpuestos a los contactos.
@@ -134,12 +134,12 @@ function richRAM(u,v,du,dv,col,orientation,latch=true){
   // En GA-780 se conservan las pestañas marfil; en placas modernas, las oscuras.
   if(latch)for(const s of [-1,1]){
     const end=v+s*dv*.502;
-    box(u,end,du*1.27,dv*.041,.54,plastic,BASE_Y+.20);
-    box(u,end+s*dv*.018,du*1.02,dv*.030,.38,clip,BASE_Y+.49);
-    box(u,end+s*dv*.038,du*1.48,dv*.018,.14,clip,BASE_Y+.84);
-    box(u,end+s*dv*.044,du*1.05,dv*.012,.040,light,BASE_Y+.985);
-    box(u,end-s*dv*.026,du*.71,dv*.019,.15,clip,BASE_Y+.66);
-    cyl(u,end-s*dv*.018,Math.min(du*BOARD_W*.20,.112),.11,C.darkSilver,BASE_Y+.37);
+    box(u,end,du*1.27,dv*.041,.50,plastic,BASE_Y);
+    box(u,end+s*dv*.018,du*1.02,dv*.030,.34,clip,BASE_Y+.50);
+    box(u,end+s*dv*.034,du*1.48,dv*.018,.14,clip,BASE_Y+.84);
+    box(u,end+s*dv*.040,du*1.05,dv*.012,.040,light,BASE_Y+.980);
+    box(u,end-s*dv*.006,du*.71,dv*.018,.15,clip,BASE_Y+.65);
+    cyl(u,end-s*dv*.018,Math.min(du*BOARD_W*.20,.112),.055,C.darkSilver,BASE_Y+.50);
   }
 }
 function richPower(u,v,cols,rows,spacingU,spacingV,col){
@@ -155,17 +155,17 @@ function richPower(u,v,cols,rows,spacingU,spacingV,col){
     box(x,z,w*.72,d*.72,.020,inside,BASE_Y+.736);
     box(x-w*.42,z,w*.15,d*.9,.20,rim,BASE_Y+.74);
     box(x+w*.42,z,w*.15,d*.9,.20,rim,BASE_Y+.74);
-    box(x,z-d*.42,w*.85,d*.15,.20,rim,BASE_Y+.74);
-    box(x,z+d*.42,w*.85,d*.15,.20,rim,BASE_Y+.74);
+    box(x,z-d*.42,w*.69,d*.15,.20,rim,BASE_Y+.74);
+    box(x,z+d*.42,w*.69,d*.15,.20,rim,BASE_Y+.74);
     box(x,z,w*.23,d*.28,.018,metal,BASE_Y+.759);
     if((i+j)%3===0)box(x+w*.17,z+d*.12,w*.13,d*.14,.021,C.gold,BASE_Y+.765);
   }
   // Uña de anclaje en el lado largo del conector.
   if(rows>=8){
-    box(u-du*.59,v,du*.14,dv*.61,.37,col,BASE_Y+.49);
+    box(u-du*.59,v,du*.14,dv*.61,.29,col,BASE_Y+.49);
     box(u-du*.64,v,du*.20,dv*.30,.11,rim,BASE_Y+.78);
   }else{
-    box(u,v+dv*.61,du*.53,dv*.17,.36,col,BASE_Y+.49);
+    box(u,v+dv*.64,du*.53,dv*.17,.29,col,BASE_Y+.49);
     box(u,v+dv*.67,du*.30,dv*.13,.11,rim,BASE_Y+.78);
   }
 }
@@ -202,14 +202,14 @@ function ga780Build(){
     box(.600,.531,.334,.148,.57,C.darkSilver);
     for(let i=0;i<17;i++)box(.445+i*.019,.531,.011,.148,.92,i%2?C.silver:C.lightSilver,BASE_Y+.57);
     box(.600,.531,.052,.148,.035,[.82,.83,.84],BASE_Y+1.49);
-    cyl(.421,.595,.27,.15,C.lightSilver,BASE_Y+.08);
-    cyl(.790,.469,.27,.15,C.lightSilver,BASE_Y+.08);
+    cyl(.421,.595,.22,.23,C.lightSilver);
+    cyl(.790,.469,.27,.23,C.lightSilver);
   });
   P('south',()=>{
     box(.654,.773,.192,.113,.34,C.darkSilver);
     for(let i=0;i<12;i++)box(.564+i*.0163,.773,.0105,.113,.56,i%2?C.silver:C.lightSilver,BASE_Y+.34);
-    cyl(.546,.817,.27,.15,C.lightSilver,BASE_Y+.08);
-    cyl(.770,.725,.27,.15,C.lightSilver,BASE_Y+.08);
+    cyl(.546,.817,.22,.23,C.lightSilver);
+    cyl(.770,.725,.27,.23,C.lightSilver);
   });
   P('dimm-1',()=>slot(.850,.267,.035,.470,C.blue,'z'));
   P('dimm-2',()=>slot(.911,.267,.035,.470,C.blue,'z'));
@@ -229,8 +229,8 @@ function ga780Build(){
     mesh.cylinder(toX(.826),BASE_Y+.085,toZ(.803),1.24,.17,C.black2,48);
     mesh.cylinder(toX(.826),BASE_Y+.285,toZ(.803),1.00,.23,[.77,.81,.82],48);
     mesh.cylinder(toX(.826),BASE_Y+.407,toZ(.803),.94,.014,[.82,.84,.83],48);
-    box(.891,.803,.013,.019,.17,C.darkSilver,BASE_Y+.13);
-    box(.879,.803,.017,.007,.055,C.lightSilver,BASE_Y+.34);
+    box(.898,.803,.013,.019,.17,C.darkSilver,BASE_Y+.13);
+    box(.879,.803,.017,.007,.055,C.lightSilver,BASE_Y+.414);
     box(.826,.803,.021,.004,.004,C.darkSilver,BASE_Y+.416);
     box(.826,.803,.0064,.013,.004,C.darkSilver,BASE_Y+.421);
   });
@@ -260,9 +260,9 @@ function ga780Build(){
   for(const [i,[u,v,n]] of [[.194,.476,4],[.789,.025,3],[.976,.981,3],[.969,.584,3]].entries())
     P('fan-'+i,()=>header(u,v,n,1,.011,.015,C.white));
   P('audio',()=>header(.038,.546,5,2,.010,.007,C.black2));
-  P('clr-cmos',()=>{for(const u of [.447,.464]){box(u,.863,.006,.006,.22,C.gold);box(u,.863,.013,.009,.06,C.black2)}});
+  P('clr-cmos',()=>{for(const u of [.447,.464]){box(u,.863,.006,.006,.16,C.gold,BASE_Y+.06);box(u,.863,.013,.009,.06,C.black2)}});
   for(const [i,[u,v]] of [[.121,.018],[.896,.574],[.025,.573],[.893,.950],[.054,.973]].entries())
-    P('mount-'+i,()=>{cyl(u,v,.28,.04,C.silver,BASE_Y+.03);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)});
+    P('mount-'+i,()=>{cyl(u,v,.28,.07,C.silver);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)});
  }finally{mesh.box=originalBox;mesh.cylinder=originalCylinder}
  const eps=.025,intersects=(a,b)=>{
    if(Math.min(a.x+a.w/2,b.x+b.w/2)-Math.max(a.x-a.w/2,b.x-b.w/2)<=eps||
@@ -304,8 +304,68 @@ function ga780Build(){
 // En WebGL se usa una superficie de PCB sin esas piezas fotografiadas: la
 // geometría 3D es su única representación. La foto sigue disponible en fichas
 // y modo de compatibilidad; no se altera ni se presenta como CAD de rev. 3.1.
+// Huellas fotográficas medidas por perfil. Las coordenadas se expresan en
+// píxeles de la imagen de referencia indicada, después se normalizan al
+// tamaño natural real. No son cajas de selección ni sustituyen el modelo 3D.
+// Se preservan las serigrafías y los componentes aún sólo fotográficos.
+// En AORUS, los disipadores cepillados siguen siendo intencionalmente
+// fotográficos, con relieve de borde: no se borra su diseño.
+function cleanModernBoardTexture(img,board){
+ const profiles={
+  b760:{size:[1262,1572],color:[30,30,31],
+   rects:[[518,824,300,737],[919,1113,112,868],[1187,1249,218,497],[306,396,24,90],
+    [417,786,22,234],[219,413,90,802],[239,830,794,924],[239,803,920,991],
+    [235,785,1331,1405],[235,785,1431,1503],[871,1100,879,1326],[1180,1262,1159,1335],
+    [738,807,1080,1203],[738,807,1206,1328],[628,790,1509,1551],[1065,1201,1508,1551]],
+   circles:[[1128,1422,66,65],[505,266,20,20],[542,266,20,20],[581,266,20,20],[619,266,20,20],[657,266,20,20],[696,266,20,20],
+    [435,348,18,19],[435,384,18,19],[435,421,18,19],[435,462,18,19],[435,500,18,19],[435,540,18,19]]},
+  msi:{size:[976,1220],color:[29,30,31],
+   rects:[[398,637,162,232],[399,642,271,478],[373,645,508,579],[713,861,65,652],[915,973,288,512],[178,255,15,66],
+    [197,306,95,504],[286,660,0,108],[109,669,596,696],[173,591,700,765],
+    [170,280,865,920],[170,586,948,1000],[166,277,1113,1164],[884,953,815,1057],
+    [583,631,1005,1110],[843,910,1177,1220],[921,963,534,606]],
+   polys:[[[492,779],[633,772],[731,721],[852,720],[880,779],[882,1016],[802,1045],[624,943]]],
+   circles:[[354,878,52,52],[324,207,16,16],[324,232,16,16],[324,260,16,16],[324,286,16,16],[324,314,16,16],[324,344,16,16],[191,788,20,20],[225,788,19,19]]},
+  b850:{size:[800,800],color:[30,31,32],
+   rects:[[336,539,126,180],[340,561,171,414],[335,539,410,450],[597,713,65,527],[743,795,210,397],[151,213,34,72],
+    [267,479,21,111],[158,267,94,435],[164,503,522,567],[135,504,568,640],[166,501,726,763],
+    [530,708,565,743],[754,800,634,746],[470,501,639,713],[622,741,763,798]],
+   circles:[[186,645,38,33],[273,157,12,12],[273,204,12,12],[273,239,12,12],[273,273,12,12],[273,306,12,12],[273,340,12,12],[273,377,12,12],[273,410,12,12]]},
+  asus:{size:[800,800],color:[29,29,30],
+   rects:[[329,538,126,181],[342,533,217,389],[328,539,415,472],[590,716,62,547],[737,778,242,418],[148,213,6,49],
+    [129,258,84,352],[156,490,574,628],[153,250,648,687],[153,250,710,751],
+    [482,518,488,570],[480,518,649,730],[521,638,590,714],[564,784,762,800],
+    [735,771,443,523],[383,485,767,795],[488,541,766,797]],
+   circles:[[179,424,39,39],[290,121,13,13],[290,150,13,13],[290,182,13,13],[290,213,13,13],[290,244,13,13],[290,274,13,13],[290,305,13,13]]},
+  aorus:{size:[900,900],color:[27,29,30],
+   rects:[[376,611,175,241],[390,606,280,461],[369,614,489,550],[671,802,103,628],[843,888,301,497],
+    [215,286,35,74],[185,560,660,705],[183,552,807,845],[183,283,737,775],[852,900,666,890],
+    [687,817,851,895]],
+   circles:[[624,695,44,44],[339,152,14,14],[339,188,14,14],[339,227,14,14],[339,265,14,14],[339,303,14,14],[339,340,14,14]]}
+ };
+ const p=profiles[board];if(!p)throw Error('Textura sin perfil: '+board);
+ const canvas=document.createElement('canvas');
+ canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+ const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ ctx.drawImage(img,0,0,W,H);
+ const sx=W/p.size[0],sy=H/p.size[1];
+ // Relleno de PCB aproximado: no inventa pistas ocultas por componentes.
+ // Las máscaras se limitan a las huellas verificadas de cada fotografía.
+ ctx.fillStyle='rgb('+p.color.join(',')+')';
+ for(const [x0,x1,y0,y1] of p.rects)ctx.fillRect(x0*sx,y0*sy,(x1-x0)*sx,(y1-y0)*sy);
+ for(const points of p.polys||[]){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x*sx,y*sy):ctx.moveTo(x*sx,y*sy));ctx.closePath();ctx.fill();
+ }
+ for(const [x,y,rx,ry] of p.circles){
+  ctx.beginPath();ctx.ellipse(x*sx,y*sy,rx*sx,ry*sy,0,0,Math.PI*2);ctx.fill();
+ }
+ canvas.dataset.sceneBoard=board;
+ canvas.dataset.maskCount=String(p.rects.length+p.circles.length+(p.polys||[]).length);
+ return canvas;
+}
+
 function sceneTextureForBoard(img,board=activeBoard){
- if(board!=='ga780')return img;
+ if(board!=='ga780')return cleanModernBoardTexture(img,board);
  const canvas=document.createElement('canvas');
  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
@@ -334,6 +394,8 @@ function sceneTextureForBoard(img,board=activeBoard){
  for(const [x,z] of photoCaps){ctx.beginPath();ctx.ellipse(x*W,z*H,.026*W,.016*H,0,0,Math.PI*2);ctx.fill()}
  for(const [x,z] of [[.114,.024],[.896,.574],[.025,.573],[.893,.950],[.054,.973]]){ctx.beginPath();ctx.ellipse(x*W,z*H,.036*W,.023*H,0,0,Math.PI*2);ctx.fill()}
  canvas.dataset.ga780Clean='true';
+ canvas.dataset.sceneBoard='ga780';
+ canvas.dataset.maskCount=String(regions.length+photoCaps.length+5);
  return canvas;
 }
 
@@ -348,7 +410,7 @@ function buildGeometry(){
 }
 // Modelo de cámara: órbita, paneo al elemento, zoom y vistas predeterminadas
 const camera={az:0.52,el:1.04,dist:FIT_DIST,tarAz:.52,tarEl:1.04,tarDist:FIT_DIST,target:[0,0,0],tarTarget:[0,0,0]};
-const glState={gl:null,canvas:null,program:null,drawBuffer:null,boardBuffer:null,texture:null,textureReady:false,labelsTexture:null,labelsBuf:null,selection:null,canvasW:1,canvasH:1};
+const glState={gl:null,canvas:null,program:null,drawBuffer:null,boardBuffer:null,texture:null,textureReady:false,textureBoard:null,labelsTexture:null,labelsBuf:null,selection:null,canvasW:1,canvasH:1};
 let selected=null,hovered=null,showLabels=true,activeFilter='Todas',searchText='',pointerDown=null;
 function mPerspective(fovy,aspect,near,far){let f=1/Math.tan(fovy/2);return new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,(2*far*near)/(near-far),0])}
 function cameraBasis(){let eye=[camera.target[0]+camera.dist*Math.sin(camera.az)*Math.cos(camera.el),camera.target[1]+camera.dist*Math.sin(camera.el),camera.target[2]+camera.dist*Math.cos(camera.az)*Math.cos(camera.el)];let forward=norm(camera.target.map((t,i)=>t-eye[i]));let right=norm(cross(forward,[0,1,0]));let up=cross(right,forward);return{eye,forward,right,up}}
@@ -363,14 +425,14 @@ const prog=makeProgram(gl,vs,fs);glState.program=prog;glState.loc={aP:gl.getAttr
  b.tri([x,y,z],[X,y,Z],[X,y,z],[0,1,0],[1,1,1],[[0,1],[1,0],[1,1]]);
  glState.boardBuffer=b.buffer(gl);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
  const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([27,62,102,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);glState.texture=tex;
- const initialTexture=BOARD_TEXTURE_DATA;const img=new Image();img.onload=()=>{if(activeBoard!=='ga780'||BOARD_TEXTURE_DATA!==initialTexture){$('loading').hidden=true;return;}gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sceneTextureForBoard(img,'ga780'));glState.textureReady=true;glState.img=img;$('loading').hidden=true;};img.onerror=()=>{$('loading').hidden=true;};img.src=BOARD_TEXTURE_DATA;
+ const initialTexture=BOARD_TEXTURE_DATA;const img=new Image();img.onload=()=>{if(activeBoard!=='ga780'||BOARD_TEXTURE_DATA!==initialTexture){$('loading').hidden=true;return;}gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sceneTextureForBoard(img,'ga780'));glState.textureReady=true;glState.textureBoard='ga780';glState.img=img;$('loading').hidden=true;};img.onerror=()=>{$('loading').hidden=true;};img.src=BOARD_TEXTURE_DATA;
  // Efecto de selección como contorno 3D basado en líneas
  glState.outlineProg=makeProgram(gl,`attribute vec3 aP;uniform mat4 uV;uniform mat4 uP;void main(){gl_Position=uP*uV*vec4(aP,1.);}`,`precision mediump float;uniform vec4 uColor;void main(){gl_FragColor=uColor;}`);glState.outlineLoc={aP:gl.getAttribLocation(glState.outlineProg,'aP'),uV:gl.getUniformLocation(glState.outlineProg,'uV'),uP:gl.getUniformLocation(glState.outlineProg,'uP'),uColor:gl.getUniformLocation(glState.outlineProg,'uColor')};glState.outlineBuffer=gl.createBuffer();
  requestAnimationFrame(frame);return true}
 function useBuffer(buf){const gl=glState.gl,l=glState.loc;gl.bindBuffer(gl.ARRAY_BUFFER,buf.buffer);let stride=44;for(const [loc,size,offset] of [[l.aP,3,0],[l.aN,3,12],[l.aC,3,24],[l.aUV,2,36]]){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,stride,offset)}}
 function resize(){const gl=glState.gl;if(!gl&&!glState.fallbackCtx)return;let r=glState.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.floor(r.width*dpr)),h=Math.max(1,Math.floor(r.height*dpr));if(glState.canvas.width!==w||glState.canvas.height!==h){glState.canvas.width=w;glState.canvas.height=h;if(gl)gl.viewport(0,0,w,h)}glState.canvasW=r.width;glState.canvasH=r.height}
 let last=0;
-function frame(t){if(!glState.gl&&!glState.fallbackCtx)return;const dt=clamp((t-last)/16.667,0,3);last=t;let alpha=1-Math.pow(.82,dt);camera.az=lerp(camera.az,camera.tarAz,alpha);camera.el=lerp(camera.el,camera.tarEl,alpha);camera.dist=lerp(camera.dist,camera.tarDist,alpha);for(let i=0;i<3;i++)camera.target[i]=lerp(camera.target[i],camera.tarTarget[i],alpha);resize();draw();renderTags();renderSataPortLabels3D();let zl=Math.round(FIT_DIST/camera.dist*100)+' %';if($('zoomLabel').textContent!==zl)$('zoomLabel').textContent=zl;requestAnimationFrame(frame)}
+function frame(t){if(!glState.gl&&!glState.fallbackCtx)return;const dt=clamp((t-last)/16.667,0,3);last=t;if(document.getElementById('contextLensDialog')?.open){requestAnimationFrame(frame);return}let alpha=1-Math.pow(.82,dt);camera.az=lerp(camera.az,camera.tarAz,alpha);camera.el=lerp(camera.el,camera.tarEl,alpha);camera.dist=lerp(camera.dist,camera.tarDist,alpha);for(let i=0;i<3;i++)camera.target[i]=lerp(camera.target[i],camera.tarTarget[i],alpha);resize();draw();renderTags();renderSataPortLabels3D();let zl=Math.round(FIT_DIST/camera.dist*100)+' %';if($('zoomLabel').textContent!==zl)$('zoomLabel').textContent=zl;requestAnimationFrame(frame)}
 function draw(){if(glState.fallbackCtx){drawFallback();return}const gl=glState.gl,l=glState.loc,basis=cameraBasis(),view=viewMatrix(basis),proj=mPerspective(.74,glState.canvasW/glState.canvasH,.1,160);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(glState.program);gl.uniformMatrix4fv(l.uV,false,view);gl.uniformMatrix4fv(l.uP,false,proj);gl.uniform3fv(l.uEye,new Float32Array(basis.eye));gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,glState.texture);gl.uniform1i(l.uTex,0);
  gl.uniform1f(l.uUseTexture,0);useBuffer(glState.drawBuffer);gl.drawArrays(gl.TRIANGLES,0,glState.drawBuffer.count);
  gl.uniform1f(l.uUseTexture,1);useBuffer(glState.boardBuffer);gl.drawArrays(gl.TRIANGLES,0,glState.boardBuffer.count);
@@ -410,10 +472,10 @@ function drawFallback(){const ctx=glState.fallbackCtx,canvas=glState.canvas,r=ca
   const upper=[[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]].map(([u,v])=>project([toX(u),y,toZ(v)]));
   for(const k of [1,2])fallbackPolygon(ctx,[bottom[k],bottom[(k+1)%4],upper[(k+1)%4],upper[k]],'#07111d33','#b9d7e12c');
  }
- if(selected||hovered){const comp=selected||hovered,b=comp.b,y=comp.a[2]+.18,pts=[[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]].map(([u,v])=>project([toX(u),y,toZ(v)]));fallbackPolygon(ctx,pts,'#d9b04d20',selected?'#ffd27a':'#77d9ff')}
+ if(selected||hovered){const comp=selected||hovered,b=comp.b,y=comp.a[2]+.18,pts=comp.quizOutline?comp.quizOutline.map(project):[[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]].map(([u,v])=>project([toX(u),y,toZ(v)]));fallbackPolygon(ctx,pts,'#d9b04d20',selected?'#ffd27a':'#77d9ff')}
 }
 
-function outline(comp,color,view,proj){const gl=glState.gl,l=glState.outlineLoc,b=comp.b;let x1=toX(b[0])-.12,x2=toX(b[1])+.12,z1=toZ(b[2])-.12,z2=toZ(b[3])+.12,y=Math.max(BASE_Y+.55,(comp.a?.[2]||.5)+.14);let pts=[x1,y,z1,x2,y,z1,x2,y,z1,x2,y,z2,x2,y,z2,x1,y,z2,x1,y,z2,x1,y,z1];gl.useProgram(glState.outlineProg);gl.uniformMatrix4fv(l.uV,false,view);gl.uniformMatrix4fv(l.uP,false,proj);gl.uniform4fv(l.uColor,new Float32Array(color));gl.bindBuffer(gl.ARRAY_BUFFER,glState.outlineBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l.aP);gl.vertexAttribPointer(l.aP,3,gl.FLOAT,false,0,0);gl.lineWidth(2);gl.drawArrays(gl.LINES,0,8);gl.useProgram(glState.program)}
+function outline(comp,color,view,proj){const gl=glState.gl,l=glState.outlineLoc,b=comp.b;let x1=toX(b[0])-.12,x2=toX(b[1])+.12,z1=toZ(b[2])-.12,z2=toZ(b[3])+.12,y=Math.max(BASE_Y+.55,(comp.a?.[2]||.5)+.14);let pts=[x1,y,z1,x2,y,z1,x2,y,z1,x2,y,z2,x2,y,z2,x1,y,z2,x1,y,z2,x1,y,z1];if(comp.quizOutline){pts=comp.quizOutline.flatMap((p,i)=>[...p,...comp.quizOutline[(i+1)%4]])}gl.useProgram(glState.outlineProg);gl.uniformMatrix4fv(l.uV,false,view);gl.uniformMatrix4fv(l.uP,false,proj);gl.uniform4fv(l.uColor,new Float32Array(color));gl.bindBuffer(gl.ARRAY_BUFFER,glState.outlineBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(l.aP);gl.vertexAttribPointer(l.aP,3,gl.FLOAT,false,0,0);gl.lineWidth(2);gl.drawArrays(gl.LINES,0,8);gl.useProgram(glState.program)}
 function project(p){let c=cameraBasis(),v=p.map((x,i)=>x-c.eye[i]),depth=dot(v,c.forward);if(depth<.1)return null;let f=Math.tan(.74/2),nx=dot(v,c.right)/(depth*f*(glState.canvasW/glState.canvasH)),ny=dot(v,c.up)/(depth*f);return{x:(nx+1)*glState.canvasW/2,y:(1-ny)*glState.canvasH/2,depth}}
 const tagMap=new Map();function createTags(){const tags=$('tags');tags.innerHTML='';tagMap.clear();for(let comp of COMPONENTS){if(!comp.key)continue;let t=document.createElement('button');t.className='tag';t.type='button';t.textContent=comp.name;t.title='Inspeccionar '+comp.name;t.addEventListener('click',()=>choose(comp.id));tags.appendChild(t);tagMap.set(comp.id,t)}}
 function renderTags(){for(let [id,t]of tagMap){let comp=COMPONENTS.find(c=>c.id===id),p=project([toX(comp.a[0]),comp.a[2]+.28,toZ(comp.a[1])]);let visible=showLabels&&p&&p.x>45&&p.x<glState.canvasW-45&&p.y>95&&p.y<glState.canvasH-82&&camera.dist>17;t.hidden=!visible;if(visible){t.style.left=p.x+'px';t.style.top=(p.y-12)+'px';t.classList.toggle('active',selected?.id===id)}}}

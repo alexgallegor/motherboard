@@ -38,7 +38,7 @@
   };
   // Etiquetas singulares incluso cuando el catálogo representa varios zócalos de un mismo tipo.
   const QUIZ_LABELS={
-    ga780:{ram:'un zócalo DDR3',pcie1:'una ranura PCI Express x1',pci:'una ranura PCI',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usbhead:'una cabecera USB interna',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 4 pines',fan:'un conector de ventilador',bios:'un chip DualBIOS'},
+    ga780:{north:'AMD 760G (PUENTE NORTE)',south:'AMD SB710 (PUENTE SUR)',ram:'un zócalo DDR3',pcie1:'una ranura PCI Express x1',pci:'una ranura PCI',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usbhead:'una cabecera USB interna',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 4 pines',fan:'un conector de ventilador',bios:'un chip DualBIOS'},
     b760:{ram:'un zócalo DDR4',pcie1:'una ranura PCI Express x1',m2cpu:'la ranura M.2 M2A_CPU',m2south:'una ranura M.2 del chipset',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usbhead:'una cabecera USB interna',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 8 pines',fan:'un conector de ventilador CPU',sysfan:'un conector de ventilador de caja',vrm:'la etapa VRM de alimentación CPU'},
     msi:{ram:'un zócalo DDR4',pcie1:'una ranura PCI Express x1',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usb2front:'una cabecera USB 2.0 frontal',atx:'el conector ATX_PWR1 de 24 pines',atx12:'el conector CPU_PWR1 de 8 pines',cpufan:'un conector para ventilador CPU',sysfan:'un conector para ventilador de caja',fpanel:'un conector del panel frontal',vrm:'la etapa VRM de alimentación CPU'},
     b850:{ram:'un zócalo DDR5',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usb2front:'una cabecera USB 2.0 frontal',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 8 pines',cpufan:'un conector para ventilador CPU',sysfan:'un conector de ventilador de caja',vrm:'la etapa VRM de alimentación CPU'},
@@ -79,20 +79,49 @@
     return m;
   }
   function screenPolygon(c){
+    if(c.quizOutline)return c.quizOutline.map(project);
     const b=c.b,y=Math.max(BASE_Y+.18,c.a[2]*.70);
     return [[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]]
       .map(([u,v])=>project([toX(u),y,toZ(v)]));
   }
-  function nearestByScreen(e){
+  // Footprints follow the GA-780 model coordinates, not the reference photo.
+  function quizPieces(c){
+    const footprints={
+      ram:[[.850,.267,.035,.470],[.911,.267,.035,.470]],
+      pci:[.899,.962].map(v=>[.432,v,.478,.026]),
+      pcie1:[.567,.704,.769,.837].map(v=>[.282,v,.145,.022]),
+      sata:[.750,.860].flatMap(u=>[.865,.895,.924].map(v=>[u,v,.089,.023])),
+      usbhead:[.482,.651].map(u=>[u,.987,.0741,.0216]),
+      fan:[[.194,.476,4],[.789,.025,3],[.976,.981,3],[.969,.584,3]]
+        .map(([u,v,n])=>[u,v,(n+.7)*.011,.0255]),
+      bios:[[.403,.785,.033,.026],[.406,.829,.033,.026]]
+    };
+    if(c.id==='usbrear'){
+      const x=toX(-.002)-.80;
+      return [.037,.328,.405].flatMap(v=>[.40,.80].map(h=>{
+        const y=BASE_Y+h,z0=toZ(v-.0275),z1=toZ(v+.0275);
+        return {...c,b:[-.085,.001,v-.0275,v+.0275],a:[-.043,v,y],
+          quizOutline:[[x,y-.135,z0],[x,y+.135,z0],[x,y+.135,z1],[x,y-.135,z1]]};
+      })).map((piece,index)=>({...piece,quizPiece:index}));
+    }
+    return footprints[c.id]?.map(([u,v,w,d],index)=>({
+      ...c,b:[u-w/2,u+w/2,v-d/2,v+d/2],a:[u,v,c.a[2]],quizPiece:index
+    }))||[c];
+  }
+  function nearestByScreen(e,individual=false){
     const r=glState.canvas.getBoundingClientRect();
     const x=e.clientX-r.left, y=e.clientY-r.top;
     const board=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>project([toX(u),BASE_Y,toZ(v)]));
     if(polygonDist(x,y,board)>38)return [];
     const ranked=[];
-    for(const c of COMPONENTS){
+    const components=individual?COMPONENTS.flatMap(quizPieces):COMPONENTS;
+    for(const c of components){
       const poly=screenPolygon(c);
       if(poly.some(p=>!p))continue;
-      const outside=polygonDist(x,y,poly),center=project([toX(c.a[0]),Math.max(BASE_Y+.18,c.a[2]*.70),toZ(c.a[1])]);
+      const outside=polygonDist(x,y,poly);
+      const center=c.quizOutline
+        ?{x:poly.reduce((sum,p)=>sum+p.x,0)/4,y:poly.reduce((sum,p)=>sum+p.y,0)/4}
+        :project([toX(c.a[0]),Math.max(BASE_Y+.18,c.a[2]*.70),toZ(c.a[1])]);
       if(!center)continue;
       const centerDist=Math.hypot(x-center.x,y-center.y);
       const area=Math.abs(poly.reduce((s,p,i)=>{const q=poly[(i+1)%poly.length];return s+p.x*q.y-q.x*p.y},0))/2;
@@ -102,75 +131,229 @@
     ranked.sort((a,b)=>a.score-b.score);
     if(!ranked.length || ranked[0].score>102)return [];
     const best=ranked[0].score;
-    let close=ranked.filter(d=>d.score <= best+32 && d.outside <= ranked[0].outside+23).slice(0,4);
+    const seen=new Set();
+    let close=ranked.filter(d=>{
+      if(d.score>best+32 || d.outside>ranked[0].outside+23 || seen.has(d.comp.id))return false;
+      seen.add(d.comp.id);return true;
+    }).slice(0,4);
     if(!close.length)close=[ranked[0]];
     return close.map(d=>d.comp);
   }
   // La exploración general también se beneficia de una elección más precisa.
   pick = function(e){return nearestByScreen(e)[0] || null};
 
-  // Fotografía completa del componente, contenida en la ficha (sin recorte tipo cover).
-  let detailImage=null;
-  let lensEnabled=false;
-  const detailArt=byId('detailArt'),lens=byId('detailLens'),lensButton=byId('lensToggle');
-  function updateLens(clientX,clientY){
-    if(!detailImage||!lensEnabled)return;
-    const rect=detailArt.getBoundingClientRect(),width=rect.width,height=rect.height;
-    const scale=Math.min(width/detailImage.width,height/detailImage.height);
-    const imageW=detailImage.width*scale,imageH=detailImage.height*scale;
-    const imageLeft=(width-imageW)/2,imageTop=(height-imageH)/2;
-    const px=clamp(clientX-rect.left,0,width),py=clamp(clientY-rect.top,0,height);
-    const sx=clamp((px-imageLeft)/scale,0,detailImage.width);
-    const sy=clamp((py-imageTop)/scale,0,detailImage.height);
-    const sample=Math.min(detailImage.width,detailImage.height,144/scale/3);
-    const cx=clamp(sx,sample/2,detailImage.width-sample/2);
-    const cy=clamp(sy,sample/2,detailImage.height-sample/2);
-    const ctx=lens.getContext('2d');
-    ctx.clearRect(0,0,lens.width,lens.height);
-    ctx.imageSmoothingEnabled=true;
-    ctx.imageSmoothingQuality='high';
-    ctx.drawImage(detailImage,cx-sample/2,cy-sample/2,sample,sample,0,0,lens.width,lens.height);
-    const radius=Math.min(72,width/2,height/2);
-    lens.style.left=clamp(px,radius,width-radius)+'px';
-    lens.style.top=clamp(py,radius,height-radius)+'px';
-    lens.hidden=false;
+
+  // Visor contextual: usa la fotografía ORIGINAL del perfil, nunca la textura
+  // limpia de WebGL ni un recorte. No altera cámara, geometría o selección.
+  const detailArt=byId('detailArt'),lensButton=byId('lensToggle');
+  const dialog=byId('contextLensDialog'),view=byId('contextLensView');
+  const imageNode=byId('contextLensPhoto'),shade=byId('contextLensShade');
+  const holes=byId('contextLensHoles'),outlines=byId('contextLensOutlines');
+  const highlightButton=byId('contextLensHighlight'),zoomLabel=byId('contextLensZoomLabel');
+  const NS='http://www.w3.org/2000/svg';
+  let photo=null,photoSource='',photoRequest=0,detailComponent=null;
+  let lensState=null,drag=null,highlight=true,lensRAF=0,lensAspect=1;
+  const photos=new Map();
+  function photoShapes(c,board){
+    const b=c.b.map(x=>clamp(x,0,1));
+    const [x0,x1,y0,y1]=b,w=x1-x0,h=y1-y0;
+    const rect=(x,y,width,height)=>({type:'rect',x,y,w:width,h:height});
+    const split=(count,axis,gap=.20)=>Array.from({length:count},(_,i)=>{
+      const step=(axis==='x'?w:h)/count,inset=step*gap/2;
+      return axis==='x'?rect(x0+i*step+inset,y0,step-2*inset,h):rect(x0,y0+i*step+inset,w,step-2*inset);
+    });
+    if(c.id==='battery')return [{type:'ellipse',x:x0,y:y0,w,h}];
+    if(c.id==='ram')return split(board==='ga780'?2:4,'x',.23);
+    if(c.id==='sata'){
+      if(board==='ga780'){
+        return Array.from({length:6},(_,i)=>rect(x0+(i%2)*w/2+w*.035,y0+Math.floor(i/2)*h/3+h*.025,w*.43,h*.28));
+      }
+      if(board==='asus')return split(4,'x',.18);
+      // En los conectores acodados superpuestos verticalmente solo se
+      // delimita la huella visible desde arriba, no se inventan bocas ocultas.
+      return split(board==='msi'?3:2,'y',.14);
+    }
+    if(c.id==='pci'&&board==='ga780')return split(2,'y',.49);
+    if(c.id==='pcie1'&&board==='ga780')return [.543,.704,.770,.827].map(y=>rect(.208,y-.012,.15,.024));
+    if(c.id==='pcie1'&&board==='msi')return [.712,.925].map(y=>rect(x0,y-.014,w,.028));
+    if(c.id==='pcie1'&&board==='b760')return split(2,'y',.55);
+    if(c.id==='usbhead'&&board==='ga780')return [rect(.39,.966,.095,.034),rect(.57,.966,.095,.034)];
+    if(c.id==='usb2front')return split(2,'x',.24);
+    return [rect(x0,y0,w,h)];
   }
-  function showLens(enabled){
-    lensEnabled=enabled&&!!detailImage;
-    lensButton.setAttribute('aria-pressed',String(lensEnabled));
-    lensButton.classList.toggle('active',lensEnabled);
-    lens.hidden=!lensEnabled;
-    detailArt.classList.toggle('lens-active',lensEnabled);
-    if(lensEnabled){const r=detailArt.getBoundingClientRect();updateLens(r.left+r.width/2,r.top+r.height/2)}
+  function svgShape(s,W,H,attrs){
+    const node=document.createElementNS(NS,s.type);
+    const dimensions=s.type==='ellipse'?
+      {cx:(s.x+s.w/2)*W,cy:(s.y+s.h/2)*H,rx:s.w*W/2,ry:s.h*H/2}:
+      {x:s.x*W,y:s.y*H,width:s.w*W,height:s.h*H,rx:Math.min(5,s.w*W/8,s.h*H/8)};
+    for(const [k,v] of Object.entries({...dimensions,...attrs}))node.setAttribute(k,v);
+    return node;
   }
-  lensButton.addEventListener('click',e=>{e.stopPropagation();showLens(!lensEnabled)});
-  detailArt.addEventListener('pointermove',e=>updateLens(e.clientX,e.clientY));
-  detailArt.addEventListener('pointerdown',e=>{if(lensEnabled&&e.target!==lensButton){detailArt.setPointerCapture(e.pointerId);updateLens(e.clientX,e.clientY)}});
-  cropComponent = function(c){
-    if(!glState.img)return;
-    const im=glState.img,b=c.b;
-    let padX=Math.max(.018,(b[1]-b[0])*.12),padY=Math.max(.018,(b[3]-b[2])*.12);
-    let x0=clamp(b[0]-padX,0,1),x1=clamp(b[1]+padX,0,1),y0=clamp(b[2]-padY,0,1),y1=clamp(b[3]+padY,0,1);
-    let sw=Math.max(1,(x1-x0)*im.naturalWidth),sh=Math.max(1,(y1-y0)*im.naturalHeight);
-    const canvas=document.createElement('canvas');canvas.width=800;canvas.height=420;
-    const ctx=canvas.getContext('2d');const margin=26;
-    const scale=Math.min((canvas.width-margin*2)/sw,(canvas.height-margin*2)/sh);
-    const width=sw*scale,height=sh*scale;
-    ctx.fillStyle='#14283b';ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(im,x0*im.naturalWidth,y0*im.naturalHeight,sw,sh,(canvas.width-width)/2,(canvas.height-height)/2,width,height);
-    detailImage=canvas;
-    lensButton.disabled=false;
-    const div=byId('detailArt');
-    div.style.backgroundImage=`linear-gradient(to bottom,transparent 75%,#091c2a8a),url("${canvas.toDataURL('image/jpeg',.93)}")`;
-    div.style.backgroundSize='100% 100%, contain';
-    div.style.backgroundRepeat='no-repeat';
-    div.style.backgroundPosition='center';
-    div.querySelector('svg').style.display='none';
-    div.querySelector('.art-badge').textContent='ELEMENTO COMPLETO · FOTO REAL';
-    if(lensEnabled){const r=detailArt.getBoundingClientRect();updateLens(r.left+r.width/2,r.top+r.height/2)}
+  function loadPhoto(source){
+    if(photos.has(source))return photos.get(source);
+    const promise=new Promise((resolve,reject)=>{
+      const im=new Image();
+      im.onload=()=>resolve(im);im.onerror=()=>reject(Error('No se puede cargar la fotografía de la placa'));
+      im.src=source;
+    });
+    photos.set(source,promise);
+    promise.catch(()=>photos.delete(source));
+    return promise;
+  }
+  function closeContextLens(){if(dialog.open)dialog.close()}
+  function paintPreview(im){
+    detailArt.style.backgroundImage='url("'+im.src+'")';
+    detailArt.style.backgroundSize='contain';
+    detailArt.style.backgroundRepeat='no-repeat';
+    detailArt.style.backgroundPosition='center';
+    detailArt.querySelector('svg').style.display='none';
+    detailArt.querySelector('.art-badge').textContent='PLACA COMPLETA · FOTO REAL';
+  }
+  cropComponent=function(c){
+    const req=++photoRequest,source=BOARD_TEXTURE_DATA,board=activeBoard;
+    detailComponent=c;photo=null;photoSource='';
+    lensButton.disabled=true;
+    detailArt.style.backgroundImage='';
+    detailArt.querySelector('svg').style.display='';
+    detailArt.querySelector('.art-badge').textContent='CARGANDO FOTO';
+    closeContextLens();
+    loadPhoto(source).then(im=>{
+      if(req!==photoRequest||source!==BOARD_TEXTURE_DATA||board!==activeBoard||selected!==c)return;
+      photo=im;photoSource=source;paintPreview(im);
+      lensButton.disabled=document.body.classList.contains('quiz-mode');
+    }).catch(()=>{
+      if(req===photoRequest)detailArt.querySelector('.art-badge').textContent='FOTO NO DISPONIBLE';
+    });
   };
-  const originalResetArt = resetArt;
-  resetArt = function(){detailImage=null;showLens(false);lensButton.disabled=true;originalResetArt();byId('detailArt').style.backgroundRepeat='';byId('detailArt').querySelector('.art-badge').textContent='MODELO INTERACTIVO'};
+  const originalResetArt=resetArt;
+  resetArt=function(){
+    ++photoRequest;photo=null;photoSource='';detailComponent=null;
+    closeContextLens();lensButton.disabled=true;originalResetArt();
+    detailArt.style.backgroundRepeat='';detailArt.querySelector('.art-badge').textContent='MODELO INTERACTIVO';
+  };
+  function aspect(){
+    return lensAspect;
+  }
+  function baseSpan(){
+    const {W,H}=lensState,a=aspect();
+    return Math.max(W/a,H)*1.10;
+  }
+  function focused(){
+    const s=lensState,a=aspect(),pad=Math.min(s.W,s.H)*.045;
+    // Todo el PCB cabe incluso con el componente exactamente en el centro.
+    s.cx=s.fx;s.cy=s.fy;
+    s.span=2*Math.max((Math.max(s.cx,s.W-s.cx)+pad)/a,Math.max(s.cy,s.H-s.cy)+pad);
+    s.mode='focus';drawLens();
+  }
+  function whole(){
+    const s=lensState;
+    s.cx=s.W/2;s.cy=s.H/2;s.span=baseSpan();s.mode='whole';drawLens();
+  }
+  function drawLens(){
+    if(!lensState||!dialog.open)return;
+    if(lensRAF)return;
+    lensRAF=requestAnimationFrame(()=>{lensRAF=0;paintLensFrame()});
+  }
+  function paintLensFrame(){
+    if(!lensState||!dialog.open)return;
+    const s=lensState,a=aspect(),width=s.span*a;
+    view.setAttribute('viewBox',[s.cx-width/2,s.cy-s.span/2,width,s.span].join(' '));
+    view.dataset.mode=s.mode;
+    zoomLabel.textContent=Math.round(100*baseSpan()/s.span)+' %';
+    shade.style.display=highlight?'':'none';
+    outlines.style.display=highlight?'':'none';
+    highlightButton.setAttribute('aria-pressed',String(highlight));
+    highlightButton.textContent=highlight?'Ocultar resaltado':'Mostrar resaltado';
+  }
+  function openContextLens(){
+    if(!photo||!detailComponent||photoSource!==BOARD_TEXTURE_DATA||selected!==detailComponent||document.body.classList.contains('quiz-mode'))return;
+    if(dialog.open)return;
+    const c=detailComponent,W=photo.naturalWidth,H=photo.naturalHeight,board=activeBoard;
+    const shapes=photoShapes(c,board);
+    if(!W||!H||!shapes.length)return;
+    const x0=Math.min(...shapes.map(s=>s.x)),x1=Math.max(...shapes.map(s=>s.x+s.w));
+    const y0=Math.min(...shapes.map(s=>s.y)),y1=Math.max(...shapes.map(s=>s.y+s.h));
+    lensState={W,H,fx:(x0+x1)*W/2,fy:(y0+y1)*H/2,cx:W/2,cy:H/2,span:H,mode:'focus'};
+    highlight=true;drag=null;
+    dialog.dataset.board=board;dialog.dataset.component=c.id;
+    byId('contextLensTitle').textContent=c.name;
+    byId('contextLensBoard').textContent=byId('boardTitle').textContent;
+    byId('contextLensNote').textContent=board==='ga780'?
+      'Fotografía de referencia rev. 4.0; la ficha corresponde a rev. 3.1. Contornos orientativos.':
+      'Fotografía de referencia. Los contornos indican las huellas visibles y son orientativos.';
+    imageNode.setAttribute('href',photoSource);
+    for(const node of [imageNode,shade,byId('contextLensMaskBase')]){
+      node.setAttribute('width',W);node.setAttribute('height',H);
+    }
+    const mask=byId('contextLensMask');
+    mask.setAttribute('x',0);mask.setAttribute('y',0);mask.setAttribute('width',W);mask.setAttribute('height',H);
+    holes.replaceChildren(...shapes.map(s=>svgShape(s,W,H,{fill:'black'})));
+    outlines.replaceChildren(...shapes.map(s=>svgShape(s,W,H,{fill:'none',stroke:'#ffca69','stroke-width':2.5,'vector-effect':'non-scaling-stroke'})));
+    dialog.showModal();const r=view.getBoundingClientRect();lensAspect=Math.max(.25,r.width/Math.max(1,r.height));lensButton.setAttribute('aria-pressed','true');focused();
+    cancelAnimationFrame(lensRAF);lensRAF=0;paintLensFrame();
+    byId('contextLensClose').focus();
+  }
+  function zoomBy(factor,px=.5,py=.5){
+    if(!lensState)return;
+    const s=lensState,a=aspect(),old=s.span;
+    const next=clamp(old*factor,baseSpan()/8,baseSpan()*3);
+    s.cx=clamp(s.cx+(px-.5)*(old-next)*a,-s.W*.2,s.W*1.2);
+    s.cy=clamp(s.cy+(py-.5)*(old-next),-s.H*.2,s.H*1.2);
+    s.span=next;s.mode='manual';drawLens();
+  }
+  lensButton.addEventListener('click',e=>{e.stopPropagation();openContextLens()});
+  byId('contextLensClose').onclick=closeContextLens;
+  byId('contextLensFocus').onclick=()=>{if(lensState)focused()};
+  byId('contextLensWhole').onclick=()=>{if(lensState)whole()};
+  byId('contextLensPlus').onclick=()=>zoomBy(.8);
+  byId('contextLensMinus').onclick=()=>zoomBy(1.25);
+  highlightButton.onclick=()=>{highlight=!highlight;drawLens()};
+  dialog.addEventListener('close',()=>{
+    if(dialog.open)return; // No limpiar una reapertura antes del evento close pendiente.
+    cancelAnimationFrame(lensRAF);lensRAF=0;
+    lensButton.setAttribute('aria-pressed','false');lensState=null;drag=null;
+    imageNode.removeAttribute('href');holes.replaceChildren();outlines.replaceChildren();
+    view.classList.remove('dragging');
+  });
+  view.addEventListener('wheel',e=>{
+    if(!lensState)return;e.preventDefault();
+    const r=view.getBoundingClientRect();
+    zoomBy(Math.exp(clamp(e.deltaY,-200,200)*.003),clamp((e.clientX-r.left)/r.width,0,1),clamp((e.clientY-r.top)/r.height,0,1));
+  },{passive:false});
+  view.addEventListener('pointerdown',e=>{
+    if(!lensState||e.button!==0||drag)return;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:lensState.cx,cy:lensState.cy};
+    view.setPointerCapture(e.pointerId);view.classList.add('dragging');e.preventDefault();
+  });
+  view.addEventListener('pointermove',e=>{
+    if(!lensState||!drag||e.pointerId!==drag.id)return;
+    const s=lensState,r=view.getBoundingClientRect(),unit=s.span/Math.max(1,r.height);
+    s.cx=clamp(drag.cx-(e.clientX-drag.x)*unit,-s.W*.2,s.W*1.2);
+    s.cy=clamp(drag.cy-(e.clientY-drag.y)*unit,-s.H*.2,s.H*1.2);
+    s.mode='manual';drawLens();
+  });
+  const endDrag=e=>{if(drag?.id===e.pointerId){drag=null;view.classList.remove('dragging')}};
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])view.addEventListener(name,endDrag);
+  dialog.addEventListener('keydown',e=>{
+    // Impide que R, Escape o flechas modifiquen la escena principal.
+    e.stopPropagation();
+    if(e.key==='Escape'){e.preventDefault();closeContextLens();return}
+    if(!lensState||e.target.tagName==='BUTTON'&&['Enter',' '].includes(e.key))return;
+    if(e.key==='+'||e.key==='='){e.preventDefault();zoomBy(.8)}
+    if(e.key==='-'){e.preventDefault();zoomBy(1.25)}
+    if(e.key==='Home'){e.preventDefault();whole()}
+    const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    if(dirs[e.key]){
+      e.preventDefault();const s=lensState,[x,y]=dirs[e.key];
+      s.cx=clamp(s.cx+x*s.span*.08,-s.W*.2,s.W*1.2);
+      s.cy=clamp(s.cy+y*s.span*.08,-s.H*.2,s.H*1.2);s.mode='manual';drawLens();
+    }
+  });
+  new ResizeObserver(entries=>{
+    if(!lensState||!dialog.open)return;
+    const r=entries[0].contentRect;if(r.width&&r.height)lensAspect=Math.max(.25,r.width/r.height);
+    if(lensState.mode==='focus')focused();else if(lensState.mode==='whole')whole();else drawLens();
+  }).observe(view);
 
   // Al acercar, mira de forma algo más cenital y calcula la distancia en función de la superficie completa.
   focusOn = function(c){
@@ -333,7 +516,7 @@
   }
   function acceptAnswer(){
     if(quiz.mode!=='active'||!selected)return;
-    quiz.answers.push({question:quiz.questions[quiz.index],answer:selected.id});
+    quiz.answers.push({question:quiz.questions[quiz.index],answer:selected.id,piece:selected.quizPiece});
     quiz.index++;selected=null;hovered=null;quiz.candidates=[];
     if(quiz.index>=5){finishQuiz();return}renderQuestion();
   }
@@ -343,10 +526,12 @@
   reviewBar.innerHTML='<strong id="quizReviewLabel"></strong><div><button id="quizReviewMine" type="button">Mi respuesta</button><button id="quizReviewCorrect" type="button">Ubicación correcta</button><button id="quizReviewBack" type="button">Volver al resumen</button></div>';
   stage.appendChild(reviewBar);
   let reviewScrollTop=0,reviewedAnswer=null;
-  function showReviewLocation(id){
+  function showReviewLocation(id,piece){
     const c=COMPONENTS.find(x=>x.id===id);
     if(!c)return;
-    selected=c;hovered=null;renderLibrary();renderDetail();focusOn(c);
+    selected=activeBoard==='ga780'?(quizPieces(c)[piece??0]||c):c;
+    hovered=null;renderLibrary();renderDetail();focusOn(selected);
+    if(selected.quizOutline){camera.tarAz=-Math.PI/2;camera.tarEl=.35}
   }
   function reviewAnswer(a,index){
     if(quiz.mode!=='finished')return;
@@ -371,7 +556,7 @@
   }
   byId('quizReviewMine').onclick=()=>{
     if(!reviewedAnswer)return;
-    showReviewLocation(reviewedAnswer.answer);
+    showReviewLocation(reviewedAnswer.answer,reviewedAnswer.piece);
     byId('quizReviewMine').setAttribute('aria-pressed','true');
     byId('quizReviewCorrect').setAttribute('aria-pressed','false');
   };
@@ -437,7 +622,7 @@
   canvas.addEventListener('pointerup',e=>{
     if(quiz.mode!=='active')return;
     const moving=!!pointerDown?.moved;
-    if(!moving)markCandidate(nearestByScreen(e));
+    if(!moving)markCandidate(nearestByScreen(e,activeBoard==='ga780'));
     pointerDown=null;e.stopImmediatePropagation();
   },true);
   canvas.addEventListener('dblclick',e=>{if(quiz.mode!=='explore'){e.stopImmediatePropagation();e.preventDefault()}},true);

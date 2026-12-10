@@ -22,19 +22,19 @@ function cpuSocket(type,u,v,w,d){
       const x=u-w*.045+(i/(n-1)-.5)*w*.70,z=v+(j/(n-1)-.5)*d*.80;
       mark(x,z,w*.70/n*.47,d*.80/n*.47,BASE_Y+.337,dark);
     }
-    box(u+w*.43,v,w*.105,d*.93,.12,rail,BASE_Y+.21);
-    box(u-w*.045,v+d*.49,w*.96,d*.028,.045,silver,BASE_Y+.27);
-    box(u+w*.43,v+d*.45,w*.028,d*.07,.047,silver,BASE_Y+.27);
+    box(u+w*.43,v,w*.105,d*.93,.05,rail,BASE_Y+.29);
+    box(u-w*.045,v+d*.484,w*.96,d*.028,.045,silver,BASE_Y+.29);
+    box(u+w*.43,v+d*.45,w*.028,d*.07,.047,silver,BASE_Y+.34);
     // Soporte del disipador: cuatro patas y dos brazos unidos por laterales.
     // La zona central de PCB permanece visible alrededor del zócalo.
     for(const s of [-1,1]){
       const zz=v+s*.163;
       box(u-.018,zz,.365,.036,.34,plastic);
-      box(u-.018,zz,.300,.019,.20,rail,BASE_Y+.34);
-      box(u-.018,zz+s*.012,.070,.031,.13,plastic,BASE_Y+.36);
+      box(u-.018,zz,.240,.019,.20,rail,BASE_Y+.34);
+      box(u-.018,zz+s*.012,.070,.031,.13,plastic,BASE_Y+.54);
       for(const t of [-1,1]){
         const xx=u-.018+t*.148;
-        cyl(xx,zz,.30,.15,plastic,BASE_Y+.27);
+        cyl(xx,zz,.30,.08,plastic,BASE_Y+.34);
         cyl(xx,zz,.18,.055,silver,BASE_Y+.42);
         box(xx,zz,.008,.003,.008,dark,BASE_Y+.475);
       }
@@ -43,8 +43,8 @@ function cpuSocket(type,u,v,w,d){
       const xx=u-.018+s*.222;
       box(xx,v,.028,.233,.22,plastic);
       for(const t of [-1,1]){
-        box(xx-s*.017,v+t*.128,.060,.025,.22,plastic);
-        box(xx-s*.049,v+t*.145,.072,.020,.22,plastic);
+        box(xx-s*.017,v+t*.1265,.060,.020,.22,plastic);
+        box(xx-s*.049,v+t*.14075,.072,.0085,.22,plastic);
       }
     }
     return;
@@ -59,18 +59,18 @@ function cpuSocket(type,u,v,w,d){
       if((i<3||i>n-4)&&(j<3||j>n-4))continue;
       mark(u+(i/(n-1)-.5)*w*.73,v+(j/(n-1)-.5)*d*.72,w*.73/n*.38,d*.72/n*.38,BASE_Y+.293,dark);
     }
-    const x=u+w*.49;
-    box(x,v,w*.037,d*.76,.12,grey,BASE_Y+.24);
-    box(x+w*.052,v+d*.05,w*.022,d*.77,.055,white,BASE_Y+.32);
-    box(x+w*.05,v+d*.41,w*.10,d*.034,.10,silver,BASE_Y+.32);
+    const x=u+w*.478;
+    box(x,v,w*.037,d*.76,.17,grey,BASE_Y+.19);
+    box(x+w*.026,v+d*.05,w*.035,d*.77,.055,white,BASE_Y+.36);
+    box(x+w*.025,v+d*.41,w*.10,d*.034,.06,silver,BASE_Y+.415);
     for(const s of [-1,1]){
       const zz=v+s*d*.55;
-      box(u,zz,w*1.10,d*.09,.33,dark,BASE_Y+.09);
+      box(u,zz,w*1.10,d*.09,.42,dark,BASE_Y);
       box(u,zz,w*.45,d*.024,.16,grey,BASE_Y+.41);
       for(const t of [-1,1]){
         const xx=u+t*w*.48;
-        cyl(xx,zz,.11,.07,silver,BASE_Y+.35);
-        cyl(xx,zz,.045,.02,dark,BASE_Y+.422);
+        cyl(xx,zz,.11,.07,silver,BASE_Y+.42);
+        cyl(xx,zz,.045,.02,dark,BASE_Y+.49);
       }
     }
     mark(u-w*.37,v-d*.35,w*.06,d*.06,BASE_Y+.301,[.84,.68,.38]);
@@ -85,18 +85,18 @@ function cpuSocket(type,u,v,w,d){
     }
     for(const s of [-1,1]){
       box(u+s*w*.425,v,w*.10,d*.97,.13,silver,BASE_Y+.31);
-      box(u,v+s*d*.43,w*.90,d*.10,.13,silver,BASE_Y+.31);
+      box(u,v+s*d*.43,w*.75,d*.10,.13,silver,BASE_Y+.31);
       box(u+s*w*.435,v,w*.025,d*.91,.027,white,BASE_Y+.445);
       for(const t of [-1,1])cyl(u+s*w*.445,v+t*d*.445,.09,.04,grey,BASE_Y+.42);
     }
-    box(u-w*.545,v,w*.043,d*.70,.15,grey,BASE_Y+.32);
-    for(const t of [-.30,.30])cyl(u-w*.55,v+t*d,.09,.13,silver,BASE_Y+.34);
-    box(u+w*.55,v+d*.05,w*.037,d*.78,.07,silver,BASE_Y+.37);
-    box(u+w*.62,v+d*.43,w*.12,d*.046,.09,white,BASE_Y+.39);
+    box(u-w*.49,v,w*.035,d*.70,.18,grey,BASE_Y+.29);
+    for(const t of [-.30,.30])cyl(u-w*.50,v+t*d,.09,.045,silver,BASE_Y+.47);
+    box(u+w*.4935,v+d*.05,w*.037,d*.78,.07,silver,BASE_Y+.37);
+    box(u+w*.54,v+d*.43,w*.12,d*.046,.04,white,BASE_Y+.44);
     if(type==='am5'){
       for(const a of [-1,1])for(const b of [-1,1])
         box(u+a*w*.33,v+b*d*.34,w*.077,d*.085,.056,white,BASE_Y+.442);
-    }else box(u,v-d*.49,w*.69,d*.032,.10,white,BASE_Y+.40);
+    }else box(u,v-d*.49,w*.69,d*.032,.06,white,BASE_Y+.44);
   }
 }
 
@@ -115,7 +115,7 @@ function cpuSocketAsusAM4(u,v,w,d){
   box(u,v,w*.785,d*.79,.058,top,BASE_Y+.245);
   for(const s of [-1,1]){
     box(u+s*w*.426,v,w*.045,d*.82,.095,frame,BASE_Y+.242);
-    box(u,v+s*d*.423,w*.82,d*.043,.063,rim,BASE_Y+.28);
+    box(u,v+s*d*.423,w*.807,d*.043,.063,rim,BASE_Y+.28);
   }
   // Cuadrícula de orificios PGA visibles sobre la cubierta oscura.
   // El patrón es visual, NO representa la localización eléctrica de los 1331 pines.
@@ -138,24 +138,24 @@ function cpuSocketAsusAM4(u,v,w,d){
   }
   // Guía y palanca ZIF: metal delgado sobre el lateral derecho de la cubierta.
   const right=u+w*.43;
-  box(right,v,w*.031,d*.74,.070,[.31,.34,.38],BASE_Y+.248);
-  box(right+w*.050,v+d*.05,w*.022,d*.77,.045,steel,BASE_Y+.338);
-  box(right+w*.05,v-d*.35,w*.075,d*.045,.076,steel,BASE_Y+.317);
-  box(right+w*.058,v+d*.411,w*.105,d*.030,.060,spring,BASE_Y+.337);
-  cyl(right+w*.040,v-d*.35,.105,.065,steel,BASE_Y+.316);
+  box(right,v,w*.031,d*.74,.035,[.31,.34,.38],BASE_Y+.337);
+  box(right+w*.021,v+d*.05,w*.022,d*.77,.045,steel,BASE_Y+.372);
+  box(right+w*.021,v-d*.33,w*.075,d*.045,.050,steel,BASE_Y+.417);
+  box(right+w*.025,v+d*.411,w*.105,d*.030,.050,spring,BASE_Y+.417);
+  cyl(right+w*.021,v-d*.33,.105,.030,steel,BASE_Y+.467);
   // Dos sujeciones negras del disipador, independientes del marco ZIF.
   // Bridas horizontales y tornillos metálicos en sus cuatro extremos.
   for(const side of [-1,1]){
     const zz=v+side*d*.557;
-    box(u,zz,w*1.04,d*.096,.225,base,BASE_Y+.070);
+    box(u,zz,w*1.04,d*.096,.295,base,BASE_Y);
     box(u,zz,w*.99,d*.039,.043,frame,BASE_Y+.284);
-    box(u,zz-side*d*.026,w*.54,d*.025,.10,frame,BASE_Y+.282);
-    box(u,zz-side*d*.048,w*.20,d*.045,.13,base,BASE_Y+.28);
+    box(u,zz-side*d*.026,w*.54,d*.025,.065,frame,BASE_Y+.327);
+    box(u,zz-side*d*.048,w*.20,d*.045,.060,base,BASE_Y+.392);
     for(const t of [-1,1]){
       const xx=u+t*w*.468;
-      cyl(xx,zz,.128,.050,screw,BASE_Y+.296);
-      cyl(xx,zz,.067,.018,holes,BASE_Y+.349);
-      box(xx,zz,.006,.025,.006,steel,BASE_Y+.366);
+      cyl(xx,zz,.128,.040,screw,BASE_Y+.327);
+      cyl(xx,zz,.067,.018,holes,BASE_Y+.367);
+      box(xx,zz,.006,.025,.006,steel,BASE_Y+.385);
     }
   }
   // Marca de esquina de orientación sobre el plástico, sin ocultar orificios.
