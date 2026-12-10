@@ -305,3 +305,57 @@ for(const [id,name] of boards){
    expect(errors).toEqual([]);
  });
 }
+
+// La foto de referencia y la textura de la escena son recursos separados.
+// Verificar que se aplican las máscaras del perfil correcto y conservar la
+// textura resultante para revisión visual; nunca regenerar la foto original.
+const batteryPhotoCenters={ga780:[.826,.803],b760:[1128/1262,1422/1572],msi:[354/976,878/1220],b850:[186/800,645/800],asus:[179/800,424/800],aorus:[624/900,695/900]};
+for(const [id,name] of boards){
+ test(id+' textura PCB separada de fotografía original',async({page},info)=>{
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await board(page,id,name);
+   await expect.poll(()=>page.evaluate(()=>glState.textureBoard)).toBe(id);
+   const v=await page.evaluate(({id,point})=>{
+     const image=glState.img,src=image.src;
+     const original=document.createElement('canvas');
+     original.width=image.naturalWidth;original.height=image.naturalHeight;
+     const ctx=original.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
+     const W=original.width,H=original.height;
+     const before=ctx.getImageData(0,0,W,H).data;
+     const scene=sceneTextureForBoard(image,id);
+     if(!(scene instanceof HTMLCanvasElement))throw Error('No se generó textura independiente');
+     const pixels=scene.getContext('2d').getImageData(0,0,W,H).data;
+     let changed=0;
+     for(let i=0;i<before.length;i+=4)if(before[i]!==pixels[i]||before[i+1]!==pixels[i+1]||before[i+2]!==pixels[i+2])changed++;
+     const j=(Math.floor(point[1]*H)*W+Math.floor(point[0]*W))*4;
+     const batteryChanged=[0,1,2].some(k=>before[j+k]!==pixels[j+k]);
+     ctx.clearRect(0,0,W,H);ctx.drawImage(image,0,0);
+     const after=ctx.getImageData(0,0,W,H).data;
+     const originalIntact=src===image.src&&src===BOARD_TEXTURE_DATA&&before.every((x,i)=>x===after[i]);
+     return {board:scene.dataset.sceneBoard,count:Number(scene.dataset.maskCount),dimensions:[scene.width,scene.height],originalDimensions:[W,H],
+       changedFraction:changed/(W*H),batteryChanged,originalIntact,png:scene.toDataURL('image/png').split(',')[1]};
+   },{id,point:batteryPhotoCenters[id]});
+   expect(v.board).toBe(id);expect(v.count).toBeGreaterThan(10);
+   expect(v.dimensions).toEqual(v.originalDimensions);
+   expect(v.originalIntact).toBe(true);expect(v.batteryChanged).toBe(true);
+   expect(v.changedFraction).toBeGreaterThan(.02);expect(v.changedFraction).toBeLessThan(.85);
+   await info.attach(id+'-textura-PCB',{body:Buffer.from(v.png,'base64'),contentType:'image/png'});
+   await info.attach(id+'-textura-resumen',{body:JSON.stringify({...v,png:undefined},null,2),contentType:'application/json'});
+   expect(errors).toEqual([]);
+ });
+}
+test('cambio rápido de placa: textura y fotografía corresponden al último perfil',async({page})=>{
+ await board(page,'ga780','GA-780T-D3L');
+ await page.evaluate(()=>{
+   const select=document.getElementById('boardSelect');
+   for(const id of ['b760','msi','b850','asus','aorus']){
+     select.value=id;select.dispatchEvent(new Event('change'));
+   }
+ });
+ await expect.poll(()=>page.evaluate(()=>({board:activeBoard,texture:glState.textureBoard,ready:glState.textureReady,photo:glState.img?.src===BOARD_TEXTURE_DATA}))).toEqual({board:'aorus',texture:'aorus',ready:true,photo:true});
+ await page.evaluate(()=>choose('battery',false));
+ await expect(page.locator('#lensToggle')).toBeEnabled();
+ await page.locator('#lensToggle').click();
+ await expect(page.locator('#contextLensDialog')).toHaveAttribute('data-board','aorus');
+ expect(await page.evaluate(()=>document.getElementById('contextLensPhoto').getAttribute('href')===BOARD_TEXTURE_DATA)).toBe(true);
+});
