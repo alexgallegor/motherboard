@@ -77,7 +77,7 @@ function buildB760Geometry(){
  // Conectores para ventiladores.
  for(const [u,v,n] of [[.727,.042,4],[.781,.042,4],[.958,.347,4],[.958,.391,4],[.767,.974,4],[.817,.974,4]])header(u,v,n,1,.010,.012,blk);
  // Pila CMOS con disco superior.
- cyl(.885,.902,.89,.18,blk);cyl(.885,.902,.80,.15,[.65,.69,.72],BASE_Y+.16);cyl(.885,.902,.68,.019,[.84,.86,.88],BASE_Y+.30);
+ cyl(.895,.906,1.10,.18,blk);cyl(.895,.906,1.00,.15,[.65,.69,.72],BASE_Y+.18);cyl(.895,.906,.94,.019,[.84,.86,.88],BASE_Y+.33);
  // Chip BIOS + chipset I/O (encapsulados con patillas visibles).
  for(const [u,v,du,dv] of [[.73,.884,.055,.035],[.24,.748,.067,.065],[.167,.876,.045,.04]]){
  box(u,v,du,dv,.13,blk);for(let i=0;i<8;i++){let t=(i/7-.5)*dv*.83;box(u-du*.54,v+t,.005,.004,.018,silver,BASE_Y+.08);box(u+du*.54,v+t,.005,.004,.018,silver,BASE_Y+.08)}}
