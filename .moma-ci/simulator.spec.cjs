@@ -319,7 +319,9 @@ for(const [id,name] of boards){
      const image=glState.img,src=image.src;
      const original=document.createElement('canvas');
      original.width=image.naturalWidth;original.height=image.naturalHeight;
-     const ctx=original.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
+     // Match the scene canvas so the comparison uses the same rendering path.
+     const ctx=original.getContext('2d');
+     ctx.drawImage(image,0,0);
      const W=original.width,H=original.height;
      const before=ctx.getImageData(0,0,W,H).data;
      const scene=sceneTextureForBoard(image,id);
