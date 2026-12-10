@@ -10,7 +10,7 @@ const MSI_COMPONENTS=[
  bc('ram','Memoria y expansión','4 ranuras DDR4 DIMM','Doble canal · hasta 128 GB','MEMORIA','Cuatro zócalos DDR4 organizados en dos canales. MSI recomienda comenzar instalando el primer módulo en DIMMA2.',[['Cantidad','4 DIMM DDR4'],['Máximo','128 GB'],['Configuración','Dual Channel'],['Primer módulo','DIMMA2']],17,[.714,.893,.082,.580],.74,true),
  bc('pcie16','Memoria y expansión','PCI_E1 · PCIe x16','Ranura principal reforzada','EXPANSIÓN','Ranura principal conectada al procesador y reforzada con Steel Armor. Permite tarjetas gráficas PCI Express; la versión efectiva depende de la CPU.',[['Tipo','PCIe 4.0 / 3.0 x16'],['Identificador','PCI_E1'],['Conexión','CPU']],17,[.17,.588,.577,.63],.60,true),
  bc('pcie3','Memoria y expansión','PCI_E3 · PCIe x16 físico','Enlace eléctrico PCIe 3.0 x4','EXPANSIÓN','Segunda ranura de longitud física x16, pero conectada al chipset con cuatro líneas PCIe 3.0. Se deshabilita si se utiliza un SSD PCIe en M2_2.',[['Formato','x16 físico'],['Enlace eléctrico','PCIe 3.0 x4'],['Condición','Compartida con M2_2']],29,[.17,.588,.781,.831],.58,false),
- bc('pcie1','Memoria y expansión','PCI_E2 / PCI_E4','2 ranuras PCIe 3.0 x1','EXPANSIÓN','Dos ranuras cortas PCI Express 3.0 x1 para tarjetas de ampliación. Ambas dependen del chipset AMD B550.',[['Cantidad','2'],['Norma','PCIe 3.0 x1'],['Identificadores','PCI_E2 / PCI_E4']],29,[.176,.332,.698,.943],.44,false),
+ bc('pcie1','Memoria y expansión','PCI_E2 / PCI_E4','2 ranuras PCIe 3.0 x1','EXPANSIÓN','Dos ranuras cortas PCI Express 3.0 x1 para tarjetas de ampliación. Ambas dependen del chipset AMD B550.',[['Cantidad','2'],['Norma','PCIe 3.0 x1'],['Identificadores','PCI_E2 / PCI_E4']],29,[.170,.290,.698,.943],.44,false),
  bc('m2_1','Almacenamiento','M2_1 · M.2 principal','PCIe 4.0/3.0 y SATA','ALMACENAMIENTO','Ranura M.2 Key M conectada a la CPU y cubierta por el disipador MSI M.2 Shield Frozr. Admite SSD PCIe x4 y unidades M.2 SATA.',[['Conexión','CPU'],['Interfaz','PCIe 4.0/3.0 x4 o SATA 6 Gb/s'],['Formatos','2242, 2260, 2280 y 22110']],18,[.155,.683,.524,.590],.86,true),
  bc('m2_2','Almacenamiento','M2_2 · M.2 secundaria','PCIe 3.0 x4','ALMACENAMIENTO','Segunda conexión M.2 Key M enlazada al chipset. Acepta SSD PCIe 3.0 x4. Al utilizarla, la ranura de expansión PCI_E3 queda deshabilitada.',[['Conexión','Chipset B550'],['Interfaz','PCIe 3.0 x4'],['Formatos','2242, 2260 y 2280']],18,[.622,.764,.834,.923],.38,false),
  bc('sata','Almacenamiento','SATA_1 a SATA_6','6 puertos SATA de 6 Gb/s','ALMACENAMIENTO','Seis conectores SATA III apilados en el borde derecho. Cada puerto conecta una unidad SATA; son compatibles con RAID 0, 1 y 10.',[['Cantidad','6'],['Velocidad','SATA 6 Gb/s'],['Identificadores','SATA_1…SATA_6']],30,[.923,.998,.683,.874],.73,true),
@@ -23,7 +23,7 @@ const MSI_COMPONENTS=[
  bc('usbtypec','Conectores y puertos','JUSB4 · USB-C frontal','USB 3.2 Gen 1 Type-C','CONECTORES INTERNOS','Cabecera interna JUSB4 para un puerto USB Type-C frontal USB 3.2 Gen 1 de 5 Gb/s.',[['Conector','JUSB4'],['Tipo','USB Type-C frontal'],['Velocidad','5 Gb/s']],36,[.937,.994,.414,.496],.47,false),
  bc('usb3front','Conectores y puertos','JUSB3 · USB 3.2 frontal','2 puertos Type-A','CONECTORES INTERNOS','Cabecera de 19 contactos para conectar hasta dos puertos USB 3.2 Gen 1 Type-A al frontal de la caja.',[['Conector','JUSB3'],['Puertos','Hasta 2'],['Velocidad','USB 3.2 Gen 1, 5 Gb/s']],36,[.693,.802,.961,.995],.35,false),
  bc('usb2front','Conectores y puertos','JUSB1 / JUSB2 · USB 2.0','4 puertos internos posibles','CONECTORES INTERNOS','Dos cabeceras internas JUSB1 y JUSB2, cada una con hasta dos puertos USB 2.0 para el panel frontal.',[['Conectores','JUSB1 / JUSB2'],['Puertos','Hasta 4 USB 2.0']],37,[.390,.587,.957,.997],.35,false),
- bc('battery','Control y otros','BAT1 · pila CMOS','Pila de botón CR2032','CONTROL','La pila CR2032 alimenta el reloj y ayuda a mantener la configuración CMOS con el ordenador desconectado.',[['Modelo','CR2032'],['Tensión','3 V'],['Ubicación','Entre las ranuras PCIe']],40,[.334,.456,.673,.777],.34,true),
+ bc('battery','Control y otros','BAT1 · pila CMOS','Pila de botón CR2032','CONTROL','La pila CR2032 alimenta el reloj y ayuda a mantener la configuración CMOS con el ordenador desconectado.',[['Modelo','CR2032'],['Tensión','3 V'],['Ubicación','Entre las ranuras PCIe']],40,[.312,.412,.675,.765],.34,true),
  bc('cmos','Control y otros','JBAT1 · Clear CMOS','Restablecimiento de la BIOS','CONTROL','Jumper JBAT1 que permite restablecer la configuración de la BIOS. Debe utilizarse con la fuente apagada y el cable desconectado.',[['Conector','JBAT1'],['Función','Borrar ajustes CMOS'],['Tiempo','Puente de 5–10 s según manual']],39,[.248,.340,.750,.799],.32,false),
  bc('rear','Conectores y puertos','Panel trasero de conexiones','PS/2, DisplayPort, HDMI, USB, LAN y audio','PANEL TRASERO','Zona posterior con conectores de vídeo, USB, Ethernet, audio analógico y óptico, además del botón Flash BIOS.',[['Vídeo','DisplayPort y HDMI'],['Red','Gigabit RJ-45'],['Otros','PS/2 y Flash BIOS']],23,[0,.112,.025,.590],1.28,false),
  bc('lan','Conectores y puertos','Conector Ethernet RJ-45','Controlador Realtek 8111H','PANEL TRASERO','Puerto RJ-45 de red cableada, asociado al controlador Realtek 8111H Gigabit Ethernet.',[['Interfaz','RJ-45'],['Velocidad','Hasta 1 Gb/s'],['Controlador','Realtek 8111H']],20,[0,.117,.319,.433],1.15,false),
@@ -68,7 +68,7 @@ function buildMSIGeometry(){
  for(const u of [.752,.790,.829,.866])slot(u,.330,.022,.462,black,'z',true);
  // PCIe x16 principal reforzado y ranura secundaria.
  slot(.362,.599,.368,.024,metal,'x',true);slot(.362,.799,.368,.026,black,'x',true);
- for(const v of [.730,.911])slot(.244,v,.155,.018,black,'x',false);
+ for(const v of [.730,.911])slot(.230,v,.110,.018,black,'x',false);
  // SATA en tres bloques dobles colocados en el borde derecho.
  for(const v of [.688,.718,.748,.778,.808,.838])sataDataPort3D(.960,v,.066,.028,black,'side');
  // M2_1 oculto bajo disipador; M2_2 con contactos y anclaje.
@@ -83,7 +83,7 @@ function buildMSIGeometry(){
  /* F_PANEL se dibuja en frontPanelPins3D() */
  for(const [u,v] of [[.710,.025],[.787,.030],[.936,.121],[.933,.176],[.919,.890],[.381,.976],[.290,.976],[.228,.469]])header(u,v,4,1,.010,.011,black);
  // Batería, chips, pequeñas bobinas y condensadores.
- cyl(.402,.727,1.11,.19,black);cyl(.402,.727,.97,.17,metal,BASE_Y+.18);cyl(.402,.727,.83,.013,[.84,.87,.89],BASE_Y+.36);
+ cyl(.362,.721,1.11,.19,black);cyl(.362,.721,1.00,.17,metal,BASE_Y+.19);cyl(.362,.721,.94,.013,[.84,.87,.89],BASE_Y+.36);
  for(const [u,v,du,dv] of [[.113,.744,.054,.051],[.311,.881,.041,.040],[.797,.919,.045,.030],[.909,.579,.037,.031]]){
   box(u,v,du,dv,.16,black);for(let i=0;i<6;i++){let p=(i/5-.5)*dv*.83;box(u-du*.54,v+p,.003,.003,.014,metal,BASE_Y+.15);box(u+du*.54,v+p,.003,.003,.014,metal,BASE_Y+.15)} }
  for(const u of [.381,.443,.506,.568])box(u,.105,.032,.022,.42,matte)
