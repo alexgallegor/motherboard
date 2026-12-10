@@ -304,8 +304,68 @@ function ga780Build(){
 // En WebGL se usa una superficie de PCB sin esas piezas fotografiadas: la
 // geometría 3D es su única representación. La foto sigue disponible en fichas
 // y modo de compatibilidad; no se altera ni se presenta como CAD de rev. 3.1.
+// Huellas fotográficas medidas por perfil. Las coordenadas se expresan en
+// píxeles de la imagen de referencia indicada, después se normalizan al
+// tamaño natural real. No son cajas de selección ni sustituyen el modelo 3D.
+// Se preservan las serigrafías y los componentes aún sólo fotográficos.
+// En AORUS, los disipadores cepillados siguen siendo intencionalmente
+// fotográficos, con relieve de borde: no se borra su diseño.
+function cleanModernBoardTexture(img,board){
+ const profiles={
+  b760:{size:[1262,1572],color:[30,30,31],
+   rects:[[518,824,300,737],[919,1113,112,868],[1187,1249,218,497],[306,396,24,90],
+    [417,786,22,234],[219,413,90,802],[239,830,794,924],[239,803,920,991],
+    [235,785,1331,1405],[235,785,1431,1503],[871,1100,879,1326],[1180,1262,1159,1335],
+    [738,807,1080,1203],[738,807,1206,1328],[628,790,1509,1551],[1065,1201,1508,1551]],
+   circles:[[1128,1422,66,65],[505,266,20,20],[542,266,20,20],[581,266,20,20],[619,266,20,20],[657,266,20,20],[696,266,20,20],
+    [435,348,18,19],[435,384,18,19],[435,421,18,19],[435,462,18,19],[435,500,18,19],[435,540,18,19]]},
+  msi:{size:[976,1220],color:[29,30,31],
+   rects:[[398,637,162,232],[399,642,271,478],[373,645,508,579],[713,861,65,652],[915,973,288,512],[178,255,15,66],
+    [197,306,95,504],[286,660,0,108],[109,669,596,696],[173,591,700,765],
+    [170,280,865,920],[170,586,948,1000],[166,277,1113,1164],[884,953,815,1057],
+    [583,631,1005,1110],[843,910,1177,1220],[921,963,534,606]],
+   polys:[[[492,779],[633,772],[731,721],[852,720],[880,779],[882,1016],[802,1045],[624,943]]],
+   circles:[[354,878,52,52],[324,207,16,16],[324,232,16,16],[324,260,16,16],[324,286,16,16],[324,314,16,16],[324,344,16,16],[191,788,20,20],[225,788,19,19]]},
+  b850:{size:[800,800],color:[30,31,32],
+   rects:[[336,539,126,180],[340,561,171,414],[335,539,410,450],[597,713,65,527],[743,795,210,397],[151,213,34,72],
+    [267,479,21,111],[158,267,94,435],[164,503,522,567],[135,504,568,640],[166,501,726,763],
+    [530,708,565,743],[754,800,634,746],[470,501,639,713],[622,741,763,798]],
+   circles:[[186,645,38,33],[273,157,12,12],[273,204,12,12],[273,239,12,12],[273,273,12,12],[273,306,12,12],[273,340,12,12],[273,377,12,12],[273,410,12,12]]},
+  asus:{size:[800,800],color:[29,29,30],
+   rects:[[329,538,126,181],[342,533,217,389],[328,539,415,472],[590,716,62,547],[737,778,242,418],[148,213,6,49],
+    [129,258,84,352],[156,490,574,628],[153,250,648,687],[153,250,710,751],
+    [482,518,488,570],[480,518,649,730],[521,638,590,714],[564,784,762,800],
+    [735,771,443,523],[383,485,767,795],[488,541,766,797]],
+   circles:[[179,424,39,39],[290,121,13,13],[290,150,13,13],[290,182,13,13],[290,213,13,13],[290,244,13,13],[290,274,13,13],[290,305,13,13]]},
+  aorus:{size:[900,900],color:[27,29,30],
+   rects:[[376,611,175,241],[390,606,280,461],[369,614,489,550],[671,802,103,628],[843,888,301,497],
+    [215,286,35,74],[185,560,660,705],[183,552,807,845],[183,283,737,775],[852,900,666,890],
+    [687,817,851,895]],
+   circles:[[624,695,44,44],[339,152,14,14],[339,188,14,14],[339,227,14,14],[339,265,14,14],[339,303,14,14],[339,340,14,14]]}
+ };
+ const p=profiles[board];if(!p)throw Error('Textura sin perfil: '+board);
+ const canvas=document.createElement('canvas');
+ canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+ const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ ctx.drawImage(img,0,0,W,H);
+ const sx=W/p.size[0],sy=H/p.size[1];
+ // Relleno de PCB aproximado: no inventa pistas ocultas por componentes.
+ // Las máscaras se limitan a las huellas verificadas de cada fotografía.
+ ctx.fillStyle='rgb('+p.color.join(',')+')';
+ for(const [x0,x1,y0,y1] of p.rects)ctx.fillRect(x0*sx,y0*sy,(x1-x0)*sx,(y1-y0)*sy);
+ for(const points of p.polys||[]){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x*sx,y*sy):ctx.moveTo(x*sx,y*sy));ctx.closePath();ctx.fill();
+ }
+ for(const [x,y,rx,ry] of p.circles){
+  ctx.beginPath();ctx.ellipse(x*sx,y*sy,rx*sx,ry*sy,0,0,Math.PI*2);ctx.fill();
+ }
+ canvas.dataset.sceneBoard=board;
+ canvas.dataset.maskCount=String(p.rects.length+p.circles.length+(p.polys||[]).length);
+ return canvas;
+}
+
 function sceneTextureForBoard(img,board=activeBoard){
- if(board!=='ga780')return img;
+ if(board!=='ga780')return cleanModernBoardTexture(img,board);
  const canvas=document.createElement('canvas');
  canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
@@ -334,6 +394,8 @@ function sceneTextureForBoard(img,board=activeBoard){
  for(const [x,z] of photoCaps){ctx.beginPath();ctx.ellipse(x*W,z*H,.026*W,.016*H,0,0,Math.PI*2);ctx.fill()}
  for(const [x,z] of [[.114,.024],[.896,.574],[.025,.573],[.893,.950],[.054,.973]]){ctx.beginPath();ctx.ellipse(x*W,z*H,.036*W,.023*H,0,0,Math.PI*2);ctx.fill()}
  canvas.dataset.ga780Clean='true';
+ canvas.dataset.sceneBoard='ga780';
+ canvas.dataset.maskCount=String(regions.length+photoCaps.length+5);
  return canvas;
 }
 
