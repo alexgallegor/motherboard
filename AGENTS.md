@@ -8,25 +8,21 @@ La interfaz WebGL es estática y funciona sin conexión. Conservar todas las pla
 sus texturas, catálogo y zonas de clic, paneles traseros, desenfoque, fichas
 y dos niveles de cuestionario (cinco preguntas, un intento, resultado final).
 
-## Cambios de producto
-Nunca modificar la aplicación directamente en main.
-Para cada petición: crear rama moma-web/<descripción> desde main, implementar,
-abrir pull request y consultar GitHub Actions "MOMA checks".
+## Desarrollo y publicación
+Crear la rama moma-web/<descripción> desde main y trabajar en un PR en borrador.
+Servir la copia de trabajo en local, por ejemplo con `python -m http.server 8000`,
+y probar el alcance de cada cambio con el usuario. En cambios compartidos,
+ampliar la validación local a las placas afectadas.
 
-La CI se dispara automáticamente **solo por `pull_request` a `main`**.
-No se dispara por cada push en una rama: evita ejecutar dos veces Playwright.
-`workflow_dispatch` es manual y jamás fusiona. Los nombres de los checks
-permanecen estables para que GitHub y Vercel puedan exigirlos.
-La publicación es AUTOMÁTICA exclusivamente si todas las pruebas acaban con
-éxito. Un fallo, prueba ausente, cancelada o en espera bloquea la fusión.
+Cuando el lote esté validado en local, marcar el PR como listo para revisión.
+GitHub Actions ejecuta «Pruebas completas (seis placas)» sobre el candidato.
+Si hay un cambio posterior, volver a validar el candidato actualizado.
+Fusionar mediante PR cuando las comprobaciones obligatorias sean satisfactorias.
 
-Si GitHub no permite fusionar desde Actions, DETENERSE e informar.
-Sin protección efectiva de `main` y Deployment Checks de Vercel verificados,
-no afirmar garantía absoluta de publicación segura. La conexión de Vercel usa
-una cuenta diferente: no se pueden consultar sus Settings solo desde GitHub.
-Si Vercel no tiene Deployment Checks activos, no afirmar que se garantiza
-el bloqueo de producción para otras vías. Solicitar activar la protección
-de main y los Deployment Checks en la cuenta del proyecto.
+El push a main ejecuta la suite sobre el commit resultante. Publicar en Vercel
+únicamente el SHA exacto de main que haya superado las comprobaciones obligatorias.
+La publicación es explícita. Los cambios de rama y las fusiones no la disparan.
+Verificar el SHA que sirve el dominio público después de publicar.
 
 Pruebas que recorren las seis placas: una prueba Playwright por placa para
 no agotar el timeout global de 60 s al comprobar seis cuestionarios seguidos.
