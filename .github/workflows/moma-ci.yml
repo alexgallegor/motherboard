@@ -1,7 +1,6 @@
 name: MOMA checks
 on:
-  # Una ejecución por PR antes de fusionar y otra sobre el nuevo commit de main.
-  # No ejecutar push sobre ramas moma-web/*: eso duplicaría las pruebas del PR.
+  # Los borradores se prueban en local. La suite valida lotes y commits de main.
   push:
     branches: [main]
   pull_request:
@@ -15,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     name: Pruebas completas (seis placas)
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -41,27 +41,3 @@ jobs:
             .moma-ci/playwright-report/
           if-no-files-found: ignore
           retention-days: 7
-  publish-after-green:
-    name: Fusionar solo con pruebas correctas
-    needs: [validate]
-    if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.draft == false &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.user.login == 'alexgallegor' &&
-      startsWith(github.head_ref, 'moma-web/')
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
-      actions: write
-    steps:
-      - name: Fusionar solo tras la validación
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          gh pr merge "$PR_NUMBER" --repo "$GH_REPO" --squash --delete-branch
-          gh workflow run moma-ci.yml --repo "$GH_REPO" --ref main
