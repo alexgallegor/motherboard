@@ -361,3 +361,31 @@ test('cambio rápido de placa: textura y fotografía corresponden al último per
  await expect(page.locator('#contextLensDialog')).toHaveAttribute('data-board','aorus');
  expect(await page.evaluate(()=>document.getElementById('contextLensPhoto').getAttribute('href')===BOARD_TEXTURE_DATA)).toBe(true);
 });
+
+for(const level of ['basic','advanced']){
+ test('ga780 conserva el zócalo DDR3 individual en '+level,async({page})=>{
+   await board(page,'ga780','GA-780T-D3L');
+   await expect(page.locator('#loading')).toBeHidden();
+   await page.locator('#quizModeBtn').click();
+   await page.evaluate(()=>{Math.random=()=>.99999});
+   await page.locator('#'+level+'Start').click();
+   for(let q=0;q<5;q++){
+     if(q===3)await expect(page.locator('#quizQuestion')).toHaveText('Localiza: un zócalo DDR3');
+     const p=await page.evaluate(()=>{
+       const ram=COMPONENTS.find(c=>c.id==='ram');
+       const pos=project([toX(.911),Math.max(BASE_Y+.18,ram.a[2]*.70),toZ(.267)]);
+       const r=glState.canvas.getBoundingClientRect();
+       return {x:r.left+pos.x,y:r.top+pos.y};
+     });
+     await page.mouse.click(p.x,p.y);
+     expect(await page.evaluate(()=>[selected?.id,selected?.quizPiece])).toEqual(['ram',1]);
+     await page.locator('#quizAcceptBtn').click();
+   }
+   await expect(page.locator('.result-row').nth(3)).not.toHaveClass(/wrong/);
+   await page.locator('.result-row.wrong').first().getByRole('button',{name:'Revisar error en la placa'}).click();
+   await page.locator('#quizReviewMine').click();
+   expect(await page.evaluate(()=>[selected?.id,selected?.quizPiece])).toEqual(['ram',1]);
+   await page.locator('#quizReviewBack').click();
+   await expect(page.locator('.result-row')).toHaveCount(5);
+ });
+}

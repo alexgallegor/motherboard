@@ -38,7 +38,7 @@
   };
   // Etiquetas singulares incluso cuando el catálogo representa varios zócalos de un mismo tipo.
   const QUIZ_LABELS={
-    ga780:{ram:'un zócalo DDR3',pcie1:'una ranura PCI Express x1',pci:'una ranura PCI',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usbhead:'una cabecera USB interna',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 4 pines',fan:'un conector de ventilador',bios:'un chip DualBIOS'},
+    ga780:{north:'AMD 760G (PUENTE NORTE)',south:'AMD SB710 (PUENTE SUR)',ram:'un zócalo DDR3',pcie1:'una ranura PCI Express x1',pci:'una ranura PCI',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usbhead:'una cabecera USB interna',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 4 pines',fan:'un conector de ventilador',bios:'un chip DualBIOS'},
     b760:{ram:'un zócalo DDR4',pcie1:'una ranura PCI Express x1',m2cpu:'la ranura M.2 M2A_CPU',m2south:'una ranura M.2 del chipset',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usbhead:'una cabecera USB interna',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 8 pines',fan:'un conector de ventilador CPU',sysfan:'un conector de ventilador de caja',vrm:'la etapa VRM de alimentación CPU'},
     msi:{ram:'un zócalo DDR4',pcie1:'una ranura PCI Express x1',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usb2front:'una cabecera USB 2.0 frontal',atx:'el conector ATX_PWR1 de 24 pines',atx12:'el conector CPU_PWR1 de 8 pines',cpufan:'un conector para ventilador CPU',sysfan:'un conector para ventilador de caja',fpanel:'un conector del panel frontal',vrm:'la etapa VRM de alimentación CPU'},
     b850:{ram:'un zócalo DDR5',sata:'un puerto SATA',usbrear:'un puerto USB trasero',usb2front:'una cabecera USB 2.0 frontal',atx:'el conector ATX de 24 pines',atx12:'el conector CPU de 8 pines',cpufan:'un conector para ventilador CPU',sysfan:'un conector de ventilador de caja',vrm:'la etapa VRM de alimentación CPU'},
@@ -79,20 +79,49 @@
     return m;
   }
   function screenPolygon(c){
+    if(c.quizOutline)return c.quizOutline.map(project);
     const b=c.b,y=Math.max(BASE_Y+.18,c.a[2]*.70);
     return [[b[0],b[2]],[b[1],b[2]],[b[1],b[3]],[b[0],b[3]]]
       .map(([u,v])=>project([toX(u),y,toZ(v)]));
   }
-  function nearestByScreen(e){
+  // Footprints follow the GA-780 model coordinates, not the reference photo.
+  function quizPieces(c){
+    const footprints={
+      ram:[[.850,.267,.035,.470],[.911,.267,.035,.470]],
+      pci:[.899,.962].map(v=>[.432,v,.478,.026]),
+      pcie1:[.567,.704,.769,.837].map(v=>[.282,v,.145,.022]),
+      sata:[.750,.860].flatMap(u=>[.865,.895,.924].map(v=>[u,v,.089,.023])),
+      usbhead:[.482,.651].map(u=>[u,.987,.0741,.0216]),
+      fan:[[.194,.476,4],[.789,.025,3],[.976,.981,3],[.969,.584,3]]
+        .map(([u,v,n])=>[u,v,(n+.7)*.011,.0255]),
+      bios:[[.403,.785,.033,.026],[.406,.829,.033,.026]]
+    };
+    if(c.id==='usbrear'){
+      const x=toX(-.002)-.80;
+      return [.037,.328,.405].flatMap(v=>[.40,.80].map(h=>{
+        const y=BASE_Y+h,z0=toZ(v-.0275),z1=toZ(v+.0275);
+        return {...c,b:[-.085,.001,v-.0275,v+.0275],a:[-.043,v,y],
+          quizOutline:[[x,y-.135,z0],[x,y+.135,z0],[x,y+.135,z1],[x,y-.135,z1]]};
+      })).map((piece,index)=>({...piece,quizPiece:index}));
+    }
+    return footprints[c.id]?.map(([u,v,w,d],index)=>({
+      ...c,b:[u-w/2,u+w/2,v-d/2,v+d/2],a:[u,v,c.a[2]],quizPiece:index
+    }))||[c];
+  }
+  function nearestByScreen(e,individual=false){
     const r=glState.canvas.getBoundingClientRect();
     const x=e.clientX-r.left, y=e.clientY-r.top;
     const board=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>project([toX(u),BASE_Y,toZ(v)]));
     if(polygonDist(x,y,board)>38)return [];
     const ranked=[];
-    for(const c of COMPONENTS){
+    const components=individual?COMPONENTS.flatMap(quizPieces):COMPONENTS;
+    for(const c of components){
       const poly=screenPolygon(c);
       if(poly.some(p=>!p))continue;
-      const outside=polygonDist(x,y,poly),center=project([toX(c.a[0]),Math.max(BASE_Y+.18,c.a[2]*.70),toZ(c.a[1])]);
+      const outside=polygonDist(x,y,poly);
+      const center=c.quizOutline
+        ?{x:poly.reduce((sum,p)=>sum+p.x,0)/4,y:poly.reduce((sum,p)=>sum+p.y,0)/4}
+        :project([toX(c.a[0]),Math.max(BASE_Y+.18,c.a[2]*.70),toZ(c.a[1])]);
       if(!center)continue;
       const centerDist=Math.hypot(x-center.x,y-center.y);
       const area=Math.abs(poly.reduce((s,p,i)=>{const q=poly[(i+1)%poly.length];return s+p.x*q.y-q.x*p.y},0))/2;
@@ -102,7 +131,11 @@
     ranked.sort((a,b)=>a.score-b.score);
     if(!ranked.length || ranked[0].score>102)return [];
     const best=ranked[0].score;
-    let close=ranked.filter(d=>d.score <= best+32 && d.outside <= ranked[0].outside+23).slice(0,4);
+    const seen=new Set();
+    let close=ranked.filter(d=>{
+      if(d.score>best+32 || d.outside>ranked[0].outside+23 || seen.has(d.comp.id))return false;
+      seen.add(d.comp.id);return true;
+    }).slice(0,4);
     if(!close.length)close=[ranked[0]];
     return close.map(d=>d.comp);
   }
@@ -483,7 +516,7 @@
   }
   function acceptAnswer(){
     if(quiz.mode!=='active'||!selected)return;
-    quiz.answers.push({question:quiz.questions[quiz.index],answer:selected.id});
+    quiz.answers.push({question:quiz.questions[quiz.index],answer:selected.id,piece:selected.quizPiece});
     quiz.index++;selected=null;hovered=null;quiz.candidates=[];
     if(quiz.index>=5){finishQuiz();return}renderQuestion();
   }
@@ -493,10 +526,12 @@
   reviewBar.innerHTML='<strong id="quizReviewLabel"></strong><div><button id="quizReviewMine" type="button">Mi respuesta</button><button id="quizReviewCorrect" type="button">Ubicación correcta</button><button id="quizReviewBack" type="button">Volver al resumen</button></div>';
   stage.appendChild(reviewBar);
   let reviewScrollTop=0,reviewedAnswer=null;
-  function showReviewLocation(id){
+  function showReviewLocation(id,piece){
     const c=COMPONENTS.find(x=>x.id===id);
     if(!c)return;
-    selected=c;hovered=null;renderLibrary();renderDetail();focusOn(c);
+    selected=activeBoard==='ga780'?(quizPieces(c)[piece??0]||c):c;
+    hovered=null;renderLibrary();renderDetail();focusOn(selected);
+    if(selected.quizOutline){camera.tarAz=-Math.PI/2;camera.tarEl=.35}
   }
   function reviewAnswer(a,index){
     if(quiz.mode!=='finished')return;
@@ -521,7 +556,7 @@
   }
   byId('quizReviewMine').onclick=()=>{
     if(!reviewedAnswer)return;
-    showReviewLocation(reviewedAnswer.answer);
+    showReviewLocation(reviewedAnswer.answer,reviewedAnswer.piece);
     byId('quizReviewMine').setAttribute('aria-pressed','true');
     byId('quizReviewCorrect').setAttribute('aria-pressed','false');
   };
@@ -587,7 +622,7 @@
   canvas.addEventListener('pointerup',e=>{
     if(quiz.mode!=='active')return;
     const moving=!!pointerDown?.moved;
-    if(!moving)markCandidate(nearestByScreen(e));
+    if(!moving)markCandidate(nearestByScreen(e,activeBoard==='ga780'));
     pointerDown=null;e.stopImmediatePropagation();
   },true);
   canvas.addEventListener('dblclick',e=>{if(quiz.mode!=='explore'){e.stopImmediatePropagation();e.preventDefault()}},true);
