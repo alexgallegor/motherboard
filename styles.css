@@ -202,17 +202,17 @@
 /* Detalles 3D de memoria y alimentación: ficha y ampliación */
 .precision-panel{margin:11px 0 15px;padding:9px;border:1px solid #335571;border-radius:12px;background:#0b1c2b;min-width:0}
 .precision-panel[hidden]{display:none}
-.precision-panel header,.precision-modal header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.precision-panel header,:is(.precision-modal,.mount-dialog) header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .precision-panel b{font-size:10px;letter-spacing:.11em;color:#bedcef}
-.precision-panel button,.precision-modal button{border:1px solid #436885;background:#19334b;color:#eaf5fe;border-radius:7px;padding:6px 10px;cursor:pointer}
-.precision-panel button:hover,.precision-panel button:focus-visible,.precision-modal button:hover{background:#26516d;outline:2px solid #75c4e8}
+.precision-panel button,:is(.precision-modal,.mount-dialog) button{border:1px solid #436885;background:#19334b;color:#eaf5fe;border-radius:7px;padding:6px 10px;cursor:pointer}
+.precision-panel button:hover,.precision-panel button:focus-visible,:is(.precision-modal,.mount-dialog) button:hover{background:#26516d;outline:2px solid #75c4e8}
 .precision-image{border-radius:8px;overflow:hidden;background:#101c29}
 .precision-image svg{display:block;width:100%;height:auto;max-height:160px}
-.precision-panel p,.precision-modal p{font-size:11px;color:#acc4d7;line-height:1.45;margin:7px 3px 1px}
-.precision-modal{max-width:min(1000px,96vw);width:min(980px,96vw);border:1px solid #466a85;border-radius:16px;background:#0b1a2a;color:#ecf6fd;padding:17px;box-shadow:0 20px 70px #000b}
-.precision-modal::backdrop{background:#020a15b8;backdrop-filter:blur(4px)}
-.precision-modal strong{font-size:17px}
-.precision-modal svg{width:100%;height:auto;max-height:72vh;display:block;margin:13px 0 8px}
+.precision-panel p,:is(.precision-modal,.mount-dialog) p{font-size:11px;color:#acc4d7;line-height:1.45;margin:7px 3px 1px}
+:is(.precision-modal,.mount-dialog){max-width:min(1000px,96vw);width:min(980px,96vw);border:1px solid #466a85;border-radius:16px;background:#0b1a2a;color:#ecf6fd;padding:17px;box-shadow:0 20px 70px #000b}
+:is(.precision-modal,.mount-dialog)::backdrop{background:#020a15b8;backdrop-filter:blur(4px)}
+:is(.precision-modal,.mount-dialog) strong{font-size:17px}
+:is(.precision-modal,.mount-dialog) svg{width:100%;height:auto;max-height:72vh;display:block;margin:13px 0 8px}
 
 /* Puertos traseros integrados; identificación contextual solo para los SATA laterales. */
 #sataEdgeLabels{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
@@ -232,3 +232,43 @@
 .quiz-review-mode #rearBtn{opacity:.35;pointer-events:none}
 @media(max-width:630px){.quiz-review-banner{top:48px;left:8px;right:8px;transform:none;width:auto;padding:8px 10px}.quiz-review-banner strong{width:100%}.quiz-review-banner button{padding:7px;font-size:10px}}
 
+
+/* Lección interactiva de montaje. */
+.mount-panel{margin-top:16px;padding:10px}
+.mount-panel[hidden],#mountBody [hidden]{display:none!important}
+.mount-heading{display:grid;gap:4px;margin:9px 0 11px}
+.mount-heading strong{font-size:15px;line-height:1.3}
+.mount-heading span{color:#91abc5;font-size:11px}
+.mount-modes,.mount-actions,.mount-view-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:8px 0}
+#mountBody button{min-width:0;font-size:11px;line-height:1.25;padding:8px 5px}
+#mountBody button:disabled{opacity:.42;cursor:not-allowed}
+.mount-modes button[aria-pressed=true],.mount-progress button[aria-current=step]{background:#21516a;border-color:#70c8ec;color:#ebf9ff}
+.mount-scene{position:relative;border-radius:8px;overflow:hidden;border:1px solid #28465c;background:#0b1522}
+#mountCanvas{display:block;width:100%;height:258px;touch-action:none;cursor:grab}
+#mountCanvas:active{cursor:grabbing}
+#mountCanvas[hidden]{display:none}
+.mount-scene-note{position:absolute;bottom:6px;left:6px;right:6px;padding:4px;text-align:center;background:#091724d9;border-radius:4px;font-size:9px;color:#c3d6e8;pointer-events:none}
+.mount-view-buttons{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,27px);gap:3px}
+#mountBody .mount-view-buttons button{font-size:10px;padding:6px 2px}
+.mount-progress{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:14px 0 10px}
+.mount-progress button.done{border-color:#477f71;color:#a1d9bc}
+.mount-instructions{min-height:115px}
+#mountCounter{font-size:10px;color:#78bada;font-weight:700}
+.mount-instructions h3{margin:5px 0 4px;font-size:15px;line-height:1.2}
+.mount-instructions p{margin:0;color:#c5d6e6;font-size:12px;line-height:1.5}
+#mountStatus{padding:7px;background:#102e42;border-radius:6px;color:#c3e3ed}
+#mountFeedback{border-left:3px solid #71c3ec;padding:7px;background:#12273b;min-height:44px}
+#mountFeedback[data-kind=error]{border-color:#f5ab90;color:#ffd2c6}
+#mountFeedback[data-kind=success]{border-color:#8ad0af;color:#b5edce}
+.mount-caption{font-size:10px!important;color:#9eb7c9!important;line-height:1.5!important;margin-top:12px!important}
+.mount-caption a{color:#8cdafb}
+.mount-dialog{max-height:92dvh;overflow:auto}
+.mount-dialog #mountBody{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(210px,1fr);gap:7px 18px;align-items:start}
+.mount-dialog .mount-heading,.mount-dialog .mount-modes,.mount-dialog .mount-caption{grid-column:1/-1}
+.mount-dialog .mount-scene{grid-column:1;grid-row:3/7}
+.mount-dialog #mountCanvas{height:clamp(280px,48vh,540px)}
+.mount-dialog .mount-view-buttons{grid-column:1;grid-row:7}
+.mount-dialog .mount-progress,.mount-dialog .mount-instructions,.mount-dialog .mount-actions,.mount-dialog #mountPracticeControls{grid-column:2}
+.mount-dialog .mount-instructions{min-height:0}
+@media(min-width:631px) and (max-width:930px){.mount-panel{grid-column:1/-1}}
+@media(max-width:650px){.mount-dialog #mountBody{display:block}.mount-dialog #mountCanvas{height:300px}}

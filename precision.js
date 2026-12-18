@@ -126,7 +126,7 @@
   }
   function refresh(){
     const c=selected,ok=c&&['cpu','ram','atx','atx12'].includes(c.id);
-    wrap.hidden=!ok;if(!ok)return;
+    wrap.hidden=!ok||(activeBoard==='ga780'&&c.id==='cpu');if(wrap.hidden)return;
     const isCpu=c.id==='cpu',isRam=c.id==='ram',svg=isCpu?socketGraphic():(isRam?ramGraphic():powerGraphic(c.id));
     document.getElementById('precisionImage').innerHTML=svg;
     document.getElementById('precisionImage').setAttribute('aria-label',isCpu?'Socket de CPU con retención y contactos':(isRam?'Zócalos de memoria RAM con contactos metálicos y pestañas':'Conector de alimentación con cavidades hembra'));

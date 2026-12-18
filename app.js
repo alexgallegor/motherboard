@@ -181,6 +181,8 @@ function header(u,v,cols,rows,su,sv,col=C.white){
 // reales. Se permiten uniones internas de un ensamblaje, no penetraciones entre
 // piezas independientes. Los cilindros se verifican por su sección circular.
 let ga780GeometryAudit=null;
+// Contexto real de la escena, sin el zócalo estático, para la lección de montaje.
+let ga780MountContext=null;
 function ga780Build(){
  const parts=[],primitives=[];
  const originalBox=mesh.box,originalCylinder=mesh.cylinder;
@@ -197,7 +199,9 @@ function ga780Build(){
  const cap=(u,v,r=.20)=>{cyl(u,v,r,.45,[.28,.41,.52]);cyl(u,v,r*.89,.055,[.79,.83,.85],BASE_Y+.45);cyl(u,v,r*.55,.008,[.60,.65,.71],BASE_Y+.505)};
  try{
   mesh.box(0,0,0,BOARD_W,.30,BOARD_D,C.board);
+  const mountStart=mesh.a.length;
   P('cpu',()=>cpuSocket('am3',.558,.258,.292,.164));
+  const mountEnd=mesh.a.length;
   P('north',()=>{
     box(.600,.531,.334,.148,.57,C.darkSilver);
     for(let i=0;i<17;i++)box(.445+i*.019,.531,.011,.148,.92,i%2?C.silver:C.lightSilver,BASE_Y+.57);
@@ -263,6 +267,7 @@ function ga780Build(){
   P('clr-cmos',()=>{for(const u of [.447,.464]){box(u,.863,.006,.006,.22,C.gold);box(u,.863,.013,.009,.06,C.black2)}});
   for(const [i,[u,v]] of [[.121,.018],[.896,.574],[.025,.573],[.893,.950],[.054,.973]].entries())
     P('mount-'+i,()=>{cyl(u,v,.28,.04,C.silver,BASE_Y+.03);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)});
+  ga780MountContext=new Float32Array([...mesh.a.slice(0,mountStart),...mesh.a.slice(mountEnd)]);
  }finally{mesh.box=originalBox;mesh.cylinder=originalCylinder}
  const eps=.025,intersects=(a,b)=>{
    if(Math.min(a.x+a.w/2,b.x+b.w/2)-Math.max(a.x-a.w/2,b.x-b.w/2)<=eps||
@@ -370,7 +375,8 @@ const prog=makeProgram(gl,vs,fs);glState.program=prog;glState.loc={aP:gl.getAttr
 function useBuffer(buf){const gl=glState.gl,l=glState.loc;gl.bindBuffer(gl.ARRAY_BUFFER,buf.buffer);let stride=44;for(const [loc,size,offset] of [[l.aP,3,0],[l.aN,3,12],[l.aC,3,24],[l.aUV,2,36]]){gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,stride,offset)}}
 function resize(){const gl=glState.gl;if(!gl&&!glState.fallbackCtx)return;let r=glState.canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.floor(r.width*dpr)),h=Math.max(1,Math.floor(r.height*dpr));if(glState.canvas.width!==w||glState.canvas.height!==h){glState.canvas.width=w;glState.canvas.height=h;if(gl)gl.viewport(0,0,w,h)}glState.canvasW=r.width;glState.canvasH=r.height}
 let last=0;
-function frame(t){if(!glState.gl&&!glState.fallbackCtx)return;const dt=clamp((t-last)/16.667,0,3);last=t;let alpha=1-Math.pow(.82,dt);camera.az=lerp(camera.az,camera.tarAz,alpha);camera.el=lerp(camera.el,camera.tarEl,alpha);camera.dist=lerp(camera.dist,camera.tarDist,alpha);for(let i=0;i<3;i++)camera.target[i]=lerp(camera.target[i],camera.tarTarget[i],alpha);resize();draw();renderTags();renderSataPortLabels3D();let zl=Math.round(FIT_DIST/camera.dist*100)+' %';if($('zoomLabel').textContent!==zl)$('zoomLabel').textContent=zl;requestAnimationFrame(frame)}
+function frame(t){if(!glState.gl&&!glState.fallbackCtx)return;const dt=clamp((t-last)/16.667,0,3);last=t;// La escena principal queda detrás del diálogo de montaje; evita competir con su WebGL.
+if($('mountDialog')?.open){requestAnimationFrame(frame);return}let alpha=1-Math.pow(.82,dt);camera.az=lerp(camera.az,camera.tarAz,alpha);camera.el=lerp(camera.el,camera.tarEl,alpha);camera.dist=lerp(camera.dist,camera.tarDist,alpha);for(let i=0;i<3;i++)camera.target[i]=lerp(camera.target[i],camera.tarTarget[i],alpha);resize();draw();renderTags();renderSataPortLabels3D();let zl=Math.round(FIT_DIST/camera.dist*100)+' %';if($('zoomLabel').textContent!==zl)$('zoomLabel').textContent=zl;requestAnimationFrame(frame)}
 function draw(){if(glState.fallbackCtx){drawFallback();return}const gl=glState.gl,l=glState.loc,basis=cameraBasis(),view=viewMatrix(basis),proj=mPerspective(.74,glState.canvasW/glState.canvasH,.1,160);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(glState.program);gl.uniformMatrix4fv(l.uV,false,view);gl.uniformMatrix4fv(l.uP,false,proj);gl.uniform3fv(l.uEye,new Float32Array(basis.eye));gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,glState.texture);gl.uniform1i(l.uTex,0);
  gl.uniform1f(l.uUseTexture,0);useBuffer(glState.drawBuffer);gl.drawArrays(gl.TRIANGLES,0,glState.drawBuffer.count);
  gl.uniform1f(l.uUseTexture,1);useBuffer(glState.boardBuffer);gl.drawArrays(gl.TRIANGLES,0,glState.boardBuffer.count);
