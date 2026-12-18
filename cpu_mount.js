@@ -48,7 +48,7 @@
       <p class="mount-caption">Modelo didáctico 3D. La distribución de orificios y pines es esquemática, no un pinout. Comprueba la compatibilidad CPU y BIOS antes de un montaje real. <a href="https://download1.gigabyte.com/Files/Manual/mb_manual_ga-780t-d3l_v.3.1_e.pdf#page=14" target="_blank" rel="noopener noreferrer">Manual, págs. 13–14</a>.</p>
     </div>`;
   $('detailManual').insertAdjacentElement('afterend',section);
-  const dialog=document.createElement('dialog');dialog.id='mountDialog';dialog.className='precision-modal mount-dialog';
+  const dialog=document.createElement('dialog');dialog.id='mountDialog';dialog.className='mount-dialog';
   dialog.innerHTML='<header><strong>Montaje del procesador · AM3+</strong><button type="button" id="mountClose">Cerrar ×</button></header>';
   document.body.appendChild(dialog);
   const body=$('mountBody'),canvas=$('mountCanvas'),progress=section.querySelector('.mount-progress');
@@ -113,14 +113,18 @@
   function stop(){clearTimeout(timer);timer=0;playing=false;get('mountPlay').textContent='Reproducir'}
   function cancel(){cancelAnimationFrame(animation);animation=0;busy=false}
   function animate(to,done=()=>{}){
-    cancel();const from={...pose},started=performance.now(),duration=reduceMotion.matches?0:850;
+    cancel();
+    // Respeta la preferencia de movimiento reducido sin depender de un frame
+    // de GPU antes de devolver el control al alumno.
+    if(reduceMotion.matches){pose={...to};draw();updateButtons();done();return}
+    const from={...pose},started=performance.now(),duration=850;
     busy=true;updateButtons();
     function frame(t){
       if(!active){cancel();return}
       const u=duration?clampv((t-started)/duration,0,1):1,e=u*u*(3-2*u);
       for(const k of Object.keys(to))pose[k]=from[k]+(to[k]-from[k])*e;
       draw();
-      if(u<1)animation=requestAnimationFrame(frame);else{busy=false;animation=0;draw();updateButtons();done()}
+      if(u<1)animation=requestAnimationFrame(frame);else{busy=false;animation=0;updateButtons();done()}
     }
     animation=requestAnimationFrame(frame);
   }
