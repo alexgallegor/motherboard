@@ -144,6 +144,10 @@
     if(mode!=='guided')return;
     if(!automatic)stop();
     showStep(clampv(n,0,5));
+    // La esquina polarizada queda al fondo en la vista inicial. Acercarla
+    // en el paso de orientación sin sobrescribir una cámara personalizada.
+    if(step===2&&az===.85&&el===.52){az=-2.35;el=.42}
+    else if(step!==2&&az===-2.35&&el===.42){az=.85;el=.52}
     // Ir a pasos no adyacentes mediante estados físicamente válidos.
     // Retroceder o saltar reinicia primero; nunca interpola una CPU a través de un socket cerrado.
     if(Math.abs(step-lastGuided)>1||step<lastGuided){cancel();pose={...targets[step]};draw();updateButtons();if(automatic&&playing)schedule()}

@@ -27,7 +27,7 @@ const CpuMountGeometry=(()=>{
     for(let j=0;j<grid;j++)for(let i=0;i<=grid;i++)b(m,-extent+i*pitch,y,(j-15)*pitch,strip,h,hole,color.rim);
     for(let i=0;i<grid;i++)for(let j=0;j<grid;j++)if(!holes.has(i+','+j))
       b(m,(i-15)*pitch,y,(j-15)*pitch,hole,h,hole,color.rim);
-    mark(m,-2.16,.625,-2.17,.23);
+    mark(m,-2.18,.625,-2.22,.30);
     // Mecanismo ZIF sobre el borde inferior, como en la escena GA780.
     b(m,0,.48,2.52,5.45,.25,.19,color.plastic);
     b(m,-2.65,.52,2.58,.22,.29,.34,color.rim);
@@ -51,7 +51,7 @@ const CpuMountGeometry=(()=>{
     b(m,0,.11,0,4.24,.22,4.24,color.substrate);
     b(m,0,.34,0,3.82,.24,3.82,color.lid);
     b(m,0,.467,0,3.60,.014,3.60,[.78,.82,.82]);
-    mark(m,-2.04,.223,-2.04,.22);
+    mark(m,-2.10,.223,-2.10,.19);
     // Cada pin tiene relieve y sección cuadrada visible, unión al sustrato.
     for(const p of contacts)b(m,p.x,-.14,p.z,.040,.28,.040,color.gold);
     return m;

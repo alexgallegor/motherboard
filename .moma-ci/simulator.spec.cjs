@@ -22,7 +22,7 @@ test('seis placas y dos modos',async({page})=>{
  await expect(page.locator('#advancedStart')).toBeVisible();
 });
 for(const [id,name] of boards){
- test(id+' carga WebGL, RAM, alimentación y ficha',async({page},info)=>{
+ test(id+' carga WebGL, RAM y alimentación',async({page})=>{
    await board(page,id,name);
    const v=await page.evaluate(()=>({
      gl:!!glState.gl,triangles:glState.drawBuffer?.count||0,n:COMPONENTS.length,ram:dimmSocketProfile(),
@@ -44,6 +44,10 @@ for(const [id,name] of boards){
    expect(v.ram.pins).toBe(id==='ga780'?240:288);
    expect(v.ram.contactsPerSide).toBe(v.ram.pins/2);
    expect(v.ram.generation).toBe(id==='ga780'?3:(id==='b850'?5:4));
+ });
+ test(id+' fichas y ampliación CPU, RAM y alimentación',async({page})=>{
+   await board(page,id,name);
+   const generation=id==='ga780'?3:(id==='b850'?5:4);
    for(const comp of ['cpu','ram','atx','atx12']){
      await page.evaluate(id=>choose(id,false),comp);
      await expect(page.locator('#detailTitle')).not.toBeEmpty();
@@ -54,11 +58,14 @@ for(const [id,name] of boards){
      }
      await expect(page.locator('.precision-panel:not(.mount-panel)')).toBeVisible();
      await expect(page.locator('#precisionImage svg')).toBeVisible();
-     if(comp==='ram')await expect(page.locator('#precisionImage svg')).toContainText('DDR'+v.ram.generation);
+     if(comp==='ram')await expect(page.locator('#precisionImage svg')).toContainText('DDR'+generation);
      await page.locator('#precisionZoom').click();
      await expect(page.locator('.precision-modal')).toBeVisible();
      await page.locator('#precisionClose').click();
    }
+ });
+ test(id+' panel trasero y puertos SATA en vista lateral',async({page},info)=>{
+   await board(page,id,name);
    await page.locator('#resetBtn').click();
    await expect(page.locator('#rearBtn')).toHaveCount(0);
    await expect(page.locator('#rearView')).toBeHidden();
@@ -70,7 +77,9 @@ for(const [id,name] of boards){
    await expect(page.locator('#canvas3d')).toBeVisible();
    await page.evaluate(()=>{camera.tarDist=24;camera.dist=24;});
    await expect(page.locator('#sataEdgeLabels .sata-edge-label')).toHaveCount(id==='ga780'||id==='msi'?6:4);
-   await info.attach('vista-'+id,{body:await page.locator('#stage').screenshot(),contentType:'image/png'});
+   const png=await page.locator('#canvas3d').evaluate(c=>c.toDataURL('image/png').split(',')[1]);
+   expect(png.length).toBeGreaterThan(1000);
+   await info.attach('vista-'+id,{body:Buffer.from(png,'base64'),contentType:'image/png'});
  });
  for(const [level,button] of [['basic','basicStart'],['advanced','advancedStart']]){
    test(id+' cuestionario '+level,async({page})=>{
