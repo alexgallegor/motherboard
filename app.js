@@ -181,6 +181,8 @@ function header(u,v,cols,rows,su,sv,col=C.white){
 // reales. Se permiten uniones internas de un ensamblaje, no penetraciones entre
 // piezas independientes. Los cilindros se verifican por su sección circular.
 let ga780GeometryAudit=null;
+// Contexto real de la escena, sin el zócalo estático, para la lección de montaje.
+let ga780MountContext=null;
 function ga780Build(){
  const parts=[],primitives=[];
  const originalBox=mesh.box,originalCylinder=mesh.cylinder;
@@ -197,7 +199,9 @@ function ga780Build(){
  const cap=(u,v,r=.20)=>{cyl(u,v,r,.45,[.28,.41,.52]);cyl(u,v,r*.89,.055,[.79,.83,.85],BASE_Y+.45);cyl(u,v,r*.55,.008,[.60,.65,.71],BASE_Y+.505)};
  try{
   mesh.box(0,0,0,BOARD_W,.30,BOARD_D,C.board);
+  const mountStart=mesh.a.length;
   P('cpu',()=>cpuSocket('am3',.558,.258,.292,.164));
+  const mountEnd=mesh.a.length;
   P('north',()=>{
     box(.600,.531,.334,.148,.57,C.darkSilver);
     for(let i=0;i<17;i++)box(.445+i*.019,.531,.011,.148,.92,i%2?C.silver:C.lightSilver,BASE_Y+.57);
@@ -263,6 +267,7 @@ function ga780Build(){
   P('clr-cmos',()=>{for(const u of [.447,.464]){box(u,.863,.006,.006,.22,C.gold);box(u,.863,.013,.009,.06,C.black2)}});
   for(const [i,[u,v]] of [[.121,.018],[.896,.574],[.025,.573],[.893,.950],[.054,.973]].entries())
     P('mount-'+i,()=>{cyl(u,v,.28,.04,C.silver,BASE_Y+.03);cyl(u,v,.17,.045,C.black2,BASE_Y+.072)});
+  ga780MountContext=new Float32Array([...mesh.a.slice(0,mountStart),...mesh.a.slice(mountEnd)]);
  }finally{mesh.box=originalBox;mesh.cylinder=originalCylinder}
  const eps=.025,intersects=(a,b)=>{
    if(Math.min(a.x+a.w/2,b.x+b.w/2)-Math.max(a.x-a.w/2,b.x-b.w/2)<=eps||

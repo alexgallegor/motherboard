@@ -47,7 +47,12 @@ for(const [id,name] of boards){
    for(const comp of ['cpu','ram','atx','atx12']){
      await page.evaluate(id=>choose(id,false),comp);
      await expect(page.locator('#detailTitle')).not.toBeEmpty();
-     await expect(page.locator('.precision-panel')).toBeVisible();
+     if(id==='ga780'&&comp==='cpu'){
+       await expect(page.locator('#cpuMount')).toBeVisible();
+       await expect(page.locator('#mountCanvas')).toHaveAttribute('data-rendered','true');
+       continue;
+     }
+     await expect(page.locator('.precision-panel:not(.mount-panel)')).toBeVisible();
      await expect(page.locator('#precisionImage svg')).toBeVisible();
      if(comp==='ram')await expect(page.locator('#precisionImage svg')).toContainText('DDR'+v.ram.generation);
      await page.locator('#precisionZoom').click();
