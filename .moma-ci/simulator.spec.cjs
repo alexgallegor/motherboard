@@ -198,3 +198,76 @@ test('GA-780T-D3L: primitivas sin penetraciones, PCB sin duplicados y cambio de 
  await page.locator('#boardSelect').selectOption('ga780');
  expect(await page.evaluate(()=>ga780GeometryAudit.collisions)).toEqual([]);
 });
+
+ 
+// El visor contextual conserva la fotografía original. El círculo y su
+// aumento se controlan de forma independiente, sin modificar el viewBox.
+async function circularLensSnapshot(page){
+ return page.evaluate(()=>{
+  const v=document.getElementById('contextLensView'),r=document.getElementById('contextLensRing');
+  const im=document.getElementById('contextLensPhoto'),vb=v.viewBox.baseVal;
+  const b=document.getElementById('contextLensOutlines').getBBox();
+  const clip=document.getElementById('contextLensClipCircle');
+  return {box:[vb.x,vb.y,vb.width,vb.height],x:+r.getAttribute('cx'),y:+r.getAttribute('cy'),
+   radius:+r.getAttribute('r'),zoom:+v.dataset.magnification,
+   clip:[+clip.getAttribute('cx'),+clip.getAttribute('cy'),+clip.getAttribute('r')],
+   transform:document.getElementById('contextLensMagnified').getAttribute('transform'),
+   original:im.getAttribute('href')===BOARD_TEXTURE_DATA,W:+im.getAttribute('width'),H:+im.getAttribute('height'),
+   center:[b.x+b.width/2,b.y+b.height/2],selected:selected?.id};
+ });
+}
+for(const [id,name] of boards){
+ for(const comp of ['cpu','ram','battery','sata']){
+  test(id+' lupa circular '+comp+' conserva el contexto',async({page},info)=>{
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await board(page,id,name);
+   await page.evaluate(k=>choose(k,false),comp);
+   await expect(page.locator('#lensToggle')).toBeEnabled();
+   await page.locator('#lensToggle').click();
+   await expect(page.locator('#contextLensDialog')).toHaveAttribute('data-board',id);
+   await expect(page.locator('#contextLensDialog')).toHaveAttribute('data-component',comp);
+   await expect(page.locator('#contextLensView')).toHaveAttribute('data-magnification','2.5');
+   const a=await circularLensSnapshot(page);
+   expect(a.original).toBe(true);expect(a.W).toBeGreaterThan(0);expect(a.H).toBeGreaterThan(0);
+   expect(a.radius).toBeGreaterThan(0);expect(a.clip).toEqual([a.x,a.y,a.radius]);
+   expect(a.box[0]).toBeLessThanOrEqual(0);expect(a.box[1]).toBeLessThanOrEqual(0);
+   expect(a.box[0]+a.box[2]).toBeGreaterThanOrEqual(a.W);
+   expect(a.box[1]+a.box[3]).toBeGreaterThanOrEqual(a.H);
+   expect(Math.abs(a.box[0]+a.box[2]/2-a.center[0])).toBeLessThan(.05);
+   expect(Math.abs(a.box[1]+a.box[3]/2-a.center[1])).toBeLessThan(.05);
+   const rect=await page.locator('#contextLensView').boundingBox();
+   await page.mouse.move(rect.x+rect.width/2+45,rect.y+rect.height/2+35);
+   await expect.poll(async()=>{const b=await circularLensSnapshot(page);return Math.abs(b.x-a.x)+Math.abs(b.y-a.y)}).toBeGreaterThan(1);
+   const b=await circularLensSnapshot(page);expect(b.box).toEqual(a.box);expect(b.transform).not.toEqual(a.transform);
+   await page.locator('#contextLensPlus').click();
+   await expect.poll(async()=>(await circularLensSnapshot(page)).zoom).toBeGreaterThan(a.zoom);
+   const c=await circularLensSnapshot(page);expect(c.box).toEqual(a.box);expect(c.transform).not.toEqual(b.transform);
+   await page.locator('#contextLensMinus').click();
+   await expect(page.locator('#contextLensView')).toHaveAttribute('data-magnification','2.5');
+   await page.locator('#contextLensHighlight').click();
+   await expect(page.locator('#contextLensOutlines')).toBeHidden();
+   await expect(page.locator('#contextLensRing')).toBeVisible();
+   await page.locator('#contextLensHighlight').click();
+   await page.locator('#contextLensFocus').click();
+   await expect.poll(async()=>{const d=await circularLensSnapshot(page);return Math.abs(d.x-a.x)+Math.abs(d.y-a.y)}).toBeLessThan(.05);
+   await info.attach('lupa-circular-'+id+'-'+comp,{body:await page.locator('#contextLensDialog').screenshot(),contentType:'image/png'});
+   await page.keyboard.press('Escape');
+   await expect(page.locator('#contextLensDialog')).toBeHidden();
+   expect(await page.evaluate(()=>selected?.id)).toBe(comp);expect(errors).toEqual([]);
+  });
+ }
+}
+test('lupa circular: no conserva la fotografía de una placa anterior',async({page})=>{
+ await board(page,'ga780','GA-780T-D3L');
+ await page.evaluate(()=>choose('cpu',false));
+ await expect(page.locator('#lensToggle')).toBeEnabled();
+ await page.locator('#lensToggle').click();
+ await page.keyboard.press('Escape');
+ await page.locator('#boardSelect').selectOption('asus');
+ await page.evaluate(()=>choose('cpu',false));
+ await expect(page.locator('#lensToggle')).toBeEnabled();
+ await page.locator('#lensToggle').click();
+ await expect(page.locator('#contextLensDialog')).toHaveAttribute('data-board','asus');
+ expect((await circularLensSnapshot(page)).original).toBe(true);
+ await page.locator('#contextLensClose').click();
+});
