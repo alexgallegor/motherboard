@@ -71,6 +71,12 @@ for(const [id,w,d] of profiles){
   if(a.lo.every((x,k)=>Math.abs(x-b.lo[k])<1e-7)&&a.hi.every((x,k)=>Math.abs(x-b.hi[k])<1e-7)&&a.kind===b.kind)coincident.push(record);
   (a.group&&a.group===b.group?internal:candidates).push(record);
  }
+ if(id==='asus'){
+   const sata=p=>p.group?.startsWith('sataDataPort3D#');
+   assert.equal(new Set(solids.filter(sata).map(p=>p.group)).size,4,'ASUS: faltan bloques SATA');
+   assert(!candidates.some(({a,b})=>sata(primitives[a])||sata(primitives[b])),
+     'ASUS: interferencia entre un puerto SATA y otro componente');
+ }
  const result={id,dimensions:[w,d],units:'scene units (PCB dimensions in cm)',tolerance:eps,vertices,base,primitives,outside,belowPcb,surfaces,candidates,internal,coincident,
   limitations:['Source provenance and assembly occurrences are not full physical semantic grouping.','Candidate AABB/circular overlaps require manual classification, including same-assembly joints.','Direct triangle/face surfaces are inventoried but not yet narrow-phase tested; texture mapping and surface coincidence require separate review.','Rear overhangs require hardware-specific validation.']};
  fs.writeFileSync(path.join(out,'inventory-'+id+'.json'),JSON.stringify(result));

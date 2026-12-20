@@ -114,7 +114,7 @@ function frontPanelPins3D(){
  b760:{u:.905,v:.978,n:10,missing:1},
  msi:{u:.888,v:.984,n:10,missing:1,extra:{u:.790,v:.984,n:4}},
  b850:{u:.940,v:.934,n:10,missing:1},
- asus:{u:.835,v:.981,n:10,missing:1},
+ asus:{u:.646,v:.976,n:5,missing:1},
  aorus:{u:.830,v:.981,n:10,missing:1}
  }[activeBoard];
  if(!spec)throw Error("F_PANEL no localizado");
@@ -146,7 +146,7 @@ function sataPortLabels3D(){
  b760:{z:[.723,.764,.807,.845],prefix:'SATA3'},
  msi:{z:[.700,.741,.784,.827,.868,.911],prefix:'SATA'},
  b850:{z:[.745,.805,.85,.89],prefix:'SATA3'},
- asus:{x:[.72,.78,.84,.90],z:[.972,.972,.972,.972],prefix:'SATA6G'},
+ asus:{x:[.762,.822,.882,.942],z:[.976,.976,.976,.976],prefix:'SATA6G'},
  aorus:{z:[.78,.84,.89,.94],prefix:'SATA3'}
  }[activeBoard];
  if(!profiles)return;

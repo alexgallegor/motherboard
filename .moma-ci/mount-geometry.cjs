@@ -7,13 +7,14 @@ for(const f of ['board2.js','msi.js','b850.js','asus.js','aorus.js','cpu_socket.
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8').replace(/\nmain\(\);\s*$/,'\n'),ctx,{filename:f});
 }
 // Base main 178495745 con alturas corregidas en audio (excepto GA780) y USB B760.
+// ASUS: F_PANEL de 9 pines, SATA, USB y SPEAKER ajustados a la imagen.
 // Incluyen geometría interna y panel posterior/frontal; no certifican defectos preexistentes.
 const boards=[
  ['ga780',19,30.5,84318,'d3ceaeee79a44b3d8724b37404bb28b883f778ed4864025e0526b1711bf879f7'],
  ['b760',24.4,30.5,63822,'be82248ac2a27534ff36c6d7b60e2f0b5ebcee286e4f59c0188a115f9d863a07'],
  ['msi',24.4,30.5,67008,'dea335cbbbb504789ff4cdb57b8ffde05e0a265e4cf5a687d5c1ccb0c087ad26'],
  ['b850',24.4,24.4,56220,'238c54823f8285f0ab9bce91e63a877a51d27e75505f11bcc4e3ef03de47f0ad'],
- ['asus',24.4,24.4,59607,'171478845a1e92e9fe450d33d7363c0daad3cf30c30bea328a3d09878dc61795'],
+ ['asus',24.4,24.4,58095,'ef8dd9ccbbd3b87fd2c736a27e5f8c70c21851052ee767e1e4eca2cef14a2b49'],
  ['aorus',24.4,24.4,50352,'e6b4f681ce17b773375a33b7cacc157b93189b402e461a9737991117b22d29d1']
 ];
 const report={boards:[],lesson:{}};
