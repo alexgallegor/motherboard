@@ -49,7 +49,7 @@ function buildMSIGeometry(){
  const black=[.09,.10,.12],matte=[.16,.17,.20],metal=[.67,.70,.73],dark=[.24,.27,.30],gold=[.70,.54,.33];
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,[.045,.051,.06]);
  // AMD AM4, cuerpo PGA ZIF y marco de retención.
- cpuSocket('am4',.542,.306,.244,.212);
+ recordSocket(.542,.306,()=>cpuSocket('am4',.542,.306,.244,.212));
  // Disipador MSI vertical de VRM e I/O.
  box(.219,.297,.230,.421,1.75,matte);
  for(let i=0;i<14;i++)box(.145+i*.012,.30,.007,.40,.12,dark,BASE_Y+1.75);

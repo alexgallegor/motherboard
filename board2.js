@@ -47,7 +47,7 @@ function buildB760Geometry(){
  const blk=[.10,.125,.16],dark=[.18,.21,.25],dark2=[.27,.30,.34],silver=[.66,.69,.73],gunmetal=[.35,.38,.43],cream=[.89,.87,.82];
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,[.055,.059,.067]);
  // Intel LGA1700, contactos LGA, bisagra y palanca.
- cpuSocket('lga1700',.528,.293,.249,.226);
+ recordSocket(.528,.293,()=>cpuSocket('lga1700',.528,.293,.249,.226));
  // Disipadores oscuros y sus aletas: parte superior, izquierda y chipset.
  box(.510,.093,.34,.075,1.15,[.16,.17,.20]);
  for(let i=0;i<25;i++)box(.347+i*.0135,.109,.009,.038,.16,[.23,.25,.29],BASE_Y+1.15);

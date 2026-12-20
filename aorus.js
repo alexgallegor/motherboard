@@ -40,7 +40,7 @@ const AORUS_REAR_INFO={
 function buildAorusGeometry(){
  const black=[.09,.10,.12],dark=[.17,.19,.22],metal=[.70,.73,.76];
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,[.045,.05,.055]);
- cpuSocket('am4',.55,.365,.29,.26);
+ recordSocket(.55,.365,()=>cpuSocket('am4',.55,.365,.29,.26));
  // Los disipadores serigrafiados y cepillados quedan visibles en la fotografía real.
  // El relieve sólo perfila sus bordes para no tapar el diseño de AORUS.
  box(.15,.304,.012,.50,.28,metal);box(.164,.56,.242,.012,.24,metal);

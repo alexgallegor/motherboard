@@ -41,7 +41,7 @@ const B850_REAR_INFO={
 function buildB850Geometry(){
  const black=[.09,.10,.12],dark=[.17,.19,.22],metal=[.70,.73,.76],gold=[.72,.54,.30];
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,[.045,.05,.055]);
- cpuSocket('am5',.54,.325,.28,.29);
+ recordSocket(.54,.325,()=>cpuSocket('am5',.54,.325,.28,.29));
  box(.18,.31,.222,.428,1.8,dark);box(.492,.052,.364,.08,1.1,dark);
  for(let i=0;i<14;i++)box(.10+i*.014,.31,.006,.42,.09,black,BASE_Y+1.80);
  for(const u of [.758,.796,.834,.872])slot(u,.34,.023,.54,black,'z',true);
