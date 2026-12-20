@@ -49,17 +49,17 @@ function buildB760Geometry(){
  // Intel LGA1700, contactos LGA, bisagra y palanca.
  cpuSocket('lga1700',.528,.293,.249,.226);
  // Disipadores oscuros y sus aletas: parte superior, izquierda y chipset.
- box(.483,.083,.395,.107,1.15,[.16,.17,.20]);
- for(let i=0;i<25;i++)box(.292+i*.0155,.126,.009,.048,.55,[.23,.25,.29],BASE_Y+.7);
- box(.21,.277,.174,.515,1.65,[.16,.18,.21]);
- for(let i=0;i<12;i++)box(.142+i*.0116,.292,.005,.414,.36,dark2,BASE_Y+1.58);
+ box(.510,.093,.34,.075,1.15,[.16,.17,.20]);
+ for(let i=0;i<25;i++)box(.347+i*.0135,.109,.009,.038,.16,[.23,.25,.29],BASE_Y+1.15);
+ box(.205,.298,.154,.452,1.65,[.16,.18,.21]);
+ for(let i=0;i<12;i++)box(.142+i*.0116,.292,.005,.414,.36,dark2,BASE_Y+1.65);
  box(.798,.711,.158,.250,1.10,[.18,.20,.23]);
- for(let i=0;i<11;i++)box(.725+i*.0138,.714,.007,.23,.24,[.28,.30,.33],BASE_Y+1.07);
+ for(let i=0;i<11;i++)box(.725+i*.0138,.714,.007,.23,.24,[.28,.30,.33],BASE_Y+1.10);
  // Disipador M2A_CPU a la derecha del VRM, por encima del PCIe.
  box(.422,.555,.396,.046,.78,[.21,.23,.27]);
  for(let i=0;i<22;i++)box(.226+i*.0175,.554,.006,.042,.09,gunmetal,BASE_Y+.79);
  // Disipador decorativo SSD del sector inferior.
- box(.461,.735,.384,.177,.33,[.18,.20,.23]);
+ box(.438,.735,.32,.177,.33,[.18,.20,.23]);
  for(let i=0;i<9;i++)box(.31+i*.03,.733,.008,.15,.065,[.31,.33,.37],BASE_Y+.34);
  // Cuatro ranuras DDR4, color negro con dos pestañas por ranura.
  for(const u of [.748,.783,.822,.859])slot(u,.286,.022,.474,blk,'z',true);
@@ -77,16 +77,16 @@ function buildB760Geometry(){
  for(const u of [.657,.737])header(u,.978,5,2,.010,.006,blk);
  header(.946,.385,2,8,.009,.009,blk);header(.952,.470,2,8,.009,.008,blk);
  // Conectores para ventiladores.
- for(const [u,v,n] of [[.75,.032,4],[.820,.032,4],[.94,.436,4],[.944,.550,4],[.760,.973,4],[.875,.975,4]])header(u,v,n,1,.010,.012,blk);
+ for(const [u,v,n] of [[.721,.023,4],[.833,.023,4],[.906,.436,4],[.944,.550,4],[.795,.973,4],[.823,.94,4]])header(u,v,n,1,.010,.012,blk);
  // Pila CMOS con disco superior.
  cyl(.885,.902,.89,.18,blk);cyl(.885,.902,.80,.15,[.65,.69,.72],BASE_Y+.16);cyl(.885,.902,.68,.019,[.84,.86,.88],BASE_Y+.30);
  // Chip BIOS + chipset I/O (encapsulados con patillas visibles).
- for(const [u,v,du,dv] of [[.73,.884,.055,.035],[.24,.748,.067,.065],[.167,.876,.045,.04]]){
+ for(const [u,v,du,dv] of [[.73,.884,.055,.035],[.23,.748,.067,.065],[.167,.876,.045,.04]]){
  box(u,v,du,dv,.13,blk);for(let i=0;i<8;i++){let t=(i/7-.5)*dv*.83;box(u-du*.54,v+t,.005,.004,.018,silver,BASE_Y+.08);box(u+du*.54,v+t,.005,.004,.018,silver,BASE_Y+.08)}}
  // VRM bobinas y condensadores en el borde del socket.
- for(let i=0;i<11;i++){const u=.345+(i%6)*.055,v=.155+Math.floor(i/6)*.05;box(u,v,.032,.027,.37,[.19,.22,.26])}
- for(const [u,v] of [[.38,.18],[.40,.23],[.35,.34],[.366,.386],[.68,.25],[.67,.34],[.922,.48],[.933,.62],[.17,.85],[.22,.88],[.24,.96]]){cyl(u,v,.15,.30,[.33,.40,.44]);cyl(u,v,.13,.02,[.79,.81,.83],BASE_Y+.31)}
- // Volúmenes E/S traseros y orificios de fijación.
- for(const [v,depth,width] of [[.09,1.0,1.40],[.19,1.25,1.4],[.30,1.0,1.65],[.405,1.2,1.35],[.505,1.3,1.50]]){mesh.box(toX(.022),BASE_Y+depth/2,toZ(v),width,depth,2.45,[.51,.56,.60])}
- for(const [u,v] of [[.048,.026],[.96,.020],[.07,.474],[.93,.504],[.060,.97],[.93,.97]]){cyl(u,v,.20,.022,silver,BASE_Y+.02);cyl(u,v,.12,.026,blk,BASE_Y+.043)}
+  for(let i=0;i<11;i++){const u=i<7?.34+i*.05:.322,v=i<7?.15:.21+(i-7)*.043;box(u,v,.032,.027,.37,[.19,.22,.26])}
+ for(const [u,v] of [[.38,.18],[.36,.23],[.35,.34],[.366,.386],[.68,.25],[.67,.34],[.922,.48],[.933,.62],[.17,.85],[.22,.88],[.24,.96]]){cyl(u,v,.15,.30,[.33,.40,.44]);cyl(u,v,.13,.02,[.79,.81,.83],BASE_Y+.31)}
+  // La geometría posterior completa se construye en rearIOGeometry().
+
+ for(const [u,v] of [[.048,.026],[.96,.020],[.07,.474],[.93,.504],[.060,.97],[.964,.965]]){cyl(u,v,.20,.022,silver,BASE_Y+.02);cyl(u,v,.12,.026,blk,BASE_Y+.043)}
 }

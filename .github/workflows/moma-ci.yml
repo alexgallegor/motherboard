@@ -38,6 +38,7 @@ jobs:
           name: moma-playwright-${{ github.run_id }}
           path: |
             .moma-ci/test-results/
+            .moma-ci/geometry-report/
             .moma-ci/playwright-report/
           if-no-files-found: ignore
           retention-days: 7

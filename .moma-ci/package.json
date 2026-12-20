@@ -3,9 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "check:syntax": "node verify.cjs",
+    "check:syntax": "node verify.cjs && node mount-geometry.cjs && node geometry-inventory.cjs",
     "test": "playwright test",
-    "check": "node verify.cjs && playwright test"
+    "check": "node verify.cjs && node mount-geometry.cjs && node geometry-inventory.cjs && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"

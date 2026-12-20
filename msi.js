@@ -51,15 +51,15 @@ function buildMSIGeometry(){
  // AMD AM4, cuerpo PGA ZIF y marco de retención.
  cpuSocket('am4',.542,.306,.244,.212);
  // Disipador MSI vertical de VRM e I/O.
- box(.219,.268,.230,.485,1.75,matte);
- for(let i=0;i<14;i++)box(.145+i*.012,.24,.007,.40,.12,dark,BASE_Y+1.74);
- box(.460,.061,.427,.095,1.12,black);
- for(let i=0;i<22;i++)box(.278+i*.018,.103,.006,.055,.24,dark,BASE_Y+1.14);
+ box(.219,.297,.230,.421,1.75,matte);
+ for(let i=0;i<14;i++)box(.145+i*.012,.30,.007,.40,.12,dark,BASE_Y+1.75);
+ box(.483,.045,.36,.076,1.12,black);
+ for(let i=0;i<22;i++)box(.31+i*.016,.062,.006,.038,.24,dark,BASE_Y+1.12);
  // Shield Frozr SSD M.2 superior y disipador B550.
  box(.413,.551,.522,.065,.80,matte);
  for(let i=0;i<18;i++)box(.167+i*.027,.555,.011,.059,.075,dark,BASE_Y+.80);
- box(.748,.723,.305,.214,1.15,matte);
- for(let i=0;i<13;i++)box(.617+i*.019,.735,.008,.19,.09,dark,BASE_Y+1.14);
+ box(.775,.724,.237,.162,1.15,matte);
+ for(let i=0;i<13;i++)box(.655+i*.019,.724,.008,.155,.09,dark,BASE_Y+1.15);
  // Cuatro DIMM, pestañas a ambos extremos.
  for(const u of [.752,.790,.829,.866])slot(u,.330,.022,.462,black,'z',true);
  // PCIe x16 principal reforzado y ranura secundaria.
@@ -72,19 +72,19 @@ function buildMSIGeometry(){
  // Alimentación ATX y CPU EPS.
  header(.969,.350,2,12,.011,.015,black);header(.242,.033,4,2,.015,.014,black);
  // Internal USB, ventiladores y panel frontal.
- header(.955,.463,2,8,.010,.009,black);
+ header(.955,.505,2,8,.010,.009,black);
  for(const u of [.454,.542])header(u,.985,5,2,.009,.006,black);
  header(.651,.983,2,10,.010,.006,black);
  /* F_PANEL se dibuja en frontPanelPins3D() */
- for(const [u,v] of [[.710,.025],[.787,.030],[.936,.121],[.933,.176],[.953,.881],[.381,.983],[.290,.982],[.195,.135]])header(u,v,4,1,.010,.011,black);
+ for(const [u,v] of [[.710,.025],[.787,.030],[.936,.121],[.933,.176],[.891,.865],[.381,.983],[.290,.982],[.154,.065]])header(u,v,4,1,.010,.011,black);
  // Batería, chips, pequeñas bobinas y condensadores.
  cyl(.402,.727,1.11,.19,black);cyl(.402,.727,.97,.17,metal,BASE_Y+.18);cyl(.402,.727,.83,.013,[.84,.87,.89],BASE_Y+.36);
  for(const [u,v,du,dv] of [[.113,.744,.054,.051],[.311,.881,.041,.040],[.797,.919,.045,.030],[.855,.611,.037,.031]]){
   box(u,v,du,dv,.16,black);for(let i=0;i<6;i++){let p=(i/5-.5)*dv*.83;box(u-du*.54,v+p,.003,.003,.014,metal,BASE_Y+.15);box(u+du*.54,v+p,.003,.003,.014,metal,BASE_Y+.15)} }
- for(let i=0;i<10;i++){const u=.382+(i%5)*.065,v=.134+Math.floor(i/5)*.050;box(u,v,.030,.028,.42,matte)}
+ for(let i=0;i<10;i++){const u=.382+(i%5)*.065,v=.108+Math.floor(i/5)*.035;box(u,v,.030,.028,.42,matte)}
  for(const [u,v] of [[.37,.208],[.364,.255],[.35,.331],[.347,.388],[.699,.228],[.712,.281],[.710,.349],[.916,.610],[.919,.645],[.912,.908],[.314,.682]]){
   cyl(u,v,.16,.34,dark);cyl(u,v,.14,.016,metal,BASE_Y+.34)}
- // Panel posterior, bloques metálicos volumétricos.
- for(const [v,dep,d] of [[.079,1.15,1.7],[.187,1.45,1.7],[.295,1.15,1.65],[.404,1.30,1.75],[.528,1.35,1.7]])mesh.box(toX(.012),BASE_Y+dep/2,toZ(v),1.50,dep,d,metal);
- for(const [u,v] of [[.055,.018],[.937,.027],[.066,.498],[.927,.511],[.065,.968],[.931,.974]]){cyl(u,v,.20,.035,metal,BASE_Y+.02);cyl(u,v,.12,.025,black,BASE_Y+.055)}
+  // El panel posterior se genera una sola vez en rearIOGeometry().
+
+ for(const [u,v] of [[.055,.018],[.937,.027],[.066,.498],[.927,.511],[.065,.968],[.962,.963]]){cyl(u,v,.20,.035,metal,BASE_Y+.02);cyl(u,v,.12,.025,black,BASE_Y+.055)}
 }
