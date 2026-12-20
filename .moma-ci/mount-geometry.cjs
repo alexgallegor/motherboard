@@ -6,16 +6,16 @@ const root=path.resolve(__dirname,'..'),ctx=vm.createContext({window:{},console}
 for(const f of ['board2.js','msi.js','b850.js','asus.js','aorus.js','cpu_socket.js','io3d.js','sata3d.js','app.js','cpu_mount_geometry.js']){
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8').replace(/\nmain\(\);\s*$/,'\n'),ctx,{filename:f});
 }
-// Base main 178495745 con alturas corregidas en audio (excepto GA780) y USB B760.
+// GA780 permanece idéntica a main. Referencia de las otras cinco tras separar componentes y apilar puertos.
 // ASUS: F_PANEL de 9 pines, SATA, USB y SPEAKER ajustados a la imagen.
 // Incluyen geometría interna y panel posterior/frontal; no certifican defectos preexistentes.
 const boards=[
  ['ga780',19,30.5,84318,'d3ceaeee79a44b3d8724b37404bb28b883f778ed4864025e0526b1711bf879f7'],
- ['b760',24.4,30.5,63822,'be82248ac2a27534ff36c6d7b60e2f0b5ebcee286e4f59c0188a115f9d863a07'],
- ['msi',24.4,30.5,67008,'dea335cbbbb504789ff4cdb57b8ffde05e0a265e4cf5a687d5c1ccb0c087ad26'],
- ['b850',24.4,24.4,56220,'238c54823f8285f0ab9bce91e63a877a51d27e75505f11bcc4e3ef03de47f0ad'],
- ['asus',24.4,24.4,58095,'ef8dd9ccbbd3b87fd2c736a27e5f8c70c21851052ee767e1e4eca2cef14a2b49'],
- ['aorus',24.4,24.4,50352,'e6b4f681ce17b773375a33b7cacc157b93189b402e461a9737991117b22d29d1']
+ ['b760',24.4,30.5,63642,'7aa98eadc590baef2f0017b654137d4ea437a318b348649d99247756d3a457cf'],
+ ['msi',24.4,30.5,66828,'91e20bbf706edcce37811a844d163d124788dc3ad52e6f99b6990beed9ad08c0'],
+ ['b850',24.4,24.4,56040,'612a7a48e0e3fe4822a94d96e80bf5ab13103be3e44dd5a6f0c75906d3dea13a'],
+ ['asus',24.4,24.4,57915,'3f03b464642b5ba61f650b7fc4c5f4d231c05470166e1c73f323237049a4ec3d'],
+ ['aorus',24.4,24.4,50352,'c5097b48ef1e8f6a641fbc5d83629dbcb8c44c39feefb3829308144087767c90']
 ];
 const report={boards:[],lesson:{}};
 for(const [id,w,d,count,hash] of boards){

@@ -43,7 +43,7 @@ function buildAorusGeometry(){
  cpuSocket('am4',.55,.365,.29,.26);
  // Los disipadores serigrafiados y cepillados quedan visibles en la fotografía real.
  // El relieve sólo perfila sus bordes para no tapar el diseño de AORUS.
- box(.15,.31,.012,.51,.28,metal);box(.15,.56,.27,.012,.24,metal);
+ box(.15,.304,.012,.50,.28,metal);box(.164,.56,.242,.012,.24,metal);
  box(.48,.055,.34,.012,.25,metal);
  for(const u of [.755,.795,.835,.875])slot(u,.39,.021,.54,black,'z',true);
  slot(.42,.77,.48,.027,metal,'x',true);slot(.42,.935,.48,.024,black,'x',true);slot(.29,.85,.17,.018,black,'x',true);
@@ -51,7 +51,7 @@ function buildAorusGeometry(){
  for(const v of [.780,.840,.890,.940])sataDataPort3D(.973,v,.065,.035,black,'side');
  header(.965,.44,2,12,.011,.014,black);header(.27,.055,4,2,.014,.015,black);
  for(const [u,v] of [[.76,.05],[.83,.05],[.19,.055],[.70,.98],[.57,.98],[.92,.67]])header(u,v,4,1,.012,.008,black);
- cyl(.705,.76,.88,.13,black);cyl(.705,.76,.78,.18,metal,BASE_Y+.13);
- for(const [u,v] of [[.39,.15],[.39,.21],[.39,.27],[.39,.33],[.39,.39],[.39,.45],[.62,.12],[.67,.12]])box(u,v,.032,.029,.35,dark);
- for(const [u,v] of [[.05,.05],[.95,.05],[.06,.57],[.94,.60],[.06,.96],[.95,.96]]){cyl(u,v,.22,.04,metal,BASE_Y+.03);cyl(u,v,.12,.05,black,BASE_Y+.07)}
+ cyl(.731,.79,.88,.13,black);cyl(.731,.79,.78,.18,metal,BASE_Y+.13);
+ for(const [u,v] of [[.39,.15],[.36,.21],[.39,.27],[.39,.33],[.39,.39],[.39,.45],[.62,.12],[.67,.12]])box(u,v,.032,.029,.35,dark);
+ for(const [u,v] of [[.05,.05],[.95,.05],[.06,.585],[.94,.60],[.06,.96],[.91,.96]]){cyl(u,v,.22,.04,metal,BASE_Y+.03);cyl(u,v,.12,.05,black,BASE_Y+.07)}
 }

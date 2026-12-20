@@ -71,6 +71,32 @@ for(const [id,w,d] of profiles){
   if(a.lo.every((x,k)=>Math.abs(x-b.lo[k])<1e-7)&&a.hi.every((x,k)=>Math.abs(x-b.hi[k])<1e-7)&&a.kind===b.kind)coincident.push(record);
   (a.group&&a.group===b.group?internal:candidates).push(record);
  }
+ // Clasificar pares concretos sin omitirlos del inventario ni cambiar eps.
+ const near=(a,b)=>Math.abs(a-b)<1e-5;
+ const span=(p,k)=>p.hi[k]-p.lo[k],mid=(p,k)=>(p.hi[k]+p.lo[k])/2;
+ function joint(a,b){
+   if(a.phase==='front'&&b.phase==='front'&&a.kind==='box'&&b.kind==='box'&&
+      near(span(a,1),.16)&&near(span(a,2),.038*d)&&near(span(b,1),.045)&&
+      near(span(b,0),.006*w)&&near(span(b,2),.007*d)&&
+      b.lo[0]>=a.lo[0]&&b.hi[0]<=a.hi[0]&&b.lo[2]>=a.lo[2]&&b.hi[2]<=a.hi[2])
+     return 'F_PANEL: collar del pin en la base';
+   if(id!=='ga780'||a.phase!=='board'||b.phase!=='board')return;
+   if(a.kind==='box'&&b.kind==='box'&&near(span(a,1),.06)&&near(span(b,1),.22)&&
+      near(mid(a,0),mid(b,0))&&near(mid(a,2),11.0715)&&near(mid(b,2),11.0715))
+     return 'CLR_CMOS: pin en el aislante';
+   if(a.kind!=='cylinder'||b.kind!=='box')return;
+   for(const [x,z,bx,bz,label] of [
+     [-1.501,2.8975,1.9,.9455,'Fijación del disipador norte'],
+     [.874,9.6685,2.926,8.3265,'Fijación del disipador sur'],
+     [6.194,9.2415,7.429,9.2415,'Anclaje de la presilla al portapilas'],
+     [6.194,9.2415,7.201,9.2415,'Contacto de la presilla con la pila']
+   ])if(near(mid(a,0),x)&&near(mid(a,2),z)&&near(mid(b,0),bx)&&near(mid(b,2),bz))return label;
+ }
+ for(const pair of candidates){
+   const a=primitives[pair.a],b=primitives[pair.b];
+   pair.joint=joint(a,b)||joint(b,a)||null;
+ }
+ const unexpected=candidates.filter(p=>!p.joint);
  if(id==='asus'){
    const sata=p=>p.group?.startsWith('sataDataPort3D#');
    assert.equal(new Set(solids.filter(sata).map(p=>p.group)).size,4,'ASUS: faltan bloques SATA');
@@ -78,14 +104,16 @@ for(const [id,w,d] of profiles){
      'ASUS: interferencia entre un puerto SATA y otro componente');
  }
  const result={id,dimensions:[w,d],units:'scene units (PCB dimensions in cm)',tolerance:eps,vertices,base,primitives,outside,belowPcb,surfaces,candidates,internal,coincident,
-  limitations:['Source provenance and assembly occurrences are not full physical semantic grouping.','Candidate AABB/circular overlaps require manual classification, including same-assembly joints.','Direct triangle/face surfaces are inventoried but not yet narrow-phase tested; texture mapping and surface coincidence require separate review.','Rear overhangs require hardware-specific validation.']};
+  limitations:['Source provenance and assembly occurrences are not full physical semantic grouping.','Pairs in internal are separate from the classified candidates and still require individual review.','Direct triangle/face surfaces are inventoried but not yet narrow-phase tested; texture mapping and surface coincidence require separate review.','Rear overhangs require hardware-specific validation.']};
  fs.writeFileSync(path.join(out,'inventory-'+id+'.json'),JSON.stringify(result));
- const row={id,vertices,primitives:primitives.length,solids:solids.length,surfaces:surfaces.length,outside:outside.length,outsideSolids:outside.filter(i=>['box','cylinder'].includes(primitives[i].kind)).length,belowPcb:belowPcb.length,candidates:candidates.length,internal:internal.length,coincident:coincident.length};
+ const row={id,vertices,primitives:primitives.length,solids:solids.length,surfaces:surfaces.length,outside:outside.length,outsideSolids:outside.filter(i=>['box','cylinder'].includes(primitives[i].kind)).length,belowPcb:belowPcb.length,candidates:candidates.length,unexpected:unexpected.length,internal:internal.length,coincident:coincident.length};
  summary.push(row);console.log(JSON.stringify(row));
 }
 fs.writeFileSync(path.join(out,'inventory-summary.json'),JSON.stringify({status:'review-required',boards:summary},null,2));
 
 for(const row of summary){
+ assert.equal(row.unexpected,0,row.id+': interferencias sin justificar entre componentes');
+ assert.equal(row.candidates,{ga780:25,b760:19,msi:27,b850:19,asus:9,aorus:19}[row.id],row.id+': faltan uniones previstas');
  assert.equal(row.coincident,0,row.id+': sólidos duplicados');
  assert.equal(row.belowPcb,0,row.id+': geometría por debajo de la superficie del PCB');
 }

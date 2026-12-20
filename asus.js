@@ -41,11 +41,11 @@ function buildASUSGeometry(){
  const black=[.09,.10,.12],dark=[.17,.18,.21],silver=[.75,.77,.79],metal=[.58,.62,.65],gold=[.72,.55,.31];
  mesh.box(0,0,0,BOARD_W,.30,BOARD_D,[.045,.047,.055]);
  cpuSocketAsusAM4(.55,.36,.25,.23);
- box(.285,.28,.15,.37,1.35,silver);for(let i=0;i<11;i++)box(.22+i*.011,.28,.003,.33,.06,metal,BASE_Y+1.35);
+ box(.266,.28,.11,.37,1.35,silver);for(let i=0;i<11;i++)box(.22+i*.011,.28,.003,.33,.06,metal,BASE_Y+1.35);
  for(const u of [.754,.793,.832,.871])slot(u,.39,.025,.59,black,'z',true);
  slot(.45,.755,.53,.026,black,'x',true);for(const v of [.85,.93])slot(.29,v,.18,.02,black,'x',false);
  for(const v of [.66,.89])box(.61,v,.018,.055,.12,black);
- box(.72,.79,.15,.11,.82,silver);for(let i=0;i<8;i++)box(.66+i*.017,.79,.007,.08,.05,metal,BASE_Y+.82);
+ box(.723,.825,.15,.09,.82,silver);for(let i=0;i<8;i++)box(.665+i*.017,.825,.007,.08,.05,metal,BASE_Y+.82);
  for(const u of [.762,.822,.882,.942])sataDataPort3D(u,.976,.056,.028,black,'bottom');
  header(.965,.44,2,12,.011,.014,black);header(.23,.035,4,2,.014,.014,black);
  header(.96,.62,2,10,.008,.007,black);for(const u of [.50,.568])header(u,.976,5,2,.009,.006,black);
@@ -53,6 +53,6 @@ function buildASUSGeometry(){
  cyl(.26,.53,.95,.18,black);cyl(.26,.53,.82,.18,silver,BASE_Y+.17);
  for(const [u,v] of [[.34,.16],[.34,.22],[.34,.28],[.34,.34],[.34,.40],[.38,.13],[.43,.13]])box(u,v,.029,.028,.34,dark);
  for(const [u,v] of [[.37,.19],[.37,.26],[.37,.33],[.69,.26],[.70,.35],[.70,.45],[.92,.55],[.91,.73]]){cyl(u,v,.13,.3,dark);cyl(u,v,.11,.015,silver,BASE_Y+.3)}
- for(const [v,h,d] of [[.09,1.3,1.6],[.21,1.25,1.8],[.34,1.1,1.6],[.49,1.35,1.8],[.66,1.1,1.7]])mesh.box(toX(.01),BASE_Y+h/2,toZ(v),1.35,h,d,silver);
- for(const [u,v] of [[.04,.04],[.95,.04],[.05,.50],[.95,.51],[.05,.95],[.68,.934]]){cyl(u,v,.22,.04,silver,BASE_Y+.03);cyl(u,v,.12,.05,black,BASE_Y+.07)}
+  // Panel posterior en rearIOGeometry().
+ for(const [u,v] of [[.04,.04],[.95,.04],[.05,.50],[.96,.565],[.05,.95],[.68,.934]]){cyl(u,v,.22,.04,silver,BASE_Y+.03);cyl(u,v,.12,.05,black,BASE_Y+.07)}
 }
