@@ -78,3 +78,8 @@ for(const [id,w,d] of profiles){
  summary.push(row);console.log(JSON.stringify(row));
 }
 fs.writeFileSync(path.join(out,'inventory-summary.json'),JSON.stringify({status:'review-required',boards:summary},null,2));
+
+for(const row of summary){
+ assert.equal(row.coincident,0,row.id+': sólidos duplicados');
+ assert.equal(row.belowPcb,0,row.id+': geometría por debajo de la superficie del PCB');
+}

@@ -135,6 +135,9 @@
     for(const id of ['mountLift','mountRotate','mountInsert','mountLock','mountCheck'])get(id).disabled=busy;
   }
   function showStep(n){
+    // La misma vista de alineación en guía y práctica. Respetar el zoom y giro manuales.
+    if(n===2&&az===.85&&el===.52&&dist===16.5){az=-2.35;el=.62;dist=14.5}
+    else if(n!==2&&az===-2.35&&el===.62&&dist===14.5){az=.85;el=.52;dist=16.5}
     step=n;section.dataset.step=String(n+1);body.dataset.step=String(n+1);
     get('mountCounter').textContent='Paso '+(n+1)+' de 6';
     get('mountStepTitle').textContent=profile.steps[n][0];get('mountInstruction').textContent=profile.steps[n][1];
@@ -144,10 +147,6 @@
     if(mode!=='guided')return;
     if(!automatic)stop();
     showStep(clampv(n,0,5));
-    // La esquina polarizada queda al fondo en la vista inicial. Acercarla
-    // en el paso de orientación sin sobrescribir una cámara personalizada.
-    if(step===2&&az===.85&&el===.52){az=-2.35;el=.42}
-    else if(step!==2&&az===-2.35&&el===.42){az=.85;el=.52}
     // Ir a pasos no adyacentes mediante estados físicamente válidos.
     // Retroceder o saltar reinicia primero; nunca interpola una CPU a través de un socket cerrado.
     if(Math.abs(step-lastGuided)>1||step<lastGuided){cancel();pose={...targets[step]};draw();updateButtons();if(automatic&&playing)schedule()}

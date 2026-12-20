@@ -50,6 +50,8 @@ function rearIOGeometry(){
      }
    }else if(kind==='display'){
      let y=BASE_Y+(variant==='dp'?1.31:variant==='hdmi'?.70:variant==='usbc'?.58:1.04);
+     // Dos bocas USB distintas en la misma columna de la B760.
+     if(activeBoard==='b760'&&variant==='usb2')y=BASE_Y+.67;
      rect(z,y,variant==='usbc'?.061:.071,variant==='usbc'?.17:.21,variant==='usb3red'?[.58,.11,.14]:variant==='usb3'?[.13,.39,.69]:[.08,.12,.17]);
      if(variant==='dp'||variant==='hdmi'){
        face(z,y,.054,.107,inside);
@@ -69,7 +71,7 @@ function rearIOGeometry(){
    }else if(kind==='audio'){
      const count=variant||3,rows=count>3?3:3;
      for(let i=0;i<count;i++){
-       const y=BASE_Y+(ga?1.70:1.51)-(i%rows)*(ga?.67:.62);
+       const y=BASE_Y+(ga?1.70:1.625)-(i%rows)*(ga?.67:.65);
        const zz=z+(count>3?(Math.floor(i/rows)-.5)*.066:0);
        mesh.box(bodyX(1.30,-.034),y,toZ(zz),1.30,.65,.76,shell);
        const colors=[[.20,.46,.78],[.27,.72,.37],[.79,.36,.57],[.75,.55,.22],[.26,.27,.29],[.43,.57,.72]];

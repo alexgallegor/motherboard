@@ -6,15 +6,15 @@ const root=path.resolve(__dirname,'..'),ctx=vm.createContext({window:{},console}
 for(const f of ['board2.js','msi.js','b850.js','asus.js','aorus.js','cpu_socket.js','io3d.js','sata3d.js','app.js','cpu_mount_geometry.js']){
   vm.runInContext(fs.readFileSync(path.join(root,f),'utf8').replace(/\nmain\(\);\s*$/,'\n'),ctx,{filename:f});
 }
-// Huellas de la geometría emitida por main 178495745e9bdd6c0c6cc35041274a9e9d88d693.
+// Base main 178495745 con alturas corregidas en audio (excepto GA780) y USB B760.
 // Incluyen geometría interna y panel posterior/frontal; no certifican defectos preexistentes.
 const boards=[
  ['ga780',19,30.5,84318,'d3ceaeee79a44b3d8724b37404bb28b883f778ed4864025e0526b1711bf879f7'],
- ['b760',24.4,30.5,63822,'52f0cd6c22b395ab102df68301790fdc90f0bd0d7f6d7dd73b6c3b68cf87f112'],
- ['msi',24.4,30.5,67008,'7559d35e0eb5bf2c025c052d2d576f0ae84e1cc128064d97b97a118d0547aff9'],
- ['b850',24.4,24.4,56220,'0ee588f8d28bb559facaa698ff708f8ad433c35475113f0bb26fe4624fef4472'],
- ['asus',24.4,24.4,59607,'0edba460410244f57fbdf2f71c9c5fe4a9828eb6f5126649928182e68c5c2eb7'],
- ['aorus',24.4,24.4,50352,'e9d8d0dccc78af3806f1699a06dfdeeb06832c99b4e3e34329c6092a8a83c18d']
+ ['b760',24.4,30.5,63822,'be82248ac2a27534ff36c6d7b60e2f0b5ebcee286e4f59c0188a115f9d863a07'],
+ ['msi',24.4,30.5,67008,'dea335cbbbb504789ff4cdb57b8ffde05e0a265e4cf5a687d5c1ccb0c087ad26'],
+ ['b850',24.4,24.4,56220,'238c54823f8285f0ab9bce91e63a877a51d27e75505f11bcc4e3ef03de47f0ad'],
+ ['asus',24.4,24.4,59607,'171478845a1e92e9fe450d33d7363c0daad3cf30c30bea328a3d09878dc61795'],
+ ['aorus',24.4,24.4,50352,'e6b4f681ce17b773375a33b7cacc157b93189b402e461a9737991117b22d29d1']
 ];
 const report={boards:[],lesson:{}};
 for(const [id,w,d,count,hash] of boards){
@@ -22,10 +22,10 @@ for(const [id,w,d,count,hash] of boards){
   const digest=crypto.createHash('sha256').update(Buffer.from(v.buffer)).digest('hex');
   assert.equal(v.length/11,count,id+': malla distinta');
   assert(v.every(Number.isFinite),id+': valores no finitos');
-  assert.equal(digest,hash,id+': regresión de geometría publicada');
+  assert.equal(digest,hash,id+': regresión de geometría de referencia');
   const axes=[0,1,2].map(n=>{let min=Infinity,max=-Infinity;for(let i=n;i<v.length;i+=11){min=Math.min(min,v[i]);max=Math.max(max,v[i])}return [min,max]});
-  report.boards.push({id,vertices:count,sha256:digest,boundsXYZ:axes,unchanged:true});
-  console.log(id+': '+count+' vértices idénticos a main');
+  report.boards.push({id,vertices:count,sha256:digest,boundsXYZ:axes,matchesReference:true,unchanged:id==='ga780'});
+  console.log(id+': '+count+' vértices verificados contra la referencia');
 }
 const geom=vm.runInContext(`(()=>{
   const original=Mesh.prototype.box;
