@@ -342,7 +342,22 @@ function sceneTextureForBoard(img,board=activeBoard){
  return canvas;
 }
 
+// Guardar el entorno real sin el socket estático para la lección de montaje.
+let mountRegion=null, boardMountContext=null;
+function recordSocket(u,v,build){
+  const start=mesh.a.length;
+  build();
+  mountRegion={start,end:mesh.a.length,cx:toX(u),cz:toZ(v)};
+}
 function buildGeometry(){
+ mountRegion=null;boardMountContext=null;
+ buildBoardGeometry();
+ if(mountRegion){
+   const {start,end,cx,cz}=mountRegion;
+   boardMountContext={id:activeBoard,cx,cz,data:new Float32Array([...mesh.a.slice(0,start),...mesh.a.slice(end)])};
+ }
+}
+function buildBoardGeometry(){
  resetSata3D();
  if(activeBoard==='b760')return buildB760Geometry();
  if(activeBoard==='msi')return buildMSIGeometry();

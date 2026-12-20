@@ -99,17 +99,66 @@ test('AM3+: práctica valida orden y orientación, conserva la cámara principal
   await expect(page.locator('#cpuMount')).toBeHidden();
   expect(errors).toEqual([]);
 });
-for(const id of ['b760','msi','b850','asus','aorus']){
-  test(id+': el montaje AM3+ no se ofrece en sockets diferentes',async({page})=>{
+for(const [id,socket] of Object.entries({b760:'LGA1700',msi:'AM4',b850:'AM5',asus:'AM4',aorus:'AM4'})){
+  test(id+' montaje '+socket+' con cambio de placa y validación de errores',async({page},info)=>{
+    test.setTimeout(180000);
+    const lga=socket!=='AM4',count=lga?8:6;
+    await page.emulateMedia({reducedMotion:'reduce'});
     const errors=await openMount(page);
     await page.locator('#boardSelect').selectOption(id);
     await page.evaluate(()=>choose('cpu',false));
-    await expect(page.locator('#cpuMount')).toBeHidden();
+    const el=name=>page.locator('#mount'+name);
+    const click=name=>el(name).click();
+    const snap=async label=>{
+      const png=await el('Canvas').evaluate(c=>c.toDataURL().split(',')[1]);
+      expect(png.length).toBeGreaterThan(3000);
+      await info.attach(id+'-'+label,{body:Buffer.from(png,'base64'),contentType:'image/png'});
+    };
+    await expect(el('Body')).toHaveAttribute('data-socket',socket);
+    await expect(el('Canvas')).toHaveAttribute('data-rendered','true');
     await expect(page.locator('#precisionImage svg')).toBeVisible();
+    await expect(page.locator('.mount-progress button')).toHaveCount(count);
+    await click('Expand');
+    await expect(el('Dialog').locator('header strong')).toContainText(socket);
+    await expect(el('Counter')).toHaveText('Paso 1 de '+count);
+    await snap('inicio');
+    await page.locator('.mount-progress button').nth(lga?3:2).click();
+    await snap('orientacion');
+    await click('Next');
+    await click('Prev');
+    await click('Practice');
+    await click('Insert');
+    await expect(el('Feedback')).toContainText('Levanta la palanca');
+    await click('Lift');
+    if(lga){
+      await click('Insert');
+      await expect(el('Feedback')).toContainText('Abre el marco');
+      await click('Open');
+      await click('Shut');
+      await expect(el('Feedback')).toContainText('Inserta primero');
+    }else await expect(el('Open')).toBeHidden();
+    await click('Insert');
+    await expect(el('Feedback')).toContainText('Orientación incorrecta');
+    await click('Rotate');
+    await click('Insert');
+    await expect(el('Status')).toContainText('CPU asentada');
+    if(lga){
+      await click('Lock');
+      await expect(el('Feedback')).toContainText('cierra el marco');
+      await click('Shut');
+    }
+    await click('Lock');
+    await click('Check');
+    await expect(el('Feedback')).toContainText('Montaje correcto');
+    await expect(el('Counter')).toHaveText('Paso '+count+' de '+count);
+    await snap('completo');
+    await click('PracticeReset');
+    await expect(el('Status')).toContainText('CPU fuera');
+    await click('Close');
     await page.locator('#boardSelect').selectOption('ga780');
     await page.evaluate(()=>choose('cpu',false));
-    await expect(page.locator('#cpuMount')).toBeVisible();
-    await expect(page.locator('#mountCounter')).toHaveText('Paso 1 de 6');
+    await expect(el('Body')).toHaveAttribute('data-socket','AM3+');
+    await expect(el('Counter')).toHaveText('Paso 1 de 6');
     expect(errors).toEqual([]);
   });
 }

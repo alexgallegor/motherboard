@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "moma-web/montaje-am3-plus": false
+      "moma-web/montaje-am3-plus": false,
+      "moma-web/montaje-am4-am5-lga1700": false
     }
   }
 }
